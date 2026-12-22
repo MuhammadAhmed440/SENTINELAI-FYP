@@ -108,8 +108,19 @@ and the tracker mixes up their IDs.
 ## Built with
 
 [Ultralytics YOLOv8](https://github.com/ultralytics/ultralytics) (AGPL-3.0),
-[deep-sort-realtime](https://github.com/levan92/deep_sort_realtime),
+[deep-sort-realtime](https://github.com/levan92/deep_sort_realtime) (MIT),
 [MediaPipe](https://github.com/google-ai-edge/mediapipe) (Apache-2.0),
 [FastAPI](https://github.com/fastapi/fastapi) (MIT), [SQLAlchemy](https://www.sqlalchemy.org) (MIT) and
 [XGBoost](https://github.com/dmlc/xgboost) (Apache-2.0). Evaluated on [CHAD](https://github.com/TeCSAR-UNCC/CHAD) and
 [WISDM](https://www.cis.fordham.edu/wisdm/dataset.php).
+
+## Licence
+
+Copyright (C) 2026 Muhammad Ahmed, M Sudais ur Rehman and Abdulrehman Afaq.
+
+SENTINELAI is released under the [GNU Affero General Public License v3.0](LICENSE). Anyone may use, change and share it.
+A changed version that is shared, or offered to others over a network, must come with its source code under the same
+licence.
+
+These parts keep their own terms: the MediaPipe pose model (`pose_landmarker_full.task`, Apache-2.0), the phone sensor
+recordings (from WISDM) and the video frames in the screenshots (from CHAD).
