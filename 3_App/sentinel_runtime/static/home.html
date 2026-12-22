@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SENTINELAI</title>
+<link rel="stylesheet" href="/assets/theme.css">
+<style>
+  .hero { padding: 56px 8px 30px; text-align: center; }
+  .hero h1 { font-size: clamp(36px, 6vw, 64px); margin-bottom: 12px; }
+  .hero p { max-width: 760px; margin: 0 auto; color: var(--muted); font-size: 17px; }
+  .mod { display: block; color: var(--text); transition: transform .2s, box-shadow .2s; height: 100%; }
+  .mod:hover { transform: translateY(-4px); box-shadow: 0 16px 40px rgba(99, 102, 241, .25); }
+  .mod .ic { font-size: 30px; width: 56px; height: 56px; border-radius: 16px; display: grid; place-items: center; background: var(--bg2); border: 1px solid var(--line); margin-bottom: 12px; }
+  .flow { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; align-items: center; }
+  .flow span.n { padding: 8px 12px; border-radius: 12px; background: var(--bg2); border: 1px solid var(--line); font-size: 13px; font-weight: 600; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <section class="hero fade">
+    <h1>SENTINEL<span class="grad-text">AI</span></h1>
+    <p>Intelligent multi-modal monitoring: people are detected, tracked and posed in video, and their activities are recognised from smartphone sensors.</p>
+    <div class="row" style="justify-content:center;margin-top:24px"><a class="btn" href="/har">📄 Analyse sensor data</a><a class="btn ghost" href="/live-sensor">📡 Live sensor demo</a><a class="btn ghost" href="/camera">📷 Live camera</a><a class="btn ghost" href="/video">🎥 Analyse a video</a></div>
+  </section>
+  <div class="grid g4" id="kpis"></div>
+  <div class="grid g3" style="margin-top:16px">
+    <a class="card mod" href="/har"><div class="ic">🧭</div><h3>Sensor Pipeline</h3><div class="muted small">Upload a raw .txt and walk through all 9 steps of the paper, choosing the settings at each step and seeing every result.</div></a>
+    <a class="card mod" href="/live-sensor"><div class="ic">📡</div><h3>Live Sensor</h3><div class="muted small">Stream a recording as if a phone were sending it now; a new activity decision every second.</div></a>
+    <a class="card mod" href="/model"><div class="ic">🏆</div><h3>Model Performance</h3><div class="muted small">Confusion matrix, ROC curves, per-class scores and comparison with the state of the art.</div></a>
+    <a class="card mod" href="/report"><div class="ic">📊</div><h3>Visual Report</h3><div class="muted small">A printable report of your last analysis, from raw signal to classified activities. Save it as PDF.</div></a>
+    <a class="card mod" href="/camera"><div class="ic">📷</div><h3>Live Camera &amp; Movement</h3><div class="muted small">Live feed from a webcam, phone or IP camera: every person detected, tracked with an ID, posed, and their movement followed (trail, speed, direction, distance, map).</div></a>
+    <a class="card mod" href="/video"><div class="ic">🎥</div><h3>Video Analysis</h3><div class="muted small">YOLOv8 person detection, DeepSORT tracking, movement and MediaPipe pose on a recorded video; saved results.</div></a>
+    <a class="card mod" href="/model#pipeline"><div class="ic">🧬</div><h3>How it works</h3><div class="muted small">Bilateral filter, Multiple Kernel Fusion, 287 features, attention fusion, immune optimisation, Soft-DTW and XGBoost.</div></a>
+  </div>
+  <div class="card" style="margin-top:16px;text-align:center"><div class="chart-title" style="margin-bottom:12px">Sensor activity pipeline</div>
+    <div class="flow">${""}</div></div>
+</div>
+<script src="/assets/app.js"></script>
+<script>
+const steps = ["📱 Raw accelerometer", "🧹 Bilateral filter", "🧬 Multiple Kernel Fusion", "🪟 Windowing", "📐 Features", "🎯 AFF", "🧪 HFIA", "〰️ Soft-DTW", "🏷️ Mapping", "🚀 XGBoost", "✅ Activity"];
+document.querySelector(".flow").innerHTML = steps.map((s) => `<span class="n">${s}</span>`).join('<span class="muted">→</span>');
+SX.api("/api/har/model").then((d) => {
+  const m = d.metrics;
+  document.getElementById("kpis").innerHTML = [["Test accuracy", SX.pct(m.test.accuracy, 1), "unseen users"], ["Activities", "6", SX.ACT.map((a) => SX.ICONS[a]).join(" ")],
+    ["Features", `${m.n_features.extracted} → ${m.n_features.final}`, "after AFF + HFIA"], ["Training users", m.train_users.length, `${m.test_users.length} kept for testing`]]
+    .map(([l, v, s]) => `<div class="kpi fade"><div class="l">${l}</div><div class="v">${v}</div><div class="small muted">${s}</div></div>`).join("");
+}).catch(() => {});
+</script>
+</body>
+</html>

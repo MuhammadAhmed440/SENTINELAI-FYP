@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Model Performance · SENTINELAI</title>
+<link rel="stylesheet" href="/assets/theme.css">
+<style>
+  .flow { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+  .flow .n { padding: 8px 12px; border-radius: 12px; background: var(--bg2); border: 1px solid var(--line); font-size: 13px; font-weight: 600; }
+  .flow .a { color: var(--muted); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1><span class="grad-text">Model Performance</span></h1>
+  <div class="muted" style="margin-bottom:18px">The smartphone activity model, trained on WISDM (36 users, 6 activities) and tested user-independently: the test users were never seen during training.</div>
+  <div id="root"><div class="card muted">Loading…</div></div>
+</div>
+<script src="/assets/app.js"></script>
+<script>
+const { api, $, h, esc, pct, pill, ACT, COLORS } = SX;
+(async () => {
+  let d;
+  try { d = await api("/api/har/model"); } catch (e) { $("#root").innerHTML = `<div class="notice err">${esc(e.message)}</div>`; return; }
+  const m = d.metrics, t = m.test;
+  const box = (title, cls) => { const b = h(`<div class="card ${cls || ""}"><div class="chart-title">${title}</div><div></div></div>`); return b; };
+  const root = $("#root"); root.innerHTML = "";
+  root.appendChild(h(`<div class="grid g4">
+    <div class="kpi"><div class="l">Test accuracy (unseen users)</div><div class="v" style="color:var(--ok)">${pct(t.accuracy, 2)}</div><div class="small muted">paper: ${pct(m.paper.test_accuracy, 2)}</div></div>
+    <div class="kpi"><div class="l">5-fold validation (mean)</div><div class="v">${pct(m.val_mean, 2)}</div><div class="small muted">paper: ${pct(m.paper.val_accuracy, 2)}</div></div>
+    <div class="kpi"><div class="l">Macro F1</div><div class="v">${t.macro.f1.toFixed(3)}</div><div class="small muted">P ${t.macro.precision.toFixed(2)} · R ${t.macro.recall.toFixed(2)}</div></div>
+    <div class="kpi"><div class="l">Features</div><div class="v">${m.n_features.extracted} → ${m.n_features.final}</div><div class="small muted">extracted → used by XGBoost</div></div></div>`));
+  const flow = box("Pipeline (paper Fig. 1)");
+  flow.lastElementChild.innerHTML = `<div class="flow">${["📱 Raw accelerometer", "🧹 Bilateral filter", "🧬 Multiple Kernel Fusion", "🪟 Windows 200 / 50 %", "📐 185 features", "🎯 AFF", "🧪 HFIA (" + d.n_selected + " kept)", "〰️ Soft-DTW", "🏷️ Mapping", "🚀 XGBoost (800 trees)", "✅ 6 activities"].map((s) => `<span class="n">${s}</span>`).join('<span class="a">→</span>')}</div>`;
+  root.appendChild(flow); flow.style.marginTop = "16px";
+
+  const g1 = h(`<div class="grid g2" style="margin-top:16px"></div>`); root.appendChild(g1);
+  const cm = box("Confusion matrix on unseen test users (paper Fig. 12)"); g1.appendChild(cm);
+  SX.heat(cm.lastElementChild, { values: t.confusion, rowNorm: true, showValues: true, rowLabels: ACT, colLabels: ACT, cell: 56, cellH: 38, labelW: 92, topH: 74 });
+  const roc = box("ROC curves per activity (paper Fig. 13)"); g1.appendChild(roc);
+  SX.line(roc.lastElementChild, { height: 300, xMin: 0, xMax: 1, yMin: 0, yMax: 1.02, xLabel: "false positive rate", yLabel: "true positive rate",
+    series: [...t.roc.map((r, i) => ({ name: `${ACT[i]} (AUC ${r.auc.toFixed(3)})`, color: COLORS[ACT[i]], xy: r.fpr.map((f, k) => [f, r.tpr[k]]), width: 2 })),
+             { name: "chance", color: "#64748b", xy: [[0, 0], [1, 1]], dash: "4 4", width: 1 }] });
+
+  const g2 = h(`<div class="grid g2" style="margin-top:16px"></div>`); root.appendChild(g2);
+  const tb = box("Precision, recall and F1 per activity (paper Table I)"); g2.appendChild(tb);
+  tb.lastElementChild.innerHTML = `<table><tr><th>Activity</th><th>Precision</th><th>Recall</th><th>F1</th><th>Windows</th></tr>${t.per_class.map((p) =>
+    `<tr><td>${pill(p.activity)}</td><td>${p.precision.toFixed(2)}</td><td>${p.recall.toFixed(2)}</td><td><b>${p.f1.toFixed(2)}</b></td><td class="muted">${p.support}</td></tr>`).join("")}
+    <tr><td><b>Mean</b></td><td><b>${t.macro.precision.toFixed(2)}</b></td><td><b>${t.macro.recall.toFixed(2)}</b></td><td><b>${t.macro.f1.toFixed(2)}</b></td><td></td></tr></table>`;
+  const f1 = box("F1 score per activity"); g2.appendChild(f1);
+  SX.bars(f1.lastElementChild, { labels: t.per_class.map((p) => p.activity), values: t.per_class.map((p) => p.f1), colors: ACT.map((a) => COLORS[a]), max: 1, fmt: (v) => v.toFixed(2) });
+
+  const g3 = h(`<div class="grid g2" style="margin-top:16px"></div>`); root.appendChild(g3);
+  const cv = box("Validation accuracy per GroupShuffle fold"); g3.appendChild(cv);
+  SX.bars(cv.lastElementChild, { labels: m.val_folds.map((_, i) => "Fold " + (i + 1)), values: m.val_folds, max: 1, fmt: (v) => pct(v, 1) });
+  const cmp = box("Comparison with state of the art (paper Table II)"); g3.appendChild(cmp);
+  const rows = [["Wang et al. [20]", "Hierarchical LSTM", 0.7942], ["Mukherjee et al. [21]", "SmartARM", 0.80], ["Gao et al. [22]", "Multi-view CNN", 0.8175],
+                ["Chen and Liu [23]", "Attention-based GR", 0.8321], ["Paper (proposed)", "XGBoost", 0.8667], ["This app (re-trained)", "XGBoost pipeline", t.accuracy]];
+  SX.bars(cmp.lastElementChild, { labels: rows.map((r) => r[1]), values: rows.map((r) => r[2]), max: 1, labelW: 160, fmt: (v) => pct(v, 2),
+    colors: rows.map((r, i) => i === 5 ? "#22c55e" : i === 4 ? "#a855f7" : "#64748b") });
+
+  const g4 = h(`<div class="grid g2" style="margin-top:16px"></div>`); root.appendChild(g4);
+  const hf = box(`HFIA feature optimisation: ${d.hfia.n_total} → ${d.n_selected} features`); g4.appendChild(hf);
+  hf.lastElementChild.innerHTML = `<table><tr><td class="muted">fitness of the kept subset</td><td><b>${d.hfia.fitness.toFixed(4)}</b> (Acc − 0.02·Ns/Nt)</td></tr>
+    <tr><td class="muted">hold-out accuracy (random forest)</td><td><b>${pct(d.hfia.acc, 2)}</b></td></tr>${Object.entries(d.hfia.settings).map(([k, v]) =>
+    `<tr><td class="muted">${esc(k.replace(/_/g, " "))}</td><td><b>${esc(v)}</b></td></tr>`).join("")}</table>`;
+  const att = box("AFF group attention α"); g4.appendChild(att);
+  SX.donut(att.lastElementChild, { labels: d.groups, values: d.alpha, colors: ["#22d3ee", "#a855f7", "#f97316", "#22c55e"], center: "α", sub: "sum = 1", fmt: (v) => v.toFixed(3) });
+
+  const imp = box("Top 20 features XGBoost relies on", ""); imp.style.marginTop = "16px"; root.appendChild(imp);
+  SX.bars(imp.lastElementChild, { labels: m.importance.map((x) => x.feature), values: m.importance.map((x) => x.value), labelW: 220, rowH: 22, fmt: (v) => v.toFixed(3) });
+
+  const tpl = box(`Soft-DTW activity barycenters (paper's step 7) · feature ${esc(d.dtw_feature)}`); tpl.style.marginTop = "16px"; root.appendChild(tpl);
+  SX.line(tpl.lastElementChild, { xLabel: "window index in sequence", series: d.templates.map((tp) => ({ name: tp.activity, color: COLORS[tp.activity], data: tp.seq, width: 1.8 })) });
+
+  const v = m.verification;
+  if (v) root.appendChild(h(`<div class="card" style="margin-top:16px"><div class="chart-title">✅ Same code as the paper</div>
+    <div class="muted">Steps 1–4 of this app were run on the raw WISDM file and compared with the paper's own <code>extracted_features.csv</code>:
+    <b style="color:var(--text)">${v.matched_windows.toLocaleString()} of ${v.paper_windows.toLocaleString()}</b> windows matched, and
+    <b style="color:var(--ok)">${v.values_identical_pct}%</b> of their 287 feature values are identical. The attention-fusion output differs from the paper's file by at most ${v.aff_max_abs_diff.toExponential(1)}.
+    The classifier is trained exactly like <code>Activity_Classification.py</code>; the paper's own saved run scored ${pct(m.paper.saved_run_test, 2)} on the same split.</div></div>`));
+
+  root.appendChild(h(`<div class="card small muted" style="margin-top:16px">Built ${esc(m.trained_at)} in ${m.train_seconds} s.
+    ${m.n_windows.train} training windows from ${m.train_users.length} users; ${m.n_windows.test} test windows from users ${m.test_users.map(esc).join(", ")}.
+    XGBoost: ${Object.entries(m.xgb_params).map(([k, v]) => `${k}=${v}`).join(", ")}. Retrain with <code>.venv\\Scripts\\python.exe -m sentinel_runtime.har.train</code>.</div>`));
+})();
+</script>
+</body>
+</html>

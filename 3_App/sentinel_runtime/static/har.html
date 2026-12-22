@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sensor Pipeline · SENTINELAI</title>
+<link rel="stylesheet" href="/assets/theme.css">
+<style>
+  .layout { display: grid; grid-template-columns: 280px minmax(0, 1fr); gap: 20px; align-items: start; }
+  @media (max-width: 900px) { .layout { grid-template-columns: 1fr; } }
+  .stepper { position: sticky; top: 74px; padding: 14px; }
+  .st { display: flex; gap: 10px; align-items: center; padding: 9px 10px; border-radius: 12px; cursor: pointer; color: var(--muted); font-size: 14px; }
+  .st:hover { background: var(--bg2); }
+  .st .dot { width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; font-size: 13px; font-weight: 700; flex: none;
+             background: var(--bg2); border: 1px solid var(--line); color: var(--muted); }
+  .st.done .dot { background: rgba(34, 197, 94, .18); border-color: rgba(34, 197, 94, .5); color: var(--ok); }
+  .st.on { background: linear-gradient(135deg, rgba(34, 211, 238, .14), rgba(168, 85, 247, .16)); color: var(--text); }
+  .st.on .dot { background: var(--grad); color: #fff; border: 0; }
+  .st.lock { opacity: .45; cursor: not-allowed; }
+  .drop { border: 2px dashed var(--line); border-radius: 16px; padding: 34px; text-align: center; transition: .2s; cursor: pointer; }
+  .drop.over, .drop:hover { border-color: var(--accent); background: rgba(34, 211, 238, .06); }
+  .ask { border-left: 4px solid var(--accent2); background: var(--bg2); padding: 14px 16px; border-radius: 0 12px 12px 0; margin: 14px 0; }
+  .fields { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 14px; margin-top: 12px; }
+  .stephead { display: flex; gap: 14px; align-items: center; }
+  .stephead .ic { font-size: 30px; width: 58px; height: 58px; display: grid; place-items: center; border-radius: 16px; background: var(--bg2); border: 1px solid var(--line); }
+  .progress { height: 6px; border-radius: 6px; background: var(--grid); overflow: hidden; margin-top: 10px; }
+  .progress > div { height: 100%; background: var(--grad); transition: width .4s; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="row" style="margin-bottom:18px">
+    <div>
+      <h1><span class="grad-text">Sensor Activity Pipeline</span></h1>
+      <div class="muted">Your raw accelerometer file goes through the 9 steps of the activity model, one at a time. Each step asks for your settings, then shows what happened.</div>
+    </div>
+  </div>
+  <div id="modelWarn"></div>
+  <div class="layout">
+    <aside class="card stepper"><div id="stepper"></div><div class="progress"><div id="prog" style="width:0"></div></div></aside>
+    <main id="main"></main>
+  </div>
+</div>
+<script src="/assets/app.js"></script>
+<script src="/assets/steps.js"></script>
+<script>
+const { api, $, h, esc, pill } = SX, { STEPS, renderStep, renderSummary } = SXSTEPS;
+const S = { sid: null, summary: null, params: null, results: {}, cur: 0 };
+
+function done(n) { return n === 0 ? !!S.sid : n === 10 ? !!S.results[9] : !!S.results[n]; }
+function open(n) { return n === 0 || (n === 10 ? !!S.results[9] : (S.sid && (n === 1 || S.results[n - 1]))); }
+function stepper() {
+  const items = [[0, "Upload raw data", "📄"], ...STEPS.map((s) => [s.n, s.title.split(" · ")[0], s.n]), [10, "Visual report", "📊"]];
+  $("#stepper").innerHTML = items.map(([n, t, d]) =>
+    `<div class="st ${S.cur === n ? "on" : ""} ${done(n) ? "done" : ""} ${open(n) ? "" : "lock"}" data-n="${n}"><span class="dot">${done(n) && S.cur !== n ? "✓" : d}</span>${esc(t)}</div>`).join("");
+  $("#stepper").querySelectorAll(".st").forEach((e) => e.onclick = () => { const n = +e.dataset.n; if (open(n)) show(n); });
+  $("#prog").style.width = (Object.keys(S.results).length / 9 * 100) + "%";
+}
+
+function remember() { SX.store("sx-har-sid", S.sid); history.replaceState(null, "", "/har?sid=" + S.sid); }
+
+async function upload(body, name, sample) {
+  const m = $("#main");
+  m.querySelector("#upmsg").innerHTML = `<div class="notice info row"><span class="spin" style="border-top-color:var(--accent)"></span> Reading ${esc(name)}…</div>`;
+  try {
+    const url = sample ? `/api/har/sessions?sample=${encodeURIComponent(sample)}` : `/api/har/sessions?name=${encodeURIComponent(name)}`;
+    const r = await api(url, { method: "POST", body: sample ? null : body });
+    Object.assign(S, { sid: r.id, summary: r.summary, params: r.params, results: {} });
+    remember(); show(0);
+  } catch (e) { m.querySelector("#upmsg").innerHTML = `<div class="notice err">${esc(e.message)}</div>`; }
+}
+
+async function showUpload(m) {
+  const c = h(`<div class="card fade">
+    <div class="stephead"><div class="ic">📄</div><div><div class="muted small">STEP 0</div><h2 style="margin:0">Give me your raw sensor data</h2></div></div>
+    <div class="ask"><b>Which file should I analyse?</b><div class="small muted">A .txt with accelerometer readings. Accepted lines:
+      <code>user,activity,timestamp,x,y,z;</code> (WISDM raw), <code>timestamp,x,y,z</code> or <code>x,y,z</code>. Labels are optional.</div></div>
+    <label class="drop" id="drop"><input type="file" accept=".txt,.csv" hidden id="file">
+      <div style="font-size:40px">⬆️</div><b>Drop your .txt here or click to choose</b><div class="muted small">up to 200 MB</div></label>
+    <div style="margin-top:16px"><div class="chart-title">…or try a demo file from users the model has never seen</div><div class="row" id="samples"><span class="muted small">loading…</span></div></div>
+    <div id="upmsg" style="margin-top:14px"></div></div>`);
+  m.appendChild(c);
+  const drop = c.querySelector("#drop"), inp = c.querySelector("#file");
+  const go = (f) => f && upload(f, f.name);
+  inp.onchange = () => go(inp.files[0]);
+  drop.ondragover = (e) => { e.preventDefault(); drop.classList.add("over"); };
+  drop.ondragleave = () => drop.classList.remove("over");
+  drop.ondrop = (e) => { e.preventDefault(); drop.classList.remove("over"); go(e.dataTransfer.files[0]); };
+  try {
+    const list = await api("/api/har/samples");
+    c.querySelector("#samples").innerHTML = list.map((s) => `<button class="btn ghost sm" data-s="${esc(s.name)}">🧪 ${esc(s.name)} <span class="muted">${s.kb} KB</span></button>
+      <a class="small" href="/api/har/samples/${encodeURIComponent(s.name)}" download>download</a>`).join("") || "<span class='muted small'>No samples yet.</span>";
+    c.querySelectorAll("[data-s]").forEach((b) => b.onclick = () => upload(null, b.dataset.s, b.dataset.s));
+  } catch (e) { c.querySelector("#samples").innerHTML = `<span class="muted small">${esc(e.message)}</span>`; }
+  if (S.summary) {
+    const r = h(`<div class="card fade"><div class="row"><h2 style="margin:0">📊 ${esc(S.summary.name)}</h2><span class="spacer"></span>
+      <button class="btn ghost" id="all">⚡ Run all 9 steps</button><button class="btn" id="next">Start step 1 →</button></div><div id="sum" style="margin-top:14px"></div></div>`);
+    m.appendChild(r);
+    renderSummary(S.summary, r.querySelector("#sum"));
+    r.querySelector("#next").onclick = () => show(1);
+    r.querySelector("#all").onclick = runAll;
+  }
+}
+
+async function runAll(ev) {
+  const b = ev.currentTarget; b.disabled = true; b.innerHTML = `<span class="spin"></span> Running all steps…`;
+  try { const r = await api(`/api/har/sessions/${S.sid}/run-all`, { method: "POST" }); S.results = {}; for (const k in r.results) S.results[+k] = r.results[k]; show(9); }
+  catch (e) { b.disabled = false; b.textContent = "⚡ Run all 9 steps"; alert(e.message); }
+}
+
+function field(f) {
+  if (f.weights) {
+    const w = S.params.mkf_weights;
+    return `<div style="grid-column:1/-1"><div class="small muted" style="margin-bottom:6px">${f.l} — normalised to sum 1</div><div class="fields">${f.weights.map((n, i) =>
+      `<label class="field"><b>${n}: <span id="wv${i}">${(+w[i]).toFixed(2)}</span></b><input type="range" min="0" max="1" step="0.01" value="${w[i]}" data-w="${i}" oninput="document.getElementById('wv${i}').textContent=(+this.value).toFixed(2)"></label>`).join("")}</div></div>`;
+  }
+  const v = f.k === "inspect" ? (S.params.inspect ?? 0) : S.params[f.k];
+  return `<label class="field"><b>${f.l}</b><input type="number" data-k="${f.k}" value="${v}" min="${f.min}" max="${f.max}" step="${f.step}"><span class="small">${f.hint || ""}</span></label>`;
+}
+
+function showStep(m, n) {
+  const st = STEPS[n - 1];
+  const c = h(`<div class="card fade">
+    <div class="stephead"><div class="ic">${st.icon}</div><div><div class="muted small">STEP ${n} OF 9</div><h2 style="margin:0">${st.title}</h2></div></div>
+    <p class="muted" style="margin:14px 0 8px">${st.desc}</p><div class="eq">${st.eq}</div>
+    <div class="ask"><b>❓ ${st.ask}</b>${st.fields.length ? `<div class="fields">${st.fields.map(field).join("")}</div>` : ""}</div>
+    <div class="row"><button class="btn" id="run">${S.results[n] ? "↻ Run again" : "▶ Yes, run step " + n}</button>
+      ${n > 1 ? `<button class="btn ghost" id="back">← Back</button>` : ""}<span class="spacer"></span>
+      <button class="btn ghost" id="next" ${S.results[n] ? "" : "disabled"}>${n === 9 ? "Finish → report" : "Next step →"}</button></div>
+    <div id="msg" style="margin-top:12px"></div></div>`);
+  const out = h(`<div class="card fade" id="out" style="${S.results[n] ? "" : "display:none"}"></div>`);
+  m.append(c, out);
+  if (S.results[n]) renderStep(n, S.results[n], out, S.summary);
+  c.querySelector("#next").onclick = () => show(n + 1);
+  if (c.querySelector("#back")) c.querySelector("#back").onclick = () => show(n - 1);
+  c.querySelector("#run").onclick = async (ev) => {
+    const b = ev.currentTarget, body = {};
+    c.querySelectorAll("[data-k]").forEach((i) => body[i.dataset.k] = +i.value);
+    const ws = [...c.querySelectorAll("[data-w]")];
+    if (ws.length) { body.mkf_weights = ws.map((i) => +i.value); if (body.mkf_weights.every((v) => v === 0)) { alert("At least one weight must be above 0."); return; } }
+    b.disabled = true; b.innerHTML = `<span class="spin"></span> Running…`; c.querySelector("#msg").innerHTML = "";
+    try {
+      const r = await api(`/api/har/sessions/${S.sid}/steps/${n}`, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
+      Object.assign(S.params, r.params || {});
+      for (const k in S.results) if (+k >= n) delete S.results[k];
+      S.results[n] = r; show(n);
+      setTimeout(() => $("#out").scrollIntoView({ behavior: "smooth", block: "start" }), 50);
+    } catch (e) { b.disabled = false; b.textContent = "▶ Run step " + n; c.querySelector("#msg").innerHTML = `<div class="notice err">${esc(e.message)}</div>`; }
+  };
+  const trained = { sigma_spatial: 5, sigma_color: 0.05, window: 200, overlap: 0.5, gamma: 1 };
+  c.querySelectorAll("[data-k]").forEach((i) => i.addEventListener("input", () => {
+    const off = Object.keys(trained).some((k) => { const e = c.querySelector(`[data-k=${k}]`); return e && +e.value !== trained[k]; });
+    c.querySelector("#msg").innerHTML = off ? `<div class="notice">The model was trained with the default values; changing them is fine for exploring but can lower accuracy.</div>` : "";
+  }));
+}
+
+function showReport(m) {
+  const r9 = S.results[9], ev = r9.evaluation;
+  m.appendChild(h(`<div class="card fade" style="text-align:center;padding:40px 20px">
+    <div style="font-size:56px">🎉</div><h2>All 9 steps finished</h2>
+    <p class="muted">${r9.n_windows} windows classified${ev ? ` with <b style="color:var(--ok)">${(ev.accuracy * 100).toFixed(1)}% accuracy</b>` : ""}. Most common activity: ${pill([...r9.distribution].sort((a, b) => b.seconds - a.seconds)[0].activity)}</p>
+    <div class="row" style="justify-content:center;margin-top:18px">
+      <a class="btn" href="/report?sid=${S.sid}">📊 Open the visual report</a>
+      <a class="btn ghost" href="/live-sensor?sid=${S.sid}">📡 Replay it as a live sensor</a>
+      <button class="btn ghost" onclick="Object.assign(S,{sid:null,summary:null,results:{}});history.replaceState(null,'','/har');show(0)">📄 Analyse another file</button></div></div>`));
+}
+
+function show(n) {
+  S.cur = n; stepper();
+  const m = $("#main"); m.innerHTML = "";
+  if (n === 0) showUpload(m); else if (n === 10) showReport(m); else showStep(m, n);
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+(async function init() {
+  try { await api("/api/har/model"); } catch (e) { $("#modelWarn").innerHTML = `<div class="notice err" style="margin-bottom:16px">${esc(e.message)}</div>`; }
+  const sid = new URLSearchParams(location.search).get("sid") || SX.store("sx-har-sid");
+  if (sid) {
+    try {
+      const r = await api(`/api/har/sessions/${sid}`);
+      Object.assign(S, { sid: r.id, summary: r.summary, params: r.params, results: {} });
+      for (const k in r.results) S.results[+k] = r.results[k];
+    } catch (e) { /* expired: start fresh */ }
+  }
+  const last = Math.max(0, ...Object.keys(S.results).map(Number));
+  show(last ? Math.min(last + 1, 10) : 0);
+})();
+</script>
+</body>
+</html>

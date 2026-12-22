@@ -1,0 +1,58 @@
+{
+  "n_clips_ok": 412,
+  "n_clips_err": 0,
+  "aggregate": {
+    "FrameDiff": {
+      "single": {
+        "hit": 144620,
+        "total": 237934,
+        "hit_anom": 10096,
+        "total_anom": 13205,
+        "frames_flagged": 77560,
+        "frames_total": 237934
+      },
+      "multi": {
+        "hit": 785159,
+        "total": 1312509,
+        "hit_anom": 98870,
+        "total_anom": 132293,
+        "frames_flagged": 201312,
+        "frames_total": 457372
+      },
+      "overall": {
+        "hit": 929779,
+        "total": 1550443,
+        "hit_anom": 108966,
+        "total_anom": 145498,
+        "frames_flagged": 327858,
+        "frames_total": 1147509
+      }
+    },
+    "MOG2_clean": {
+      "single": {
+        "hit": 170156,
+        "total": 237934,
+        "hit_anom": 11138,
+        "total_anom": 13205,
+        "frames_flagged": 142691,
+        "frames_total": 237934
+      },
+      "multi": {
+        "hit": 946989,
+        "total": 1312509,
+        "hit_anom": 109758,
+        "total_anom": 132293,
+        "frames_flagged": 336439,
+        "frames_total": 457372
+      },
+      "overall": {
+        "hit": 1117145,
+        "total": 1550443,
+        "hit_anom": 120896,
+        "total_anom": 145498,
+        "frames_flagged": 566603,
+        "frames_total": 1147509
+      }
+    }
+  }
+}

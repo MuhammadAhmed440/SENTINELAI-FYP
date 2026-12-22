@@ -1,0 +1,7834 @@
+{
+  "_schema": 1,
+  "_k": 30,
+  "clips": {
+    "1_001_0": {
+      "n_frames": 5480,
+      "n_anomalous_frames": 0,
+      "frames_with_actor": 1619,
+      "elapsed_sec": 67.5,
+      "fps": 81.2,
+      "frames_flagged": {
+        "FrameDiff": 1995,
+        "MOG2_clean": 2157
+      },
+      "frames_flagged_no_safetynet": {
+        "FrameDiff": 1876,
+        "MOG2_clean": 2042
+      },
+      "max_blackout_frames": {
+        "FrameDiff": 29,
+        "MOG2_clean": 1
+      }
+    },
+    "1_002_0": {
+      "n_frames": 5399,
+      "n_anomalous_frames": 0,
+      "frames_with_actor": 4071,
+      "elapsed_sec": 73.9,
+      "fps": 73.1,
+      "frames_flagged": {
+        "FrameDiff": 2232,
+        "MOG2_clean": 2562
+      },
+      "frames_flagged_no_safetynet": {
+        "FrameDiff": 2121,
+        "MOG2_clean": 2463
+      },
+      "max_blackout_frames": {
+        "FrameDiff": 29,
+        "MOG2_clean": 29
+      }
+    },
+    "1_003_0": {
+      "n_frames": 6299,
+      "n_anomalous_frames": 0,
+      "frames_with_actor": 2298,
+      "elapsed_sec": 82.1,
+      "fps": 76.7,
+      "frames_flagged": {
+        "FrameDiff": 2427,
+        "MOG2_clean": 2687
+      },
+      "frames_flagged_no_safetynet": {
+        "FrameDiff": 2297,
+        "MOG2_clean": 2561
+      },
+      "max_blackout_frames": {
+        "FrameDiff": 29,
+        "MOG2_clean": 29
+      }
+    },
+    "1_004_0": {
+      "n_frames": 4049,
+      "n_anomalous_frames": 0,
+      "frames_with_actor": 1292,
+      "elapsed_sec": 53.1,
+      "fps": 76.3,
+      "frames_flagged": {
+        "FrameDiff": 1317,
+        "MOG2_clean": 1619
+      },
+      "frames_flagged_no_safetynet": {
+        "FrameDiff": 1225,
+        "MOG2_clean": 1537
+      },
+      "max_blackout_frames": {
+        "FrameDiff": 29,
+        "MOG2_clean": 18
+      }
+    },
+    "1_005_0": {
+      "n_frames": 5399,
+      "n_anomalous_frames": 0,
+      "frames_with_actor": 1904,
+      "elapsed_sec": 72.6,
+      "fps": 74.3,
+      "frames_flagged": {
+        "FrameDiff": 1755,
+        "MOG2_clean": 2881
+      },
+      "frames_flagged_no_safetynet": {
+        "FrameDiff": 1629,
+        "MOG2_clean": 2794
+      },
+      "max_blackout_frames": {
+        "FrameDiff": 29,
+        "MOG2_clean": 26
+      }
+    },
+    "1_006_0": {
+      "n_frames": 5399,
+      "n_anomalous_frames": 0,
+      "frames_with_actor": 1866,
+      "elapsed_sec": 75.4,
+      "fps": 71.6,
+      "frames_flagged": {
+        "FrameDiff": 1850,
+        "MOG2_clean": 2424
+      },
+      "frames_flagged_no_safetynet": {
+        "FrameDiff": 1723,
+        "MOG2_clean": 2324
+      },
+      "max_blackout_frames": {
+        "FrameDiff": 29,
+        "MOG2_clean": 15
+      }
+    },
+    "1_007_0": {
+      "n_frames": 5399,
+      "n_anomalous_frames": 0,
+      "frames_with_actor": 823,
+      "elapsed_sec": 72.0,
+      "fps": 74.9,
+      "frames_flagged": {
+        "FrameDiff": 1343,
+        "MOG2_clean": 1968
+      },
+      "frames_flagged_no_safetynet": {
+        "FrameDiff": 1203,
+        "MOG2_clean": 1849
+      },
+      "max_blackout_frames": {
+        "FrameDiff": 29,
+        "MOG2_clean": 24
+      }
+    },
+    "1_008_0": {
+      "n_frames": 5399,
+      "n_anomalous_frames": 0,
+      "frames_with_actor": 774,
+      "elapsed_sec": 73.8,
+      "fps": 73.1,
+      "frames_flagged": {
+        "FrameDiff": 1032,
+        "MOG2_clean": 1264
+      },
+      "frames_flagged_no_safetynet": {
+        "FrameDiff": 883,
+        "MOG2_clean": 1123
+      },
+      "max_blackout_frames": {
+        "FrameDiff": 29,
+        "MOG2_clean": 5
+      }
+    },
+    "1_009_0": {
+      "n_frames": 5399,
+      "n_anomalous_frames": 0,
+      "frames_with_actor": 0,
+      "elapsed_sec": 71.7,
+      "fps": 75.3,
+      "frames_flagged": {
+        "FrameDiff": 506,
+        "MOG2_clean": 503
+      },
+      "frames_flagged_no_safetynet": {
+        "FrameDiff": 338,
+        "MOG2_clean": 335
+      },
+      "max_blackout_frames": {
+        "FrameDiff": 0,
+        "MOG2_clean": 0
+      }
+    },
+    "1_010_0": {
+      "n_frames": 6299,
+      "n_anomalous_frames": 0,
+      "frames_with_actor": 670,
+      "elapsed_sec": 91.5,
+      "fps": 68.9,
+      "frames_flagged": {
+        "FrameDiff": 1054,
+        "MOG2_clean": 1425
+      },
+      "frames_flagged_no_safetynet": {
+        "FrameDiff": 875,
+        "MOG2_clean": 1259
+      },
+      "max_blackout_frames": {
+        "FrameDiff": 29,
+        "MOG2_clean": 18
+      }
+    },
+    "1_011_0": {
+      "n_frames": 4199,
+      "n_anomalous_frames": 0,
+      "frames_with_actor": 0,
+      "elapsed_sec": 60.3,
+      "fps": 69.6,
+      "frames_flagged": {
+        "FrameDiff": 140,
+        "MOG2_clean": 140
+      },
+      "frames_flagged_no_safetynet": {
+        "FrameDiff": 0,
+        "MOG2_clean": 0
+      },
+      "max_blackout_frames": {
+        "FrameDiff": 0,
+        "MOG2_clean": 0
+      }
+    },
+    "1_012_0": {
+      "n_frames": 5399,
+      "n_anomalous_frames": 0,
+      "frames_with_actor": 0,
+      "elapsed_sec": 78.0,
+      "fps": 69.2,
+      "frames_flagged": {
+        "FrameDiff": 302,
+        "MOG2_clean": 318
+      },
+      "frames_flagged_no_safetynet": {
+        "FrameDiff": 127,
+        "MOG2_clean": 143
+      },
+      "max_blackout_frames": {
+        "FrameDiff": 0,
+        "MOG2_clean": 0
+      }
+    },
+    "1_013_0": {
+      "n_frames": 5399,
+      "n_anomalous_frames": 0,
+      "frames_with_actor": 1377,
+      "elapsed_sec": 77.9,
+      "fps": 69.3,
+      "frames_flagged": {
+        "FrameDiff": 1188,
+        "MOG2_clean": 1754
+      },
+      "frames_flagged_no_safetynet": {
+        "FrameDiff": 1043,
+        "MOG2_clean": 1627
+      },
+      "max_blackout_frames": {
+        "FrameDiff": 29,
+        "MOG2_clean": 29
+      }
+    },
+    "1_014_0": {
+      "n_frames": 5399,
+      "n_anomalous_frames": 0,
+      "frames_with_actor": 4152,
+      "elapsed_sec": 72.8,
+      "fps": 74.1,
+      "frames_flagged": {
+        "FrameDiff": 1983,
+        "MOG2_clean": 2854
+      },
+      "frames_flagged_no_safetynet": {
+        "FrameDiff": 1866,
+        "MOG2_clean": 2766
+      },
+      "max_blackout_frames": {
+        "FrameDiff": 29,
+        "MOG2_clean": 29
+      }
+    },
+    "1_015_0": {
+      "n_frames": 5399,
+      "n_anomalous_frames": 0,
+      "frames_with_actor": 837,
+      "elapsed_sec": 69.6,
+      "fps": 77.5,
+      "frames_flagged": {
+        "FrameDiff": 1052,
+        "MOG2_clean": 1550
+      },
+      "frames_flagged_no_safetynet": {
+        "FrameDiff": 903,
+        "MOG2_clean": 1418
+      },
+      "max_blackout_frames": {
+        "FrameDiff": 29,
+        "MOG2_clean": 29
+      }
+    },
+    "1_016_0": {
+      "n_frames": 5399,
+      "n_anomalous_frames": 0,
+      "frames_with_actor": 2013,
+      "elapsed_sec": 72.8,
+      "fps": 74.2,
+      "frames_flagged": {
+        "FrameDiff": 1762,
+        "MOG2_clean": 2164
+      },
+      "frames_flagged_no_safetynet": {
+        "FrameDiff": 1638,
+        "MOG2_clean": 2053
+      },
+      "max_blackout_frames": {
+        "FrameDiff": 29,
+        "MOG2_clean": 29
+      }
+    },
+    "1_017_0": {
+      "n_frames": 5399,
+      "n_anomalous_frames": 0,
+      "frames_with_actor": 603,
+      "elapsed_sec": 77.0,
+      "fps": 70.1,
+      "frames_flagged": {
+        "FrameDiff": 667,
+        "MOG2_clean": 794
+      },
+      "frames_flagged_no_safetynet": {
+        "FrameDiff": 503,
+        "MOG2_clean": 634
+      },
+      "max_blackout_frames": {
+        "FrameDiff": 29,
+        "MOG2_clean": 29
+      }
+    },
+    "1_018_0": {
+      "n_frames": 5399,
+      "n_anomalous_frames": 0,
+      "frames_with_actor": 2460,
+      "elapsed_sec": 83.9,
+      "fps": 64.3,
+      "frames_flagged": {
+        "FrameDiff": 1673,
+        "MOG2_clean": 2569
+      },
+      "frames_flagged_no_safetynet": {
+        "FrameDiff": 1543,
+        "MOG2_clean": 2469
+      },
+      "max_blackout_frames": {
+        "FrameDiff": 29,
+        "MOG2_clean": 29
+      }
+    },
+    "1_019_0": {
+      "n_frames": 5399,
+      "n_anomalous_frames": 0,
+      "frames_with_actor": 2682,
+      "elapsed_sec": 86.2,
+      "fps": 62.7,
+      "frames_flagged": {
+        "FrameDiff": 2027,
+        "MOG2_clean": 2450
+      },
+      "frames_flagged_no_safetynet": {
+        "FrameDiff": 1909,
+        "MOG2_clean": 2345
+      },
+      "max_blackout_frames": {
+        "FrameDiff": 29,
+        "MOG2_clean": 29
+      }
+    },
+    "1_020_0": {
+      "n_frames": 5399,
+      "n_anomalous_frames": 0,
+      "frames_with_actor": 5397,
+      "elapsed_sec": 84.9,
+      "fps": 63.6,
+      "frames_flagged": {
+        "FrameDiff": 1343,
+        "MOG2_clean": 2554
+      },
+      "frames_flagged_no_safetynet": {
+        "FrameDiff": 1202,
+        "MOG2_clean": 2455
+      },
+      "max_blackout_frames": {
+        "FrameDiff": 29,
+        "MOG2_clean": 29
+      }
+    },
+    "1_021_0": {
+      "n_frames": 5399,
+      "n_anomalous_frames": 0,
+      "frames_with_actor": 5314,
+      "elapsed_sec": 86.7,
+      "fps": 62.3,
+      "frames_flagged": {
+        "FrameDiff": 2769,
+        "MOG2_clean": 3813
+      },
+      "frames_flagged_no_safetynet": {
+        "FrameDiff": 2674,
+        "MOG2_clean": 3758
+      },
+      "max_blackout_frames": {
+        "FrameDiff": 29,
+        "MOG2_clean": 29
+      }
+    },
+    "1_022_0": {
+      "n_frames": 5399,
+      "n_anomalous_frames": 0,
+      "frames_with_actor": 1979,
+      "elapsed_sec": 86.3,
+      "fps": 62.6,
+      "frames_flagged": {
+        "FrameDiff": 1516,
+        "MOG2_clean": 2412
+      },
+      "frames_flagged_no_safetynet": {
+        "FrameDiff": 1380,
+        "MOG2_clean": 2310
+      },
+      "max_blackout_frames": {
+        "FrameDiff": 29,
+        "MOG2_clean": 29
+      }
+    },
+    "1_023_0": {
+      "n_frames": 5399,
+      "n_anomalous_frames": 0,
+      "frames_with_actor": 4528,
+      "elapsed_sec": 87.2,
+      "fps": 61.9,
+      "frames_flagged": {
+        "FrameDiff": 1664,
+        "MOG2_clean": 2308
+      },
+      "frames_flagged_no_safetynet": {
+        "FrameDiff": 1536,
+        "MOG2_clean": 2202
+      },
+      "max_blackout_frames": {
+        "FrameDiff": 29,
+        "MOG2_clean": 29
+      }
+    },
+    "1_024_0": {
+      "n_frames": 5399,
+      "n_anomalous_frames": 0,
+      "frames_with_actor": 4364,
+      "elapsed_sec": 81.7,
+      "fps": 66.0,
+      "frames_flagged": {
+        "FrameDiff": 1093,
+        "MOG2_clean": 1369
+      },
+      "frames_flagged_no_safetynet": {
+        "FrameDiff": 944,
+        "MOG2_clean": 1227
+      },
+      "max_blackout_frames": {
+        "FrameDiff": 29,
+        "MOG2_clean": 29
+      }
+    },
+    "1_025_0": {
+      "n_frames": 5399,
+      "n_anomalous_frames": 0,
+      "frames_with_actor": 771,
+      "elapsed_sec": 83.4,
+      "fps": 64.7,
+      "frames_flagged": {
+        "FrameDiff": 1059,
+        "MOG2_clean": 1109
+      },
+      "frames_flagged_no_safetynet": {
+        "FrameDiff": 910,
+        "MOG2_clean": 961
+      },
+      "max_blackout_frames": {
+        "FrameDiff": 10,
+        "MOG2_clean": 0
+      }
+    },
+    "1_026_0": {
+      "n_frames": 4199,
+      "n_anomalous_frames": 0,
+      "frames_with_actor": 0,
+      "elapsed_sec": 64.2,
+      "fps": 65.4,
+      "frames_flagged": {
+        "FrameDiff": 387,
+        "MOG2_clean": 383
+      },
+      "frames_flagged_no_safetynet": {
+        "FrameDiff": 256,
+        "MOG2_clean": 251
+      },
+      "max_blackout_frames": {
+        "FrameDiff": 0,
+        "MOG2_clean": 0
+      }
+    },
+    "1_027_0": {
+      "n_frames": 4199,
+      "n_anomalous_frames": 0,
+      "frames_with_actor": 247,
+      "elapsed_sec": 58.7,
+      "fps": 71.6,
+      "frames_flagged": {
+        "FrameDiff": 508,
+        "MOG2_clean": 512
+      },
+      "frames_flagged_no_safetynet": {
+        "FrameDiff": 380,
+        "MOG2_clean": 385
+      },
+      "max_blackout_frames": {
+        "FrameDiff": 0,
+        "MOG2_clean": 0
+      }
+    },
+    "1_028_0": {
+      "n_frames": 2099,
+      "n_anomalous_frames": 0,
+      "frames_with_actor": 1040,
+      "elapsed_sec": 30.0,
+      "fps": 70.0,
+      "frames_flagged": {
+        "FrameDiff": 1316,
+        "MOG2_clean": 1367
+      },
+      "frames_flagged_no_safetynet": {
+        "FrameDiff": 1290,
+        "MOG2_clean": 1342
+      },
+      "max_blackout_frames": {
+        "FrameDiff": 27,
+        "MOG2_clean": 14
+      }
+    },
+    "1_029_0": {
+      "n_frames": 899,
+      "n_anomalous_frames": 0,
+      "frames_with_actor": 500,
+      "elapsed_sec": 12.7,
+      "fps": 70.9,
+      "frames_flagged": {
+        "FrameDiff": 629,
+        "MOG2_clean": 738
+      },
+      "frames_flagged_no_safetynet": {
+        "FrameDiff": 619,
+        "MOG2_clean": 732
+      },
+      "max_blackout_frames": {
+        "FrameDiff": 6,
+        "MOG2_clean": 0
+      }
+    },
+    "1_030_0": {
+      "n_frames": 1799,
+      "n_anomalous_frames": 0,
+      "frames_with_actor": 211,
+      "elapsed_sec": 25.3,
+      "fps": 71.0,
+      "frames_flagged": {
+        "FrameDiff": 436,
+        "MOG2_clean": 467
+      },
+      "frames_flagged_no_safetynet": {
+        "FrameDiff": 388,
+        "MOG2_clean": 420
+      },
+      "max_blackout_frames": {
+        "FrameDiff": 0,
+        "MOG2_clean": 17
+      }
+    },
+    "1_031_0": {
+      "n_frames": 3749,
+      "n_anomalous_frames": 0,
+      "frames_with_actor": 2748,
+      "elapsed_sec": 51.3,
+      "fps": 73.0,
+      "frames_flagged": {
+        "FrameDiff": 1707,
+        "MOG2_clean": 2325
+      },
+      "frames_flagged_no_safetynet": {
+        "FrameDiff": 1635,
+        "MOG2_clean": 2277
+      },
+      "max_blackout_frames": {
+        "FrameDiff": 29,
+        "MOG2_clean": 29
+      }
+    },
+    "1_032_0": {
+      "n_frames": 3299,
+      "n_anomalous_frames": 0,
+      "frames_with_actor": 2314,
+      "elapsed_sec": 43.8,
+      "fps": 75.2,
+      "frames_flagged": {
+        "FrameDiff": 1780,
+        "MOG2_clean": 2121
+      },
+      "frames_flagged_no_safetynet": {
+        "FrameDiff": 1729,
+        "MOG2_clean": 2080
+      },
+      "max_blackout_frames": {
+        "FrameDiff": 29,
+        "MOG2_clean": 29
+      }
+    },
+    "1_033_0": {
+      "n_frames": 1799,
+      "n_anomalous_frames": 0,
+      "frames_with_actor": 321,
+      "elapsed_sec": 24.8,
+      "fps": 72.5,
+      "frames_flagged": {
+        "FrameDiff": 456,
+        "MOG2_clean": 584
+      },
+      "frames_flagged_no_safetynet": {
+        "FrameDiff": 407,
+        "MOG2_clean": 543
+      },
+      "max_blackout_frames": {
+        "FrameDiff": 20,
+        "MOG2_clean": 14
+      }
+    },
+    "1_034_0": {
+      "n_frames": 2309,
+      "n_anomalous_frames": 0,
+      "frames_with_actor": 967,
+      "elapsed_sec": 31.7,
+      "fps": 72.9,
+      "frames_flagged": {
+        "FrameDiff": 873,
+        "MOG2_clean": 995
+      },
+      "frames_flagged_no_safetynet": {
+        "FrameDiff": 824,
+        "MOG2_clean": 950
+      },
+      "max_blackout_frames": {
+        "FrameDiff": 29,
+        "MOG2_clean": 14
+      }
+    },
+    "1_035_0": {
+      "n_frames": 4049,
+      "n_anomalous_frames": 0,
+      "frames_with_actor": 1188,
+      "elapsed_sec": 56.1,
+      "fps": 72.1,
+      "frames_flagged": {
+        "FrameDiff": 1205,
+        "MOG2_clean": 1335
+      },
+      "frames_flagged_no_safetynet": {
+        "FrameDiff": 1107,
+        "MOG2_clean": 1241
+      },
+      "max_blackout_frames": {
+        "FrameDiff": 29,
+        "MOG2_clean": 0
+      }
+    },
+    "1_036_0": {
+      "n_frames": 1199,
+      "n_anomalous_frames": 0,
+      "frames_with_actor": 304,
+      "elapsed_sec": 16.3,
+      "fps": 73.6,
+      "frames_flagged": {
+        "FrameDiff": 351,
+        "MOG2_clean": 376
+      },
+      "frames_flagged_no_safetynet": {
+        "FrameDiff": 321,
+        "MOG2_clean": 347
+      },
+      "max_blackout_frames": {
+        "FrameDiff": 5,
+        "MOG2_clean": 3
+      }
+    },
+    "1_037_0": {
+      "n_frames": 1349,
+      "n_anomalous_frames": 0,
+      "frames_with_actor": 343,
+      "elapsed_sec": 19.4,
+      "fps": 69.6,
+      "frames_flagged": {
+        "FrameDiff": 653,
+        "MOG2_clean": 773
+      },
+      "frames_flagged_no_safetynet": {
+        "FrameDiff": 627,
+        "MOG2_clean": 752
+      },
+      "max_blackout_frames": {
+        "FrameDiff": 24,
+        "MOG2_clean": 3
+      }
+    },
+    "1_038_0": {
+      "n_frames": 989,
+      "n_anomalous_frames": 0,
+      "frames_with_actor": 506,
+      "elapsed_sec": 13.7,
+      "fps": 72.1,
+      "frames_flagged": {
+        "FrameDiff": 495,
+        "MOG2_clean": 547
+      },
+      "frames_flagged_no_safetynet": {
+        "FrameDiff": 477,
+        "MOG2_clean": 531
+      },
+      "max_blackout_frames": {
+        "FrameDiff": 15,
+        "MOG2_clean": 0
+      }
+    },
+    "1_039_0": {
+      "n_frames": 2999,
+      "n_anomalous_frames": 0,
+      "frames_with_actor": 1363,
+      "elapsed_sec": 41.5,
+      "fps": 72.3,
+      "frames_flagged": {
+        "FrameDiff": 1102,
+        "MOG2_clean": 1278
+      },
+      "frames_flagged_no_safetynet": {
+        "FrameDiff": 1036,
+        "MOG2_clean": 1218
+      },
+      "max_blackout_frames": {
+        "FrameDiff": 29,
+        "MOG2_clean": 29
+      }
+    },
+    "1_040_0": {
+      "n_frames": 3299,
+      "n_anomalous_frames": 0,
+      "frames_with_actor": 0,
+      "elapsed_sec": 46.8,
+      "fps": 70.5,
+      "frames_flagged": {
+        "FrameDiff": 228,
+        "MOG2_clean": 236
+      },
+      "frames_flagged_no_safetynet": {
+        "FrameDiff": 122,
+        "MOG2_clean": 130
+      },
+      "max_blackout_frames": {
+        "FrameDiff": 0,
+        "MOG2_clean": 0
+      }
+    },
+    "1_041_0": {
+      "n_frames": 3149,
+      "n_anomalous_frames": 0,
+      "frames_with_actor": 877,
+      "elapsed_sec": 43.9,
+      "fps": 71.7,
+      "frames_flagged": {
+        "FrameDiff": 1166,
+        "MOG2_clean": 1269
+      },
+      "frames_flagged_no_safetynet": {
+        "FrameDiff": 1095,
+        "MOG2_clean": 1205
+      },
+      "max_blackout_frames": {
+        "FrameDiff": 0,
+        "MOG2_clean": 0
+      }
+    },
+    "1_042_0": {
+      "n_frames": 2099,
+      "n_anomalous_frames": 0,
+      "frames_with_actor": 1101,
+      "elapsed_sec": 30.0,
+      "fps": 69.9,
+      "frames_flagged": {
+        "FrameDiff": 1007,
+        "MOG2_clean": 1102
+      },
+      "frames_flagged_no_safetynet": {
+        "FrameDiff": 969,
+        "MOG2_clean": 1069
+      },
+      "max_blackout_frames": {
+        "FrameDiff": 29,
+        "MOG2_clean": 29
+      }
+    },
+    "1_043_0": {
+      "n_frames": 5399,
+      "n_anomalous_frames": 0,
+      "frames_with_actor": 2199,
+      "elapsed_sec": 73.8,
+      "fps": 73.1,
+      "frames_flagged": {
+        "FrameDiff": 1215,
+        "MOG2_clean": 1729
+      },
+      "frames_flagged_no_safetynet": {
+        "FrameDiff": 1069,
+        "MOG2_clean": 1602
+      },
+      "max_blackout_frames": {
+        "FrameDiff": 29,
+        "MOG2_clean": 29
+      }
+    },
+    "1_044_0": {
+      "n_frames": 4859,
+      "n_anomalous_frames": 0,
+      "frames_with_actor": 1225,
+      "elapsed_sec": 68.2,
+      "fps": 71.3,
+      "frames_flagged": {
+        "FrameDiff": 1095,
+        "MOG2_clean": 1363
+      },
+      "frames_flagged_no_safetynet": {
+        "FrameDiff": 966,
+        "MOG2_clean": 1242
+      },
+      "max_blackout_frames": {
+        "FrameDiff": 29,
+        "MOG2_clean": 29
+      }
+    },
+    "1_045_0": {
+      "n_frames": 1049,
+      "n_anomalous_frames": 0,
+      "frames_with_actor": 528,
+      "elapsed_sec": 14.6,
+      "fps": 71.8,
+      "frames_flagged": {
+        "FrameDiff": 246,
+        "MOG2_clean": 345
+      },
+      "frames_flagged_no_safetynet": {
+        "FrameDiff": 220,
+        "MOG2_clean": 320
+      },
+      "max_blackout_frames": {
+        "FrameDiff": 29,
+        "MOG2_clean": 29
+      }
+    },
+    "1_046_0": {
+      "n_frames": 3299,
+      "n_anomalous_frames": 0,
+      "frames_with_actor": 1416,
+      "elapsed_sec": 47.3,
+      "fps": 69.8,
+      "frames_flagged": {
+        "FrameDiff": 1316,
+        "MOG2_clean": 1779
+      },
+      "frames_flagged_no_safetynet": {
+        "FrameDiff": 1249,
+        "MOG2_clean": 1728
+      },
+      "max_blackout_frames": {
+        "FrameDiff": 29,
+        "MOG2_clean": 28
+      }
+    },
+    "1_047_0": {
+      "n_frames": 5249,
+      "n_anomalous_frames": 0,
+      "frames_with_actor": 1374,
+      "elapsed_sec": 75.3,
+      "fps": 69.7,
+      "frames_flagged": {
+        "FrameDiff": 1094,
+        "MOG2_clean": 1519
+      },
+      "frames_flagged_no_safetynet": {
+        "FrameDiff": 950,
+        "MOG2_clean": 1390
+      },
+      "max_blackout_frames": {
+        "FrameDiff": 29,
+        "MOG2_clean": 29
+      }
+    },
+    "1_048_0": {
+      "n_frames": 7798,
+      "n_anomalous_frames": 0,
+      "frames_with_actor": 4253,
+      "elapsed_sec": 109.3,
+      "fps": 71.4,
+      "frames_flagged": {
+        "FrameDiff": 3822,
+        "MOG2_clean": 4208
+      },
+      "frames_flagged_no_safetynet": {
+        "FrameDiff": 3681,
+        "MOG2_clean": 4084
+      },
+      "max_blackout_frames": {
+        "FrameDiff": 29,
+        "MOG2_clean": 29
+      }
+    },
+    "1_049_0": {
+      "n_frames": 599,
+      "n_anomalous_frames": 0,
+      "frames_with_actor": 597,
+      "elapsed_sec": 8.5,
+      "fps": 70.3,
+      "frames_flagged": {
+        "FrameDiff": 314,
+        "MOG2_clean": 537
+      },
+      "frames_flagged_no_safetynet": {
+        "FrameDiff": 303,
+        "MOG2_clean": 534
+      },
+      "max_blackout_frames": {
+        "FrameDiff": 29,
+        "MOG2_clean": 21
+      }
+    },
+    "1_050_0": {
+      "n_frames": 5399,
+      "n_anomalous_frames": 0,
+      "frames_with_actor": 1366,
+      "elapsed_sec": 76.2,
+      "fps": 70.8,
+      "frames_flagged": {
+        "FrameDiff": 955,
+        "MOG2_clean": 1240
+      },
+      "frames_flagged_no_safetynet": {
+        "FrameDiff": 802,
+        "MOG2_clean": 1096
+      },
+      "max_blackout_frames": {
+        "FrameDiff": 29,
+        "MOG2_clean": 29
+      }
+    },
+    "1_051_0": {
+      "n_frames": 1799,
+      "n_anomalous_frames": 0,
+      "frames_with_actor": 1671,
+      "elapsed_sec": 24.4,
+      "fps": 73.7,
+      "frames_flagged": {
+        "FrameDiff": 865,
+        "MOG2_clean": 1529
+      },
+      "frames_flagged_no_safetynet": {
+        "FrameDiff": 833,
+        "MOG2_clean": 1519
+      },
+      "max_blackout_frames": {
+        "FrameDiff": 29,
+        "MOG2_clean": 29
+      }
+    },
+    "1_052_0": {
+      "n_frames": 1349,
+      "n_anomalous_frames": 0,
+      "frames_with_actor": 233,
+      "elapsed_sec": 19.2,
+      "fps": 70.3,
+      "frames_flagged": {
+        "FrameDiff": 191,
+        "MOG2_clean": 288
+      },
+      "frames_flagged_no_safetynet": {
+        "FrameDiff": 150,
+        "MOG2_clean": 251
+      },
+      "max_blackout_frames": {
+        "FrameDiff": 29,
+        "MOG2_clean": 0
+      }
+    },
+    "1_053_0": {
+      "n_frames": 1649,
+      "n_anomalous_frames": 0,
+      "frames_with_actor": 867,
+      "elapsed_sec": 22.6,
+      "fps": 72.8,
+      "frames_flagged": {
+        "FrameDiff": 880,
+        "MOG2_clean": 970
+      },
+      "frames_flagged_no_safetynet": {
+        "FrameDiff": 853,
+        "MOG2_clean": 946
+      },
+      "max_blackout_frames": {
+        "FrameDiff": 29,
+        "MOG2_clean": 29
+      }
+    },
+    "1_054_0": {
+      "n_frames": 989,
+      "n_anomalous_frames": 0,
+      "frames_with_actor": 238,
+      "elapsed_sec": 12.5,
+      "fps": 79.2,
+      "frames_flagged": {
+        "FrameDiff": 322,
+        "MOG2_clean": 357
+      },
+      "frames_flagged_no_safetynet": {
+        "FrameDiff": 298,
+        "MOG2_clean": 335
+      },
+      "max_blackout_frames": {
+        "FrameDiff": 0,
+        "MOG2_clean": 0
+      }
+    },
+    "1_055_0": {
+      "n_frames": 2609,
+      "n_anomalous_frames": 0,
+      "frames_with_actor": 1740,
+      "elapsed_sec": 36.8,
+      "fps": 70.8,
+      "frames_flagged": {
+        "FrameDiff": 1446,
+        "MOG2_clean": 1715
+      },
+      "frames_flagged_no_safetynet": {
+        "FrameDiff": 1406,
+        "MOG2_clean": 1685
+      },
+      "max_blackout_frames": {
+        "FrameDiff": 29,
+        "MOG2_clean": 29
+      }
+    },
+    "1_056_0": {
+      "n_frames": 4199,
+      "n_anomalous_frames": 0,
+      "frames_with_actor": 3646,
+      "elapsed_sec": 59.1,
+      "fps": 71.1,
+      "frames_flagged": {
+        "FrameDiff": 3211,
+        "MOG2_clean": 3765
+      },
+      "frames_flagged_no_safetynet": {
+        "FrameDiff": 3174,
+        "MOG2_clean": 3748
+      },
+      "max_blackout_frames": {
+        "FrameDiff": 29,
+        "MOG2_clean": 21
+      }
+    },
+    "1_057_0": {
+      "n_frames": 3629,
+      "n_anomalous_frames": 0,
+      "frames_with_actor": 2718,
+      "elapsed_sec": 50.7,
+      "fps": 71.5,
+      "frames_flagged": {
+        "FrameDiff": 2171,
+        "MOG2_clean": 2574
+      },
+      "frames_flagged_no_safetynet": {
+        "FrameDiff": 2119,
+        "MOG2_clean": 2537
+      },
+      "max_blackout_frames": {
+        "FrameDiff": 29,
+        "MOG2_clean": 29
+      }
+    },
+    "1_058_0": {
+      "n_frames": 3299,
+      "n_anomalous_frames": 0,
+      "frames_with_actor": 522,
+      "elapsed_sec": 45.3,
+      "fps": 72.8,
+      "frames_flagged": {
+        "FrameDiff": 1061,
+        "MOG2_clean": 1246
+      },
+      "frames_flagged_no_safetynet": {
+        "FrameDiff": 983,
+        "MOG2_clean": 1175
+      },
+      "max_blackout_frames": {
+        "FrameDiff": 13,
+        "MOG2_clean": 2
+      }
+    },
+    "1_059_0": {
+      "n_frames": 8398,
+      "n_anomalous_frames": 0,
+      "frames_with_actor": 1,
+      "elapsed_sec": 116.7,
+      "fps": 72.0,
+      "frames_flagged": {
+        "FrameDiff": 819,
+        "MOG2_clean": 933
+      },
+      "frames_flagged_no_safetynet": {
+        "FrameDiff": 556,
+        "MOG2_clean": 677
+      },
+      "max_blackout_frames": {
+        "FrameDiff": 1,
+        "MOG2_clean": 0
+      }
+    },
+    "1_060_0": {
+      "n_frames": 5399,
+      "n_anomalous_frames": 0,
+      "frames_with_actor": 0,
+      "elapsed_sec": 77.5,
+      "fps": 69.7,
+      "frames_flagged": {
+        "FrameDiff": 180,
+        "MOG2_clean": 180
+      },
+      "frames_flagged_no_safetynet": {
+        "FrameDiff": 0,
+        "MOG2_clean": 0
+      },
+      "max_blackout_frames": {
+        "FrameDiff": 0,
+        "MOG2_clean": 0
+      }
+    },
+    "1_061_0": {
+      "n_frames": 5399,
+      "n_anomalous_frames": 0,
+      "frames_with_actor": 344,
+      "elapsed_sec": 76.6,
+      "fps": 70.5,
+      "frames_flagged": {
+        "FrameDiff": 874,
+        "MOG2_clean": 908
+      },
+      "frames_flagged_no_safetynet": {
+        "FrameDiff": 717,
+        "MOG2_clean": 754
+      },
+      "max_blackout_frames": {
+        "FrameDiff": 2,
+        "MOG2_clean": 0
+      }
+    },
+    "1_062_0": {
+      "n_frames": 6749,
+      "n_anomalous_frames": 0,
+      "frames_with_actor": 2263,
+      "elapsed_sec": 97.0,
+      "fps": 69.6,
+      "frames_flagged": {
+        "FrameDiff": 2379,
+        "MOG2_clean": 2784
+      },
+      "frames_flagged_no_safetynet": {
+        "FrameDiff": 2229,
+        "MOG2_clean": 2646
+      },
+      "max_blackout_frames": {
+        "FrameDiff": 29,
+        "MOG2_clean": 29
+      }
+    },
+    "1_063_0": {
+      "n_frames": 7199,
+      "n_anomalous_frames": 0,
+      "frames_with_actor": 5432,
+      "elapsed_sec": 99.7,
+      "fps": 72.2,
+      "frames_flagged": {
+        "FrameDiff": 3261,
+        "MOG2_clean": 4652
+      },
+      "frames_flagged_no_safetynet": {
+        "FrameDiff": 3122,
+        "MOG2_clean": 4562
+      },
+      "max_blackout_frames": {
+        "FrameDiff": 29,
+        "MOG2_clean": 29
+      }
+    },
+    "1_064_0": {
+      "n_frames": 3308,
+      "n_anomalous_frames": 0,
+      "frames_with_actor": 412,
+      "elapsed_sec": 45.7,
+      "fps": 72.4,
+      "frames_flagged": {
+        "FrameDiff": 498,
+        "MOG2_clean": 575
+      },
+      "frames_flagged_no_safetynet": {
+        "FrameDiff": 400,
+        "MOG2_clean": 480
+      },
+      "max_blackout_frames": {
+        "FrameDiff": 17,
+        "MOG2_clean": 10
+      }
+    },
+    "1_065_0": {
+      "n_frames": 200,
+      "n_anomalous_frames": 0,
+      "frames_with_actor": 198,
+      "elapsed_sec": 3.0,
+      "fps": 67.6,
+      "frames_flagged": {
+        "FrameDiff": 200,
+        "MOG2_clean": 192
+      },
+      "frames_flagged_no_safetynet": {
+        "FrameDiff": 199,
+        "MOG2_clean": 191
+      },
+      "max_blackout_frames": {
+        "FrameDiff": 0,
+        "MOG2_clean": 3
+      }
+    },
+    "1_066_1": {
+      "n_frames": 449,
+      "n_anomalous_frames": 127,
+      "frames_with_actor": 203,
+      "elapsed_sec": 6.6,
+      "fps": 68.3,
+      "frames_flagged": {
+        "FrameDiff": 187,
+        "MOG2_clean": 243
+      },
+      "frames_flagged_no_safetynet": {
+        "FrameDiff": 178,
+        "MOG2_clean": 236
+      },
+      "max_blackout_frames": {
+        "FrameDiff": 18,
+        "MOG2_clean": 3
+      }
+    },
+    "1_067_1": {
+      "n_frames": 299,
+      "n_anomalous_frames": 120,
+      "frames_with_actor": 91,
+      "elapsed_sec": 4.3,
+      "fps": 69.8,
+      "frames_flagged": {
+        "FrameDiff": 125,
+        "MOG2_clean": 120
+      },
+      "frames_flagged_no_safetynet": {
+        "FrameDiff": 119,
+        "MOG2_clean": 113
+      },
+      "max_blackout_frames": {
+        "FrameDiff": 0,
+        "MOG2_clean": 0
+      }
+    },
+    "1_068_1": {
+      "n_frames": 449,
+      "n_anomalous_frames": 152,
+      "frames_with_actor": 366,
+      "elapsed_sec": 6.4,
+      "fps": 70.3,
+      "frames_flagged": {
+        "FrameDiff": 380,
+        "MOG2_clean": 377
+      },
+      "frames_flagged_no_safetynet": {
+        "FrameDiff": 378,
+        "MOG2_clean": 375
+      },
+      "max_blackout_frames": {
+        "FrameDiff": 0,
+        "MOG2_clean": 0
+      }
+    },
+    "1_069_1": {
+      "n_frames": 1199,
+      "n_anomalous_frames": 877,
+      "frames_with_actor": 1156,
+      "elapsed_sec": 17.1,
+      "fps": 69.9,
+      "frames_flagged": {
+        "FrameDiff": 1008,
+        "MOG2_clean": 1149
+      },
+      "frames_flagged_no_safetynet": {
+        "FrameDiff": 1002,
+        "MOG2_clean": 1147
+      },
+      "max_blackout_frames": {
+        "FrameDiff": 29,
+        "MOG2_clean": 18
+      }
+    },
+    "1_070_1": {
+      "n_frames": 449,
+      "n_anomalous_frames": 198,
+      "frames_with_actor": 291,
+      "elapsed_sec": 6.4,
+      "fps": 70.1,
+      "frames_flagged": {
+        "FrameDiff": 205,
+        "MOG2_clean": 336
+      },
+      "frames_flagged_no_safetynet": {
+        "FrameDiff": 196,
+        "MOG2_clean": 331
+      },
+      "max_blackout_frames": {
+        "FrameDiff": 29,
+        "MOG2_clean": 21
+      }
+    },
+    "1_071_1": {
+      "n_frames": 599,
+      "n_anomalous_frames": 322,
+      "frames_with_actor": 597,
+      "elapsed_sec": 8.7,
+      "fps": 69.0,
+      "frames_flagged": {
+        "FrameDiff": 434,
+        "MOG2_clean": 541
+      },
+      "frames_flagged_no_safetynet": {
+        "FrameDiff": 427,
+        "MOG2_clean": 539
+      },
+      "max_blackout_frames": {
+        "FrameDiff": 29,
+        "MOG2_clean": 28
+      }
+    },
+    "1_072_1": {
+      "n_frames": 749,
+      "n_anomalous_frames": 614,
+      "frames_with_actor": 694,
+      "elapsed_sec": 10.5,
+      "fps": 71.1,
+      "frames_flagged": {
+        "FrameDiff": 708,
+        "MOG2_clean": 709
+      },
+      "frames_flagged_no_safetynet": {
+        "FrameDiff": 706,
+        "MOG2_clean": 707
+      },
+      "max_blackout_frames": {
+        "FrameDiff": 0,
+        "MOG2_clean": 0
+      }
+    },
+    "1_073_1": {
+      "n_frames": 449,
+      "n_anomalous_frames": 150,
+      "frames_with_actor": 278,
+      "elapsed_sec": 6.6,
+      "fps": 68.3,
+      "frames_flagged": {
+        "FrameDiff": 288,
+        "MOG2_clean": 297
+      },
+      "frames_flagged_no_safetynet": {
+        "FrameDiff": 282,
+        "MOG2_clean": 292
+      },
+      "max_blackout_frames": {
+        "FrameDiff": 4,
+        "MOG2_clean": 0
+      }
+    },
+    "1_074_1": {
+      "n_frames": 449,
+      "n_anomalous_frames": 103,
+      "frames_with_actor": 332,
+      "elapsed_sec": 6.1,
+      "fps": 73.3,
+      "frames_flagged": {
+        "FrameDiff": 361,
+        "MOG2_clean": 357
+      },
+      "frames_flagged_no_safetynet": {
+        "FrameDiff": 357,
+        "MOG2_clean": 353
+      },
+      "max_blackout_frames": {
+        "FrameDiff": 0,
+        "MOG2_clean": 8
+      }
+    },
+    "1_075_1": {
+      "n_frames": 449,
+      "n_anomalous_frames": 99,
+      "frames_with_actor": 324,
+      "elapsed_sec": 6.3,
+      "fps": 70.9,
+      "frames_flagged": {
+        "FrameDiff": 336,
+        "MOG2_clean": 357
+      },
+      "frames_flagged_no_safetynet": {
+        "FrameDiff": 332,
+        "MOG2_clean": 353
+      },
+      "max_blackout_frames": {
+        "FrameDiff": 2,
+        "MOG2_clean": 0
+      }
+    },
+    "1_076_1": {
+      "n_frames": 449,
+      "n_anomalous_frames": 121,
+      "frames_with_actor": 257,
+      "elapsed_sec": 6.3,
+      "fps": 71.5,
+      "frames_flagged": {
+        "FrameDiff": 278,
+        "MOG2_clean": 280
+      },
+      "frames_flagged_no_safetynet": {
+        "FrameDiff": 272,
+        "MOG2_clean": 274
+      },
+      "max_blackout_frames": {
+        "FrameDiff": 3,
+        "MOG2_clean": 3
+      }
+    },
+    "1_077_1": {
+      "n_frames": 509,
+      "n_anomalous_frames": 121,
+      "frames_with_actor": 419,
+      "elapsed_sec": 7.2,
+      "fps": 70.9,
+      "frames_flagged": {
+        "FrameDiff": 428,
+        "MOG2_clean": 432
+      },
+      "frames_flagged_no_safetynet": {
+        "FrameDiff": 425,
+        "MOG2_clean": 429
+      },
+      "max_blackout_frames": {
+        "FrameDiff": 9,
+        "MOG2_clean": 3
+      }
+    },
+    "1_078_1": {
+      "n_frames": 1199,
+      "n_anomalous_frames": 651,
+      "frames_with_actor": 1181,
+      "elapsed_sec": 16.5,
+      "fps": 72.6,
+      "frames_flagged": {
+        "FrameDiff": 641,
+        "MOG2_clean": 897
+      },
+      "frames_flagged_no_safetynet": {
+        "FrameDiff": 623,
+        "MOG2_clean": 889
+      },
+      "max_blackout_frames": {
+        "FrameDiff": 29,
+        "MOG2_clean": 29
+      }
+    },
+    "1_079_1": {
+      "n_frames": 449,
+      "n_anomalous_frames": 176,
+      "frames_with_actor": 146,
+      "elapsed_sec": 6.3,
+      "fps": 70.9,
+      "frames_flagged": {
+        "FrameDiff": 157,
+        "MOG2_clean": 177
+      },
+      "frames_flagged_no_safetynet": {
+        "FrameDiff": 147,
+        "MOG2_clean": 167
+      },
+      "max_blackout_frames": {
+        "FrameDiff": 3,
+        "MOG2_clean": 0
+      }
+    },
+    "1_080_1": {
+      "n_frames": 449,
+      "n_anomalous_frames": 50,
+      "frames_with_actor": 234,
+      "elapsed_sec": 6.6,
+      "fps": 68.1,
+      "frames_flagged": {
+        "FrameDiff": 183,
+        "MOG2_clean": 243
+      },
+      "frames_flagged_no_safetynet": {
+        "FrameDiff": 172,
+        "MOG2_clean": 236
+      },
+      "max_blackout_frames": {
+        "FrameDiff": 15,
+        "MOG2_clean": 8
+      }
+    },
+    "1_081_1": {
+      "n_frames": 389,
+      "n_anomalous_frames": 143,
+      "frames_with_actor": 185,
+      "elapsed_sec": 5.5,
+      "fps": 70.5,
+      "frames_flagged": {
+        "FrameDiff": 52,
+        "MOG2_clean": 95
+      },
+      "frames_flagged_no_safetynet": {
+        "FrameDiff": 40,
+        "MOG2_clean": 86
+      },
+      "max_blackout_frames": {
+        "FrameDiff": 29,
+        "MOG2_clean": 28
+      }
+    },
+    "1_082_1": {
+      "n_frames": 449,
+      "n_anomalous_frames": 159,
+      "frames_with_actor": 447,
+      "elapsed_sec": 6.1,
+      "fps": 74.1,
+      "frames_flagged": {
+        "FrameDiff": 289,
+        "MOG2_clean": 338
+      },
+      "frames_flagged_no_safetynet": {
+        "FrameDiff": 283,
+        "MOG2_clean": 333
+      },
+      "max_blackout_frames": {
+        "FrameDiff": 29,
+        "MOG2_clean": 29
+      }
+    },
+    "1_083_1": {
+      "n_frames": 449,
+      "n_anomalous_frames": 212,
+      "frames_with_actor": 398,
+      "elapsed_sec": 6.3,
+      "fps": 71.5,
+      "frames_flagged": {
+        "FrameDiff": 98,
+        "MOG2_clean": 234
+      },
+      "frames_flagged_no_safetynet": {
+        "FrameDiff": 85,
+        "MOG2_clean": 227
+      },
+      "max_blackout_frames": {
+        "FrameDiff": 29,
+        "MOG2_clean": 29
+      }
+    },
+    "1_084_1": {
+      "n_frames": 1199,
+      "n_anomalous_frames": 839,
+      "frames_with_actor": 996,
+      "elapsed_sec": 16.6,
+      "fps": 72.1,
+      "frames_flagged": {
+        "FrameDiff": 291,
+        "MOG2_clean": 484
+      },
+      "frames_flagged_no_safetynet": {
+        "FrameDiff": 260,
+        "MOG2_clean": 461
+      },
+      "max_blackout_frames": {
+        "FrameDiff": 29,
+        "MOG2_clean": 29
+      }
+    },
+    "1_085_1": {
+      "n_frames": 3299,
+      "n_anomalous_frames": 1789,
+      "frames_with_actor": 3063,
+      "elapsed_sec": 44.4,
+      "fps": 74.3,
+      "frames_flagged": {
+        "FrameDiff": 1765,
+        "MOG2_clean": 2061
+      },
+      "frames_flagged_no_safetynet": {
+        "FrameDiff": 1712,
+        "MOG2_clean": 2018
+      },
+      "max_blackout_frames": {
+        "FrameDiff": 29,
+        "MOG2_clean": 29
+      }
+    },
+    "1_086_1": {
+      "n_frames": 749,
+      "n_anomalous_frames": 330,
+      "frames_with_actor": 747,
+      "elapsed_sec": 11.1,
+      "fps": 67.6,
+      "frames_flagged": {
+        "FrameDiff": 591,
+        "MOG2_clean": 634
+      },
+      "frames_flagged_no_safetynet": {
+        "FrameDiff": 585,
+        "MOG2_clean": 629
+      },
+      "max_blackout_frames": {
+        "FrameDiff": 29,
+        "MOG2_clean": 29
+      }
+    },
+    "1_087_1": {
+      "n_frames": 509,
+      "n_anomalous_frames": 141,
+      "frames_with_actor": 507,
+      "elapsed_sec": 7.1,
+      "fps": 71.9,
+      "frames_flagged": {
+        "FrameDiff": 494,
+        "MOG2_clean": 493
+      },
+      "frames_flagged_no_safetynet": {
+        "FrameDiff": 492,
+        "MOG2_clean": 491
+      },
+      "max_blackout_frames": {
+        "FrameDiff": 7,
+        "MOG2_clean": 8
+      }
+    },
+    "1_088_1": {
+      "n_frames": 1349,
+      "n_anomalous_frames": 812,
+      "frames_with_actor": 1347,
+      "elapsed_sec": 18.8,
+      "fps": 71.9,
+      "frames_flagged": {
+        "FrameDiff": 601,
+        "MOG2_clean": 1140
+      },
+      "frames_flagged_no_safetynet": {
+        "FrameDiff": 576,
+        "MOG2_clean": 1132
+      },
+      "max_blackout_frames": {
+        "FrameDiff": 29,
+        "MOG2_clean": 29
+      }
+    },
+    "1_089_1": {
+      "n_frames": 899,
+      "n_anomalous_frames": 576,
+      "frames_with_actor": 598,
+      "elapsed_sec": 11.9,
+      "fps": 75.8,
+      "frames_flagged": {
+        "FrameDiff": 682,
+        "MOG2_clean": 725
+      },
+      "frames_flagged_no_safetynet": {
+        "FrameDiff": 675,
+        "MOG2_clean": 719
+      },
+      "max_blackout_frames": {
+        "FrameDiff": 11,
+        "MOG2_clean": 0
+      }
+    },
+    "1_090_1": {
+      "n_frames": 449,
+      "n_anomalous_frames": 241,
+      "frames_with_actor": 291,
+      "elapsed_sec": 6.3,
+      "fps": 71.4,
+      "frames_flagged": {
+        "FrameDiff": 138,
+        "MOG2_clean": 153
+      },
+      "frames_flagged_no_safetynet": {
+        "FrameDiff": 127,
+        "MOG2_clean": 142
+      },
+      "max_blackout_frames": {
+        "FrameDiff": 29,
+        "MOG2_clean": 29
+      }
+    },
+    "1_091_1": {
+      "n_frames": 1349,
+      "n_anomalous_frames": 1086,
+      "frames_with_actor": 1237,
+      "elapsed_sec": 18.6,
+      "fps": 72.5,
+      "frames_flagged": {
+        "FrameDiff": 593,
+        "MOG2_clean": 791
+      },
+      "frames_flagged_no_safetynet": {
+        "FrameDiff": 565,
+        "MOG2_clean": 772
+      },
+      "max_blackout_frames": {
+        "FrameDiff": 29,
+        "MOG2_clean": 29
+      }
+    },
+    "1_092_1": {
+      "n_frames": 449,
+      "n_anomalous_frames": 169,
+      "frames_with_actor": 337,
+      "elapsed_sec": 5.9,
+      "fps": 76.3,
+      "frames_flagged": {
+        "FrameDiff": 385,
+        "MOG2_clean": 388
+      },
+      "frames_flagged_no_safetynet": {
+        "FrameDiff": 382,
+        "MOG2_clean": 386
+      },
+      "max_blackout_frames": {
+        "FrameDiff": 0,
+        "MOG2_clean": 14
+      }
+    },
+    "1_093_1": {
+      "n_frames": 4499,
+      "n_anomalous_frames": 2660,
+      "frames_with_actor": 4488,
+      "elapsed_sec": 61.5,
+      "fps": 73.2,
+      "frames_flagged": {
+        "FrameDiff": 3707,
+        "MOG2_clean": 4249
+      },
+      "frames_flagged_no_safetynet": {
+        "FrameDiff": 3675,
+        "MOG2_clean": 4239
+      },
+      "max_blackout_frames": {
+        "FrameDiff": 29,
+        "MOG2_clean": 29
+      }
+    },
+    "1_094_1": {
+      "n_frames": 1949,
+      "n_anomalous_frames": 1196,
+      "frames_with_actor": 1947,
+      "elapsed_sec": 26.9,
+      "fps": 72.6,
+      "frames_flagged": {
+        "FrameDiff": 1910,
+        "MOG2_clean": 1934
+      },
+      "frames_flagged_no_safetynet": {
+        "FrameDiff": 1907,
+        "MOG2_clean": 1933
+      },
+      "max_blackout_frames": {
+        "FrameDiff": 8,
+        "MOG2_clean": 8
+      }
+    },
+    "1_095_1": {
+      "n_frames": 419,
+      "n_anomalous_frames": 138,
+      "frames_with_actor": 232,
+      "elapsed_sec": 5.9,
+      "fps": 71.5,
+      "frames_flagged": {
+        "FrameDiff": 182,
+        "MOG2_clean": 239
+      },
+      "frames_flagged_no_safetynet": {
+        "FrameDiff": 173,
+        "MOG2_clean": 232
+      },
+      "max_blackout_frames": {
+        "FrameDiff": 29,
+        "MOG2_clean": 3
+      }
+    },
+    "1_096_1": {
+      "n_frames": 299,
+      "n_anomalous_frames": 92,
+      "frames_with_actor": 131,
+      "elapsed_sec": 3.9,
+      "fps": 76.7,
+      "frames_flagged": {
+        "FrameDiff": 167,
+        "MOG2_clean": 163
+      },
+      "frames_flagged_no_safetynet": {
+        "FrameDiff": 163,
+        "MOG2_clean": 159
+      },
+      "max_blackout_frames": {
+        "FrameDiff": 0,
+        "MOG2_clean": 0
+      }
+    },
+    "2_001_0": {
+      "n_frames": 5394,
+      "n_anomalous_frames": 0,
+      "frames_with_actor": 3675,
+      "elapsed_sec": 76.9,
+      "fps": 70.1,
+      "frames_flagged": {
+        "FrameDiff": 686,
+        "MOG2_clean": 2288
+      },
+      "frames_flagged_no_safetynet": {
+        "FrameDiff": 522,
+        "MOG2_clean": 2183
+      },
+      "max_blackout_frames": {
+        "FrameDiff": 29,
+        "MOG2_clean": 29
+      }
+    },
+    "2_002_0": {
+      "n_frames": 5394,
+      "n_anomalous_frames": 0,
+      "frames_with_actor": 2519,
+      "elapsed_sec": 78.1,
+      "fps": 69.1,
+      "frames_flagged": {
+        "FrameDiff": 1907,
+        "MOG2_clean": 2560
+      },
+      "frames_flagged_no_safetynet": {
+        "FrameDiff": 1785,
+        "MOG2_clean": 2462
+      },
+      "max_blackout_frames": {
+        "FrameDiff": 29,
+        "MOG2_clean": 29
+      }
+    },
+    "2_003_0": {
+      "n_frames": 5394,
+      "n_anomalous_frames": 0,
+      "frames_with_actor": 2499,
+      "elapsed_sec": 78.9,
+      "fps": 68.4,
+      "frames_flagged": {
+        "FrameDiff": 750,
+        "MOG2_clean": 2318
+      },
+      "frames_flagged_no_safetynet": {
+        "FrameDiff": 590,
+        "MOG2_clean": 2210
+      },
+      "max_blackout_frames": {
+        "FrameDiff": 29,
+        "MOG2_clean": 29
+      }
+    },
+    "2_004_0": {
+      "n_frames": 5399,
+      "n_anomalous_frames": 0,
+      "frames_with_actor": 72,
+      "elapsed_sec": 79.2,
+      "fps": 68.2,
+      "frames_flagged": {
+        "FrameDiff": 343,
+        "MOG2_clean": 415
+      },
+      "frames_flagged_no_safetynet": {
+        "FrameDiff": 168,
+        "MOG2_clean": 241
+      },
+      "max_blackout_frames": {
+        "FrameDiff": 12,
+        "MOG2_clean": 12
+      }
+    },
+    "2_005_0": {
+      "n_frames": 5394,
+      "n_anomalous_frames": 0,
+      "frames_with_actor": 1067,
+      "elapsed_sec": 74.9,
+      "fps": 72.0,
+      "frames_flagged": {
+        "FrameDiff": 642,
+        "MOG2_clean": 1040
+      },
+      "frames_flagged_no_safetynet": {
+        "FrameDiff": 479,
+        "MOG2_clean": 889
+      },
+      "max_blackout_frames": {
+        "FrameDiff": 29,
+        "MOG2_clean": 29
+      }
+    },
+    "2_006_0": {
+      "n_frames": 1499,
+      "n_anomalous_frames": 0,
+      "frames_with_actor": 0,
+      "elapsed_sec": 17.7,
+      "fps": 84.5,
+      "frames_flagged": {
+        "FrameDiff": 232,
+        "MOG2_clean": 234
+      },
+      "frames_flagged_no_safetynet": {
+        "FrameDiff": 188,
+        "MOG2_clean": 190
+      },
+      "max_blackout_frames": {
+        "FrameDiff": 0,
+        "MOG2_clean": 0
+      }
+    },
+    "2_007_0": {
+      "n_frames": 3450,
+      "n_anomalous_frames": 0,
+      "frames_with_actor": 121,
+      "elapsed_sec": 39.9,
+      "fps": 86.5,
+      "frames_flagged": {
+        "FrameDiff": 117,
+        "MOG2_clean": 226
+      },
+      "frames_flagged_no_safetynet": {
+        "FrameDiff": 2,
+        "MOG2_clean": 117
+      },
+      "max_blackout_frames": {
+        "FrameDiff": 29,
+        "MOG2_clean": 19
+      }
+    },
+    "2_008_0": {
+      "n_frames": 5400,
+      "n_anomalous_frames": 0,
+      "frames_with_actor": 82,
+      "elapsed_sec": 61.5,
+      "fps": 87.7,
+      "frames_flagged": {
+        "FrameDiff": 352,
+        "MOG2_clean": 423
+      },
+      "frames_flagged_no_safetynet": {
+        "FrameDiff": 178,
+        "MOG2_clean": 250
+      },
+      "max_blackout_frames": {
+        "FrameDiff": 29,
+        "MOG2_clean": 29
+      }
+    },
+    "2_009_0": {
+      "n_frames": 5400,
+      "n_anomalous_frames": 0,
+      "frames_with_actor": 1278,
+      "elapsed_sec": 62.9,
+      "fps": 85.8,
+      "frames_flagged": {
+        "FrameDiff": 858,
+        "MOG2_clean": 1438
+      },
+      "frames_flagged_no_safetynet": {
+        "FrameDiff": 701,
+        "MOG2_clean": 1301
+      },
+      "max_blackout_frames": {
+        "FrameDiff": 29,
+        "MOG2_clean": 29
+      }
+    },
+    "2_010_0": {
+      "n_frames": 5400,
+      "n_anomalous_frames": 0,
+      "frames_with_actor": 2496,
+      "elapsed_sec": 62.1,
+      "fps": 87.0,
+      "frames_flagged": {
+        "FrameDiff": 846,
+        "MOG2_clean": 2119
+      },
+      "frames_flagged_no_safetynet": {
+        "FrameDiff": 689,
+        "MOG2_clean": 2007
+      },
+      "max_blackout_frames": {
+        "FrameDiff": 29,
+        "MOG2_clean": 29
+      }
+    },
+    "2_011_0": {
+      "n_frames": 5400,
+      "n_anomalous_frames": 0,
+      "frames_with_actor": 1856,
+      "elapsed_sec": 61.5,
+      "fps": 87.7,
+      "frames_flagged": {
+        "FrameDiff": 439,
+        "MOG2_clean": 2044
+      },
+      "frames_flagged_no_safetynet": {
+        "FrameDiff": 269,
+        "MOG2_clean": 1927
+      },
+      "max_blackout_frames": {
+        "FrameDiff": 29,
+        "MOG2_clean": 29
+      }
+    },
+    "2_012_0": {
+      "n_frames": 5400,
+      "n_anomalous_frames": 0,
+      "frames_with_actor": 1668,
+      "elapsed_sec": 61.8,
+      "fps": 87.4,
+      "frames_flagged": {
+        "FrameDiff": 599,
+        "MOG2_clean": 1867
+      },
+      "frames_flagged_no_safetynet": {
+        "FrameDiff": 436,
+        "MOG2_clean": 1744
+      },
+      "max_blackout_frames": {
+        "FrameDiff": 29,
+        "MOG2_clean": 29
+      }
+    },
+    "2_013_0": {
+      "n_frames": 5400,
+      "n_anomalous_frames": 0,
+      "frames_with_actor": 1905,
+      "elapsed_sec": 62.3,
+      "fps": 86.7,
+      "frames_flagged": {
+        "FrameDiff": 1258,
+        "MOG2_clean": 1748
+      },
+      "frames_flagged_no_safetynet": {
+        "FrameDiff": 1115,
+        "MOG2_clean": 1622
+      },
+      "max_blackout_frames": {
+        "FrameDiff": 29,
+        "MOG2_clean": 29
+      }
+    },
+    "2_014_0": {
+      "n_frames": 5400,
+      "n_anomalous_frames": 0,
+      "frames_with_actor": 3502,
+      "elapsed_sec": 62.2,
+      "fps": 86.8,
+      "frames_flagged": {
+        "FrameDiff": 760,
+        "MOG2_clean": 1853
+      },
+      "frames_flagged_no_safetynet": {
+        "FrameDiff": 598,
+        "MOG2_clean": 1729
+      },
+      "max_blackout_frames": {
+        "FrameDiff": 29,
+        "MOG2_clean": 29
+      }
+    },
+    "2_015_0": {
+      "n_frames": 5400,
+      "n_anomalous_frames": 0,
+      "frames_with_actor": 2006,
+      "elapsed_sec": 63.2,
+      "fps": 85.4,
+      "frames_flagged": {
+        "FrameDiff": 1221,
+        "MOG2_clean": 2189
+      },
+      "frames_flagged_no_safetynet": {
+        "FrameDiff": 1079,
+        "MOG2_clean": 2078
+      },
+      "max_blackout_frames": {
+        "FrameDiff": 29,
+        "MOG2_clean": 22
+      }
+    },
+    "2_016_0": {
+      "n_frames": 5400,
+      "n_anomalous_frames": 0,
+      "frames_with_actor": 5398,
+      "elapsed_sec": 65.0,
+      "fps": 83.1,
+      "frames_flagged": {
+        "FrameDiff": 830,
+        "MOG2_clean": 2344
+      },
+      "frames_flagged_no_safetynet": {
+        "FrameDiff": 673,
+        "MOG2_clean": 2239
+      },
+      "max_blackout_frames": {
+        "FrameDiff": 29,
+        "MOG2_clean": 29
+      }
+    },
+    "2_017_0": {
+      "n_frames": 5400,
+      "n_anomalous_frames": 0,
+      "frames_with_actor": 4757,
+      "elapsed_sec": 62.7,
+      "fps": 86.1,
+      "frames_flagged": {
+        "FrameDiff": 1739,
+        "MOG2_clean": 3120
+      },
+      "frames_flagged_no_safetynet": {
+        "FrameDiff": 1615,
+        "MOG2_clean": 3041
+      },
+      "max_blackout_frames": {
+        "FrameDiff": 29,
+        "MOG2_clean": 29
+      }
+    },
+    "2_018_0": {
+      "n_frames": 5400,
+      "n_anomalous_frames": 0,
+      "frames_with_actor": 3142,
+      "elapsed_sec": 63.3,
+      "fps": 85.3,
+      "frames_flagged": {
+        "FrameDiff": 661,
+        "MOG2_clean": 3172
+      },
+      "frames_flagged_no_safetynet": {
+        "FrameDiff": 497,
+        "MOG2_clean": 3098
+      },
+      "max_blackout_frames": {
+        "FrameDiff": 29,
+        "MOG2_clean": 29
+      }
+    },
+    "2_019_0": {
+      "n_frames": 5400,
+      "n_anomalous_frames": 0,
+      "frames_with_actor": 2376,
+      "elapsed_sec": 62.6,
+      "fps": 86.2,
+      "frames_flagged": {
+        "FrameDiff": 802,
+        "MOG2_clean": 1720
+      },
+      "frames_flagged_no_safetynet": {
+        "FrameDiff": 644,
+        "MOG2_clean": 1596
+      },
+      "max_blackout_frames": {
+        "FrameDiff": 29,
+        "MOG2_clean": 29
+      }
+    },
+    "2_020_0": {
+      "n_frames": 5400,
+      "n_anomalous_frames": 0,
+      "frames_with_actor": 2341,
+      "elapsed_sec": 62.8,
+      "fps": 86.0,
+      "frames_flagged": {
+        "FrameDiff": 713,
+        "MOG2_clean": 1360
+      },
+      "frames_flagged_no_safetynet": {
+        "FrameDiff": 552,
+        "MOG2_clean": 1219
+      },
+      "max_blackout_frames": {
+        "FrameDiff": 29,
+        "MOG2_clean": 29
+      }
+    },
+    "2_021_0": {
+      "n_frames": 5400,
+      "n_anomalous_frames": 0,
+      "frames_with_actor": 2032,
+      "elapsed_sec": 62.4,
+      "fps": 86.5,
+      "frames_flagged": {
+        "FrameDiff": 646,
+        "MOG2_clean": 1435
+      },
+      "frames_flagged_no_safetynet": {
+        "FrameDiff": 480,
+        "MOG2_clean": 1299
+      },
+      "max_blackout_frames": {
+        "FrameDiff": 29,
+        "MOG2_clean": 29
+      }
+    },
+    "2_022_0": {
+      "n_frames": 5400,
+      "n_anomalous_frames": 0,
+      "frames_with_actor": 37,
+      "elapsed_sec": 63.4,
+      "fps": 85.1,
+      "frames_flagged": {
+        "FrameDiff": 529,
+        "MOG2_clean": 529
+      },
+      "frames_flagged_no_safetynet": {
+        "FrameDiff": 361,
+        "MOG2_clean": 361
+      },
+      "max_blackout_frames": {
+        "FrameDiff": 20,
+        "MOG2_clean": 20
+      }
+    },
+    "2_023_0": {
+      "n_frames": 6300,
+      "n_anomalous_frames": 0,
+      "frames_with_actor": 2853,
+      "elapsed_sec": 73.8,
+      "fps": 85.4,
+      "frames_flagged": {
+        "FrameDiff": 1132,
+        "MOG2_clean": 2485
+      },
+      "frames_flagged_no_safetynet": {
+        "FrameDiff": 959,
+        "MOG2_clean": 2353
+      },
+      "max_blackout_frames": {
+        "FrameDiff": 29,
+        "MOG2_clean": 29
+      }
+    },
+    "2_024_0": {
+      "n_frames": 900,
+      "n_anomalous_frames": 0,
+      "frames_with_actor": 796,
+      "elapsed_sec": 10.7,
+      "fps": 84.5,
+      "frames_flagged": {
+        "FrameDiff": 217,
+        "MOG2_clean": 593
+      },
+      "frames_flagged_no_safetynet": {
+        "FrameDiff": 194,
+        "MOG2_clean": 585
+      },
+      "max_blackout_frames": {
+        "FrameDiff": 29,
+        "MOG2_clean": 29
+      }
+    },
+    "2_025_0": {
+      "n_frames": 1650,
+      "n_anomalous_frames": 0,
+      "frames_with_actor": 638,
+      "elapsed_sec": 19.3,
+      "fps": 85.3,
+      "frames_flagged": {
+        "FrameDiff": 64,
+        "MOG2_clean": 598
+      },
+      "frames_flagged_no_safetynet": {
+        "FrameDiff": 9,
+        "MOG2_clean": 561
+      },
+      "max_blackout_frames": {
+        "FrameDiff": 29,
+        "MOG2_clean": 29
+      }
+    },
+    "2_026_0": {
+      "n_frames": 3450,
+      "n_anomalous_frames": 0,
+      "frames_with_actor": 2624,
+      "elapsed_sec": 40.8,
+      "fps": 84.6,
+      "frames_flagged": {
+        "FrameDiff": 238,
+        "MOG2_clean": 1735
+      },
+      "frames_flagged_no_safetynet": {
+        "FrameDiff": 127,
+        "MOG2_clean": 1677
+      },
+      "max_blackout_frames": {
+        "FrameDiff": 29,
+        "MOG2_clean": 29
+      }
+    },
+    "2_027_0": {
+      "n_frames": 3150,
+      "n_anomalous_frames": 0,
+      "frames_with_actor": 2115,
+      "elapsed_sec": 33.0,
+      "fps": 95.5,
+      "frames_flagged": {
+        "FrameDiff": 973,
+        "MOG2_clean": 1779
+      },
+      "frames_flagged_no_safetynet": {
+        "FrameDiff": 898,
+        "MOG2_clean": 1730
+      },
+      "max_blackout_frames": {
+        "FrameDiff": 29,
+        "MOG2_clean": 29
+      }
+    },
+    "2_028_0": {
+      "n_frames": 1290,
+      "n_anomalous_frames": 0,
+      "frames_with_actor": 745,
+      "elapsed_sec": 13.5,
+      "fps": 95.3,
+      "frames_flagged": {
+        "FrameDiff": 128,
+        "MOG2_clean": 790
+      },
+      "frames_flagged_no_safetynet": {
+        "FrameDiff": 88,
+        "MOG2_clean": 774
+      },
+      "max_blackout_frames": {
+        "FrameDiff": 29,
+        "MOG2_clean": 29
+      }
+    },
+    "2_029_0": {
+      "n_frames": 2273,
+      "n_anomalous_frames": 0,
+      "frames_with_actor": 1574,
+      "elapsed_sec": 25.9,
+      "fps": 87.6,
+      "frames_flagged": {
+        "FrameDiff": 556,
+        "MOG2_clean": 1377
+      },
+      "frames_flagged_no_safetynet": {
+        "FrameDiff": 497,
+        "MOG2_clean": 1346
+      },
+      "max_blackout_frames": {
+        "FrameDiff": 29,
+        "MOG2_clean": 29
+      }
+    },
+    "2_030_0": {
+      "n_frames": 1650,
+      "n_anomalous_frames": 0,
+      "frames_with_actor": 168,
+      "elapsed_sec": 19.4,
+      "fps": 85.2,
+      "frames_flagged": {
+        "FrameDiff": 56,
+        "MOG2_clean": 180
+      },
+      "frames_flagged_no_safetynet": {
+        "FrameDiff": 1,
+        "MOG2_clean": 129
+      },
+      "max_blackout_frames": {
+        "FrameDiff": 29,
+        "MOG2_clean": 13
+      }
+    },
+    "2_031_0": {
+      "n_frames": 1290,
+      "n_anomalous_frames": 0,
+      "frames_with_actor": 282,
+      "elapsed_sec": 15.3,
+      "fps": 84.1,
+      "frames_flagged": {
+        "FrameDiff": 43,
+        "MOG2_clean": 395
+      },
+      "frames_flagged_no_safetynet": {
+        "FrameDiff": 0,
+        "MOG2_clean": 363
+      },
+      "max_blackout_frames": {
+        "FrameDiff": 29,
+        "MOG2_clean": 9
+      }
+    },
+    "2_032_0": {
+      "n_frames": 1890,
+      "n_anomalous_frames": 0,
+      "frames_with_actor": 1320,
+      "elapsed_sec": 22.7,
+      "fps": 83.3,
+      "frames_flagged": {
+        "FrameDiff": 553,
+        "MOG2_clean": 1243
+      },
+      "frames_flagged_no_safetynet": {
+        "FrameDiff": 506,
+        "MOG2_clean": 1219
+      },
+      "max_blackout_frames": {
+        "FrameDiff": 29,
+        "MOG2_clean": 29
+      }
+    },
+    "2_033_0": {
+      "n_frames": 1050,
+      "n_anomalous_frames": 0,
+      "frames_with_actor": 611,
+      "elapsed_sec": 12.6,
+      "fps": 83.4,
+      "frames_flagged": {
+        "FrameDiff": 239,
+        "MOG2_clean": 665
+      },
+      "frames_flagged_no_safetynet": {
+        "FrameDiff": 210,
+        "MOG2_clean": 652
+      },
+      "max_blackout_frames": {
+        "FrameDiff": 29,
+        "MOG2_clean": 11
+      }
+    },
+    "2_034_0": {
+      "n_frames": 3150,
+      "n_anomalous_frames": 0,
+      "frames_with_actor": 2276,
+      "elapsed_sec": 36.6,
+      "fps": 86.0,
+      "frames_flagged": {
+        "FrameDiff": 584,
+        "MOG2_clean": 1608
+      },
+      "frames_flagged_no_safetynet": {
+        "FrameDiff": 496,
+        "MOG2_clean": 1552
+      },
+      "max_blackout_frames": {
+        "FrameDiff": 29,
+        "MOG2_clean": 29
+      }
+    },
+    "2_035_0": {
+      "n_frames": 3450,
+      "n_anomalous_frames": 0,
+      "frames_with_actor": 1026,
+      "elapsed_sec": 40.0,
+      "fps": 86.2,
+      "frames_flagged": {
+        "FrameDiff": 280,
+        "MOG2_clean": 507
+      },
+      "frames_flagged_no_safetynet": {
+        "FrameDiff": 170,
+        "MOG2_clean": 404
+      },
+      "max_blackout_frames": {
+        "FrameDiff": 29,
+        "MOG2_clean": 29
+      }
+    },
+    "2_036_0": {
+      "n_frames": 450,
+      "n_anomalous_frames": 0,
+      "frames_with_actor": 100,
+      "elapsed_sec": 5.4,
+      "fps": 82.7,
+      "frames_flagged": {
+        "FrameDiff": 103,
+        "MOG2_clean": 106
+      },
+      "frames_flagged_no_safetynet": {
+        "FrameDiff": 91,
+        "MOG2_clean": 94
+      },
+      "max_blackout_frames": {
+        "FrameDiff": 9,
+        "MOG2_clean": 9
+      }
+    },
+    "2_037_0": {
+      "n_frames": 5670,
+      "n_anomalous_frames": 0,
+      "frames_with_actor": 2732,
+      "elapsed_sec": 66.0,
+      "fps": 86.0,
+      "frames_flagged": {
+        "FrameDiff": 1130,
+        "MOG2_clean": 2296
+      },
+      "frames_flagged_no_safetynet": {
+        "FrameDiff": 974,
+        "MOG2_clean": 2177
+      },
+      "max_blackout_frames": {
+        "FrameDiff": 29,
+        "MOG2_clean": 29
+      }
+    },
+    "2_038_0": {
+      "n_frames": 510,
+      "n_anomalous_frames": 0,
+      "frames_with_actor": 8,
+      "elapsed_sec": 6.1,
+      "fps": 83.7,
+      "frames_flagged": {
+        "FrameDiff": 17,
+        "MOG2_clean": 17
+      },
+      "frames_flagged_no_safetynet": {
+        "FrameDiff": 0,
+        "MOG2_clean": 0
+      },
+      "max_blackout_frames": {
+        "FrameDiff": 8,
+        "MOG2_clean": 8
+      }
+    },
+    "2_039_0": {
+      "n_frames": 1800,
+      "n_anomalous_frames": 0,
+      "frames_with_actor": 441,
+      "elapsed_sec": 21.1,
+      "fps": 85.4,
+      "frames_flagged": {
+        "FrameDiff": 60,
+        "MOG2_clean": 249
+      },
+      "frames_flagged_no_safetynet": {
+        "FrameDiff": 0,
+        "MOG2_clean": 196
+      },
+      "max_blackout_frames": {
+        "FrameDiff": 29,
+        "MOG2_clean": 29
+      }
+    },
+    "2_040_0": {
+      "n_frames": 3000,
+      "n_anomalous_frames": 0,
+      "frames_with_actor": 1406,
+      "elapsed_sec": 35.1,
+      "fps": 85.4,
+      "frames_flagged": {
+        "FrameDiff": 410,
+        "MOG2_clean": 1311
+      },
+      "frames_flagged_no_safetynet": {
+        "FrameDiff": 321,
+        "MOG2_clean": 1253
+      },
+      "max_blackout_frames": {
+        "FrameDiff": 29,
+        "MOG2_clean": 29
+      }
+    },
+    "2_041_0": {
+      "n_frames": 2220,
+      "n_anomalous_frames": 0,
+      "frames_with_actor": 919,
+      "elapsed_sec": 26.4,
+      "fps": 84.0,
+      "frames_flagged": {
+        "FrameDiff": 211,
+        "MOG2_clean": 968
+      },
+      "frames_flagged_no_safetynet": {
+        "FrameDiff": 142,
+        "MOG2_clean": 926
+      },
+      "max_blackout_frames": {
+        "FrameDiff": 29,
+        "MOG2_clean": 25
+      }
+    },
+    "2_042_0": {
+      "n_frames": 1050,
+      "n_anomalous_frames": 0,
+      "frames_with_actor": 967,
+      "elapsed_sec": 12.0,
+      "fps": 87.3,
+      "frames_flagged": {
+        "FrameDiff": 293,
+        "MOG2_clean": 458
+      },
+      "frames_flagged_no_safetynet": {
+        "FrameDiff": 268,
+        "MOG2_clean": 439
+      },
+      "max_blackout_frames": {
+        "FrameDiff": 29,
+        "MOG2_clean": 29
+      }
+    },
+    "2_043_0": {
+      "n_frames": 3150,
+      "n_anomalous_frames": 0,
+      "frames_with_actor": 1533,
+      "elapsed_sec": 36.9,
+      "fps": 85.3,
+      "frames_flagged": {
+        "FrameDiff": 826,
+        "MOG2_clean": 1495
+      },
+      "frames_flagged_no_safetynet": {
+        "FrameDiff": 744,
+        "MOG2_clean": 1436
+      },
+      "max_blackout_frames": {
+        "FrameDiff": 29,
+        "MOG2_clean": 29
+      }
+    },
+    "2_044_0": {
+      "n_frames": 1590,
+      "n_anomalous_frames": 0,
+      "frames_with_actor": 755,
+      "elapsed_sec": 18.9,
+      "fps": 84.1,
+      "frames_flagged": {
+        "FrameDiff": 234,
+        "MOG2_clean": 930
+      },
+      "frames_flagged_no_safetynet": {
+        "FrameDiff": 187,
+        "MOG2_clean": 907
+      },
+      "max_blackout_frames": {
+        "FrameDiff": 29,
+        "MOG2_clean": 29
+      }
+    },
+    "2_045_0": {
+      "n_frames": 1050,
+      "n_anomalous_frames": 0,
+      "frames_with_actor": 240,
+      "elapsed_sec": 12.5,
+      "fps": 84.1,
+      "frames_flagged": {
+        "FrameDiff": 35,
+        "MOG2_clean": 68
+      },
+      "frames_flagged_no_safetynet": {
+        "FrameDiff": 0,
+        "MOG2_clean": 34
+      },
+      "max_blackout_frames": {
+        "FrameDiff": 29,
+        "MOG2_clean": 29
+      }
+    },
+    "2_046_0": {
+      "n_frames": 5700,
+      "n_anomalous_frames": 0,
+      "frames_with_actor": 3564,
+      "elapsed_sec": 67.9,
+      "fps": 83.9,
+      "frames_flagged": {
+        "FrameDiff": 1386,
+        "MOG2_clean": 2543
+      },
+      "frames_flagged_no_safetynet": {
+        "FrameDiff": 1237,
+        "MOG2_clean": 2437
+      },
+      "max_blackout_frames": {
+        "FrameDiff": 29,
+        "MOG2_clean": 29
+      }
+    },
+    "2_047_0": {
+      "n_frames": 2700,
+      "n_anomalous_frames": 0,
+      "frames_with_actor": 2452,
+      "elapsed_sec": 32.5,
+      "fps": 83.0,
+      "frames_flagged": {
+        "FrameDiff": 1061,
+        "MOG2_clean": 1825
+      },
+      "frames_flagged_no_safetynet": {
+        "FrameDiff": 1004,
+        "MOG2_clean": 1794
+      },
+      "max_blackout_frames": {
+        "FrameDiff": 29,
+        "MOG2_clean": 29
+      }
+    },
+    "2_048_0": {
+      "n_frames": 600,
+      "n_anomalous_frames": 0,
+      "frames_with_actor": 401,
+      "elapsed_sec": 7.4,
+      "fps": 81.5,
+      "frames_flagged": {
+        "FrameDiff": 173,
+        "MOG2_clean": 464
+      },
+      "frames_flagged_no_safetynet": {
+        "FrameDiff": 158,
+        "MOG2_clean": 459
+      },
+      "max_blackout_frames": {
+        "FrameDiff": 29,
+        "MOG2_clean": 18
+      }
+    },
+    "2_049_0": {
+      "n_frames": 600,
+      "n_anomalous_frames": 0,
+      "frames_with_actor": 598,
+      "elapsed_sec": 7.5,
+      "fps": 79.5,
+      "frames_flagged": {
+        "FrameDiff": 155,
+        "MOG2_clean": 496
+      },
+      "frames_flagged_no_safetynet": {
+        "FrameDiff": 138,
+        "MOG2_clean": 491
+      },
+      "max_blackout_frames": {
+        "FrameDiff": 29,
+        "MOG2_clean": 29
+      }
+    },
+    "2_050_0": {
+      "n_frames": 5400,
+      "n_anomalous_frames": 0,
+      "frames_with_actor": 3616,
+      "elapsed_sec": 62.8,
+      "fps": 86.0,
+      "frames_flagged": {
+        "FrameDiff": 486,
+        "MOG2_clean": 1404
+      },
+      "frames_flagged_no_safetynet": {
+        "FrameDiff": 318,
+        "MOG2_clean": 1264
+      },
+      "max_blackout_frames": {
+        "FrameDiff": 29,
+        "MOG2_clean": 29
+      }
+    },
+    "2_051_0": {
+      "n_frames": 1950,
+      "n_anomalous_frames": 0,
+      "frames_with_actor": 1635,
+      "elapsed_sec": 23.7,
+      "fps": 82.1,
+      "frames_flagged": {
+        "FrameDiff": 658,
+        "MOG2_clean": 1570
+      },
+      "frames_flagged_no_safetynet": {
+        "FrameDiff": 611,
+        "MOG2_clean": 1555
+      },
+      "max_blackout_frames": {
+        "FrameDiff": 29,
+        "MOG2_clean": 24
+      }
+    },
+    "2_052_0": {
+      "n_frames": 2790,
+      "n_anomalous_frames": 0,
+      "frames_with_actor": 1760,
+      "elapsed_sec": 32.5,
+      "fps": 85.9,
+      "frames_flagged": {
+        "FrameDiff": 506,
+        "MOG2_clean": 1523
+      },
+      "frames_flagged_no_safetynet": {
+        "FrameDiff": 427,
+        "MOG2_clean": 1478
+      },
+      "max_blackout_frames": {
+        "FrameDiff": 29,
+        "MOG2_clean": 29
+      }
+    },
+    "2_053_0": {
+      "n_frames": 750,
+      "n_anomalous_frames": 0,
+      "frames_with_actor": 698,
+      "elapsed_sec": 8.9,
+      "fps": 84.6,
+      "frames_flagged": {
+        "FrameDiff": 25,
+        "MOG2_clean": 330
+      },
+      "frames_flagged_no_safetynet": {
+        "FrameDiff": 0,
+        "MOG2_clean": 315
+      },
+      "max_blackout_frames": {
+        "FrameDiff": 29,
+        "MOG2_clean": 29
+      }
+    },
+    "2_054_0": {
+      "n_frames": 1200,
+      "n_anomalous_frames": 0,
+      "frames_with_actor": 960,
+      "elapsed_sec": 17.2,
+      "fps": 69.7,
+      "frames_flagged": {
+        "FrameDiff": 220,
+        "MOG2_clean": 857
+      },
+      "frames_flagged_no_safetynet": {
+        "FrameDiff": 186,
+        "MOG2_clean": 845
+      },
+      "max_blackout_frames": {
+        "FrameDiff": 29,
+        "MOG2_clean": 29
+      }
+    },
+    "2_055_0": {
+      "n_frames": 1350,
+      "n_anomalous_frames": 0,
+      "frames_with_actor": 1348,
+      "elapsed_sec": 15.7,
+      "fps": 86.2,
+      "frames_flagged": {
+        "FrameDiff": 266,
+        "MOG2_clean": 1315
+      },
+      "frames_flagged_no_safetynet": {
+        "FrameDiff": 229,
+        "MOG2_clean": 1314
+      },
+      "max_blackout_frames": {
+        "FrameDiff": 29,
+        "MOG2_clean": 18
+      }
+    },
+    "2_056_0": {
+      "n_frames": 3600,
+      "n_anomalous_frames": 0,
+      "frames_with_actor": 2901,
+      "elapsed_sec": 41.5,
+      "fps": 86.8,
+      "frames_flagged": {
+        "FrameDiff": 1055,
+        "MOG2_clean": 2748
+      },
+      "frames_flagged_no_safetynet": {
+        "FrameDiff": 971,
+        "MOG2_clean": 2722
+      },
+      "max_blackout_frames": {
+        "FrameDiff": 29,
+        "MOG2_clean": 29
+      }
+    },
+    "2_057_0": {
+      "n_frames": 2400,
+      "n_anomalous_frames": 0,
+      "frames_with_actor": 1304,
+      "elapsed_sec": 27.8,
+      "fps": 86.3,
+      "frames_flagged": {
+        "FrameDiff": 392,
+        "MOG2_clean": 573
+      },
+      "frames_flagged_no_safetynet": {
+        "FrameDiff": 323,
+        "MOG2_clean": 511
+      },
+      "max_blackout_frames": {
+        "FrameDiff": 29,
+        "MOG2_clean": 29
+      }
+    },
+    "2_058_0": {
+      "n_frames": 1500,
+      "n_anomalous_frames": 0,
+      "frames_with_actor": 371,
+      "elapsed_sec": 17.2,
+      "fps": 87.4,
+      "frames_flagged": {
+        "FrameDiff": 50,
+        "MOG2_clean": 126
+      },
+      "frames_flagged_no_safetynet": {
+        "FrameDiff": 0,
+        "MOG2_clean": 79
+      },
+      "max_blackout_frames": {
+        "FrameDiff": 29,
+        "MOG2_clean": 29
+      }
+    },
+    "2_059_0": {
+      "n_frames": 5400,
+      "n_anomalous_frames": 0,
+      "frames_with_actor": 358,
+      "elapsed_sec": 62.8,
+      "fps": 86.0,
+      "frames_flagged": {
+        "FrameDiff": 466,
+        "MOG2_clean": 469
+      },
+      "frames_flagged_no_safetynet": {
+        "FrameDiff": 296,
+        "MOG2_clean": 299
+      },
+      "max_blackout_frames": {
+        "FrameDiff": 29,
+        "MOG2_clean": 29
+      }
+    },
+    "2_060_0": {
+      "n_frames": 5400,
+      "n_anomalous_frames": 0,
+      "frames_with_actor": 1814,
+      "elapsed_sec": 62.8,
+      "fps": 86.0,
+      "frames_flagged": {
+        "FrameDiff": 323,
+        "MOG2_clean": 393
+      },
+      "frames_flagged_no_safetynet": {
+        "FrameDiff": 148,
+        "MOG2_clean": 220
+      },
+      "max_blackout_frames": {
+        "FrameDiff": 29,
+        "MOG2_clean": 29
+      }
+    },
+    "2_061_0": {
+      "n_frames": 5400,
+      "n_anomalous_frames": 0,
+      "frames_with_actor": 1193,
+      "elapsed_sec": 62.4,
+      "fps": 86.6,
+      "frames_flagged": {
+        "FrameDiff": 616,
+        "MOG2_clean": 1447
+      },
+      "frames_flagged_no_safetynet": {
+        "FrameDiff": 451,
+        "MOG2_clean": 1309
+      },
+      "max_blackout_frames": {
+        "FrameDiff": 29,
+        "MOG2_clean": 29
+      }
+    },
+    "2_062_0": {
+      "n_frames": 5400,
+      "n_anomalous_frames": 0,
+      "frames_with_actor": 2526,
+      "elapsed_sec": 62.8,
+      "fps": 85.9,
+      "frames_flagged": {
+        "FrameDiff": 1740,
+        "MOG2_clean": 3017
+      },
+      "frames_flagged_no_safetynet": {
+        "FrameDiff": 1613,
+        "MOG2_clean": 2936
+      },
+      "max_blackout_frames": {
+        "FrameDiff": 29,
+        "MOG2_clean": 29
+      }
+    },
+    "2_063_0": {
+      "n_frames": 5691,
+      "n_anomalous_frames": 0,
+      "frames_with_actor": 4385,
+      "elapsed_sec": 66.8,
+      "fps": 85.2,
+      "frames_flagged": {
+        "FrameDiff": 1423,
+        "MOG2_clean": 3627
+      },
+      "frames_flagged_no_safetynet": {
+        "FrameDiff": 1278,
+        "MOG2_clean": 3556
+      },
+      "max_blackout_frames": {
+        "FrameDiff": 29,
+        "MOG2_clean": 29
+      }
+    },
+    "2_064_1": {
+      "n_frames": 450,
+      "n_anomalous_frames": 191,
+      "frames_with_actor": 448,
+      "elapsed_sec": 5.7,
+      "fps": 79.3,
+      "frames_flagged": {
+        "FrameDiff": 158,
+        "MOG2_clean": 439
+      },
+      "frames_flagged_no_safetynet": {
+        "FrameDiff": 148,
+        "MOG2_clean": 438
+      },
+      "max_blackout_frames": {
+        "FrameDiff": 29,
+        "MOG2_clean": 8
+      }
+    },
+    "2_065_1": {
+      "n_frames": 1350,
+      "n_anomalous_frames": 653,
+      "frames_with_actor": 919,
+      "elapsed_sec": 16.1,
+      "fps": 84.1,
+      "frames_flagged": {
+        "FrameDiff": 847,
+        "MOG2_clean": 1229
+      },
+      "frames_flagged_no_safetynet": {
+        "FrameDiff": 828,
+        "MOG2_clean": 1224
+      },
+      "max_blackout_frames": {
+        "FrameDiff": 29,
+        "MOG2_clean": 12
+      }
+    },
+    "2_066_1": {
+      "n_frames": 600,
+      "n_anomalous_frames": 408,
+      "frames_with_actor": 513,
+      "elapsed_sec": 7.4,
+      "fps": 81.4,
+      "frames_flagged": {
+        "FrameDiff": 248,
+        "MOG2_clean": 402
+      },
+      "frames_flagged_no_safetynet": {
+        "FrameDiff": 235,
+        "MOG2_clean": 395
+      },
+      "max_blackout_frames": {
+        "FrameDiff": 29,
+        "MOG2_clean": 29
+      }
+    },
+    "2_067_1": {
+      "n_frames": 750,
+      "n_anomalous_frames": 146,
+      "frames_with_actor": 748,
+      "elapsed_sec": 9.0,
+      "fps": 83.6,
+      "frames_flagged": {
+        "FrameDiff": 164,
+        "MOG2_clean": 429
+      },
+      "frames_flagged_no_safetynet": {
+        "FrameDiff": 144,
+        "MOG2_clean": 418
+      },
+      "max_blackout_frames": {
+        "FrameDiff": 29,
+        "MOG2_clean": 29
+      }
+    },
+    "2_068_1": {
+      "n_frames": 1050,
+      "n_anomalous_frames": 557,
+      "frames_with_actor": 755,
+      "elapsed_sec": 12.5,
+      "fps": 83.7,
+      "frames_flagged": {
+        "FrameDiff": 283,
+        "MOG2_clean": 733
+      },
+      "frames_flagged_no_safetynet": {
+        "FrameDiff": 257,
+        "MOG2_clean": 722
+      },
+      "max_blackout_frames": {
+        "FrameDiff": 29,
+        "MOG2_clean": 29
+      }
+    },
+    "2_069_1": {
+      "n_frames": 750,
+      "n_anomalous_frames": 393,
+      "frames_with_actor": 687,
+      "elapsed_sec": 9.0,
+      "fps": 83.2,
+      "frames_flagged": {
+        "FrameDiff": 338,
+        "MOG2_clean": 517
+      },
+      "frames_flagged_no_safetynet": {
+        "FrameDiff": 324,
+        "MOG2_clean": 509
+      },
+      "max_blackout_frames": {
+        "FrameDiff": 29,
+        "MOG2_clean": 29
+      }
+    },
+    "2_070_1": {
+      "n_frames": 600,
+      "n_anomalous_frames": 119,
+      "frames_with_actor": 531,
+      "elapsed_sec": 7.3,
+      "fps": 81.7,
+      "frames_flagged": {
+        "FrameDiff": 293,
+        "MOG2_clean": 517
+      },
+      "frames_flagged_no_safetynet": {
+        "FrameDiff": 285,
+        "MOG2_clean": 514
+      },
+      "max_blackout_frames": {
+        "FrameDiff": 29,
+        "MOG2_clean": 23
+      }
+    },
+    "2_071_1": {
+      "n_frames": 900,
+      "n_anomalous_frames": 359,
+      "frames_with_actor": 604,
+      "elapsed_sec": 10.7,
+      "fps": 83.9,
+      "frames_flagged": {
+        "FrameDiff": 289,
+        "MOG2_clean": 740
+      },
+      "frames_flagged_no_safetynet": {
+        "FrameDiff": 267,
+        "MOG2_clean": 734
+      },
+      "max_blackout_frames": {
+        "FrameDiff": 29,
+        "MOG2_clean": 3
+      }
+    },
+    "2_072_1": {
+      "n_frames": 450,
+      "n_anomalous_frames": 148,
+      "frames_with_actor": 293,
+      "elapsed_sec": 5.4,
+      "fps": 83.2,
+      "frames_flagged": {
+        "FrameDiff": 249,
+        "MOG2_clean": 317
+      },
+      "frames_flagged_no_safetynet": {
+        "FrameDiff": 242,
+        "MOG2_clean": 312
+      },
+      "max_blackout_frames": {
+        "FrameDiff": 27,
+        "MOG2_clean": 0
+      }
+    },
+    "2_073_1": {
+      "n_frames": 1350,
+      "n_anomalous_frames": 145,
+      "frames_with_actor": 977,
+      "elapsed_sec": 15.9,
+      "fps": 84.8,
+      "frames_flagged": {
+        "FrameDiff": 580,
+        "MOG2_clean": 1008
+      },
+      "frames_flagged_no_safetynet": {
+        "FrameDiff": 553,
+        "MOG2_clean": 996
+      },
+      "max_blackout_frames": {
+        "FrameDiff": 29,
+        "MOG2_clean": 21
+      }
+    },
+    "2_074_1": {
+      "n_frames": 1050,
+      "n_anomalous_frames": 661,
+      "frames_with_actor": 1048,
+      "elapsed_sec": 12.6,
+      "fps": 83.2,
+      "frames_flagged": {
+        "FrameDiff": 344,
+        "MOG2_clean": 811
+      },
+      "frames_flagged_no_safetynet": {
+        "FrameDiff": 319,
+        "MOG2_clean": 804
+      },
+      "max_blackout_frames": {
+        "FrameDiff": 29,
+        "MOG2_clean": 29
+      }
+    },
+    "2_075_1": {
+      "n_frames": 450,
+      "n_anomalous_frames": 159,
+      "frames_with_actor": 39,
+      "elapsed_sec": 5.3,
+      "fps": 85.1,
+      "frames_flagged": {
+        "FrameDiff": 15,
+        "MOG2_clean": 39
+      },
+      "frames_flagged_no_safetynet": {
+        "FrameDiff": 0,
+        "MOG2_clean": 25
+      },
+      "max_blackout_frames": {
+        "FrameDiff": 25,
+        "MOG2_clean": 25
+      }
+    },
+    "2_076_1": {
+      "n_frames": 750,
+      "n_anomalous_frames": 318,
+      "frames_with_actor": 633,
+      "elapsed_sec": 8.8,
+      "fps": 85.6,
+      "frames_flagged": {
+        "FrameDiff": 49,
+        "MOG2_clean": 545
+      },
+      "frames_flagged_no_safetynet": {
+        "FrameDiff": 26,
+        "MOG2_clean": 537
+      },
+      "max_blackout_frames": {
+        "FrameDiff": 29,
+        "MOG2_clean": 28
+      }
+    },
+    "2_077_1": {
+      "n_frames": 360,
+      "n_anomalous_frames": 171,
+      "frames_with_actor": 277,
+      "elapsed_sec": 4.4,
+      "fps": 82.1,
+      "frames_flagged": {
+        "FrameDiff": 129,
+        "MOG2_clean": 215
+      },
+      "frames_flagged_no_safetynet": {
+        "FrameDiff": 121,
+        "MOG2_clean": 210
+      },
+      "max_blackout_frames": {
+        "FrameDiff": 29,
+        "MOG2_clean": 28
+      }
+    },
+    "2_078_1": {
+      "n_frames": 450,
+      "n_anomalous_frames": 153,
+      "frames_with_actor": 448,
+      "elapsed_sec": 5.4,
+      "fps": 84.0,
+      "frames_flagged": {
+        "FrameDiff": 118,
+        "MOG2_clean": 343
+      },
+      "frames_flagged_no_safetynet": {
+        "FrameDiff": 106,
+        "MOG2_clean": 339
+      },
+      "max_blackout_frames": {
+        "FrameDiff": 29,
+        "MOG2_clean": 29
+      }
+    },
+    "2_079_1": {
+      "n_frames": 600,
+      "n_anomalous_frames": 361,
+      "frames_with_actor": 593,
+      "elapsed_sec": 7.2,
+      "fps": 83.8,
+      "frames_flagged": {
+        "FrameDiff": 286,
+        "MOG2_clean": 521
+      },
+      "frames_flagged_no_safetynet": {
+        "FrameDiff": 275,
+        "MOG2_clean": 520
+      },
+      "max_blackout_frames": {
+        "FrameDiff": 29,
+        "MOG2_clean": 26
+      }
+    },
+    "2_080_1": {
+      "n_frames": 1800,
+      "n_anomalous_frames": 1060,
+      "frames_with_actor": 839,
+      "elapsed_sec": 20.8,
+      "fps": 86.5,
+      "frames_flagged": {
+        "FrameDiff": 95,
+        "MOG2_clean": 409
+      },
+      "frames_flagged_no_safetynet": {
+        "FrameDiff": 37,
+        "MOG2_clean": 359
+      },
+      "max_blackout_frames": {
+        "FrameDiff": 29,
+        "MOG2_clean": 29
+      }
+    },
+    "2_081_1": {
+      "n_frames": 510,
+      "n_anomalous_frames": 426,
+      "frames_with_actor": 335,
+      "elapsed_sec": 6.1,
+      "fps": 84.0,
+      "frames_flagged": {
+        "FrameDiff": 17,
+        "MOG2_clean": 270
+      },
+      "frames_flagged_no_safetynet": {
+        "FrameDiff": 0,
+        "MOG2_clean": 263
+      },
+      "max_blackout_frames": {
+        "FrameDiff": 29,
+        "MOG2_clean": 29
+      }
+    },
+    "2_082_1": {
+      "n_frames": 1350,
+      "n_anomalous_frames": 156,
+      "frames_with_actor": 584,
+      "elapsed_sec": 16.1,
+      "fps": 83.8,
+      "frames_flagged": {
+        "FrameDiff": 273,
+        "MOG2_clean": 287
+      },
+      "frames_flagged_no_safetynet": {
+        "FrameDiff": 235,
+        "MOG2_clean": 250
+      },
+      "max_blackout_frames": {
+        "FrameDiff": 29,
+        "MOG2_clean": 29
+      }
+    },
+    "2_083_1": {
+      "n_frames": 2850,
+      "n_anomalous_frames": 1183,
+      "frames_with_actor": 2690,
+      "elapsed_sec": 33.4,
+      "fps": 85.3,
+      "frames_flagged": {
+        "FrameDiff": 1209,
+        "MOG2_clean": 2210
+      },
+      "frames_flagged_no_safetynet": {
+        "FrameDiff": 1154,
+        "MOG2_clean": 2191
+      },
+      "max_blackout_frames": {
+        "FrameDiff": 29,
+        "MOG2_clean": 29
+      }
+    },
+    "2_084_1": {
+      "n_frames": 600,
+      "n_anomalous_frames": 325,
+      "frames_with_actor": 598,
+      "elapsed_sec": 7.3,
+      "fps": 82.6,
+      "frames_flagged": {
+        "FrameDiff": 287,
+        "MOG2_clean": 543
+      },
+      "frames_flagged_no_safetynet": {
+        "FrameDiff": 276,
+        "MOG2_clean": 540
+      },
+      "max_blackout_frames": {
+        "FrameDiff": 29,
+        "MOG2_clean": 29
+      }
+    },
+    "2_085_1": {
+      "n_frames": 300,
+      "n_anomalous_frames": 88,
+      "frames_with_actor": 281,
+      "elapsed_sec": 3.6,
+      "fps": 82.3,
+      "frames_flagged": {
+        "FrameDiff": 108,
+        "MOG2_clean": 277
+      },
+      "frames_flagged_no_safetynet": {
+        "FrameDiff": 102,
+        "MOG2_clean": 276
+      },
+      "max_blackout_frames": {
+        "FrameDiff": 29,
+        "MOG2_clean": 18
+      }
+    },
+    "2_086_1": {
+      "n_frames": 1500,
+      "n_anomalous_frames": 901,
+      "frames_with_actor": 1498,
+      "elapsed_sec": 17.7,
+      "fps": 84.8,
+      "frames_flagged": {
+        "FrameDiff": 1088,
+        "MOG2_clean": 1482
+      },
+      "frames_flagged_no_safetynet": {
+        "FrameDiff": 1074,
+        "MOG2_clean": 1481
+      },
+      "max_blackout_frames": {
+        "FrameDiff": 29,
+        "MOG2_clean": 13
+      }
+    },
+    "2_087_1": {
+      "n_frames": 750,
+      "n_anomalous_frames": 251,
+      "frames_with_actor": 525,
+      "elapsed_sec": 9.2,
+      "fps": 81.7,
+      "frames_flagged": {
+        "FrameDiff": 397,
+        "MOG2_clean": 686
+      },
+      "frames_flagged_no_safetynet": {
+        "FrameDiff": 385,
+        "MOG2_clean": 683
+      },
+      "max_blackout_frames": {
+        "FrameDiff": 29,
+        "MOG2_clean": 7
+      }
+    },
+    "2_088_1": {
+      "n_frames": 660,
+      "n_anomalous_frames": 250,
+      "frames_with_actor": 233,
+      "elapsed_sec": 8.0,
+      "fps": 82.8,
+      "frames_flagged": {
+        "FrameDiff": 139,
+        "MOG2_clean": 215
+      },
+      "frames_flagged_no_safetynet": {
+        "FrameDiff": 121,
+        "MOG2_clean": 200
+      },
+      "max_blackout_frames": {
+        "FrameDiff": 29,
+        "MOG2_clean": 29
+      }
+    },
+    "2_089_1": {
+      "n_frames": 1050,
+      "n_anomalous_frames": 557,
+      "frames_with_actor": 1042,
+      "elapsed_sec": 12.5,
+      "fps": 84.1,
+      "frames_flagged": {
+        "FrameDiff": 326,
+        "MOG2_clean": 803
+      },
+      "frames_flagged_no_safetynet": {
+        "FrameDiff": 301,
+        "MOG2_clean": 794
+      },
+      "max_blackout_frames": {
+        "FrameDiff": 29,
+        "MOG2_clean": 29
+      }
+    },
+    "2_090_1": {
+      "n_frames": 5400,
+      "n_anomalous_frames": 2634,
+      "frames_with_actor": 4658,
+      "elapsed_sec": 63.0,
+      "fps": 85.7,
+      "frames_flagged": {
+        "FrameDiff": 1251,
+        "MOG2_clean": 3898
+      },
+      "frames_flagged_no_safetynet": {
+        "FrameDiff": 1105,
+        "MOG2_clean": 3852
+      },
+      "max_blackout_frames": {
+        "FrameDiff": 29,
+        "MOG2_clean": 29
+      }
+    },
+    "2_091_0": {
+      "n_frames": 2400,
+      "n_anomalous_frames": 0,
+      "frames_with_actor": 1970,
+      "elapsed_sec": 28.0,
+      "fps": 85.7,
+      "frames_flagged": {
+        "FrameDiff": 415,
+        "MOG2_clean": 1695
+      },
+      "frames_flagged_no_safetynet": {
+        "FrameDiff": 348,
+        "MOG2_clean": 1673
+      },
+      "max_blackout_frames": {
+        "FrameDiff": 29,
+        "MOG2_clean": 29
+      }
+    },
+    "2_092_1": {
+      "n_frames": 450,
+      "n_anomalous_frames": 51,
+      "frames_with_actor": 448,
+      "elapsed_sec": 5.5,
+      "fps": 81.8,
+      "frames_flagged": {
+        "FrameDiff": 361,
+        "MOG2_clean": 437
+      },
+      "frames_flagged_no_safetynet": {
+        "FrameDiff": 357,
+        "MOG2_clean": 436
+      },
+      "max_blackout_frames": {
+        "FrameDiff": 20,
+        "MOG2_clean": 9
+      }
+    },
+    "2_093_1": {
+      "n_frames": 1950,
+      "n_anomalous_frames": 1306,
+      "frames_with_actor": 1948,
+      "elapsed_sec": 22.7,
+      "fps": 85.8,
+      "frames_flagged": {
+        "FrameDiff": 699,
+        "MOG2_clean": 1762
+      },
+      "frames_flagged_no_safetynet": {
+        "FrameDiff": 658,
+        "MOG2_clean": 1753
+      },
+      "max_blackout_frames": {
+        "FrameDiff": 29,
+        "MOG2_clean": 29
+      }
+    },
+    "2_094_1": {
+      "n_frames": 3600,
+      "n_anomalous_frames": 173,
+      "frames_with_actor": 2207,
+      "elapsed_sec": 42.2,
+      "fps": 85.4,
+      "frames_flagged": {
+        "FrameDiff": 963,
+        "MOG2_clean": 2013
+      },
+      "frames_flagged_no_safetynet": {
+        "FrameDiff": 874,
+        "MOG2_clean": 1959
+      },
+      "max_blackout_frames": {
+        "FrameDiff": 29,
+        "MOG2_clean": 29
+      }
+    },
+    "2_095_1": {
+      "n_frames": 450,
+      "n_anomalous_frames": 232,
+      "frames_with_actor": 257,
+      "elapsed_sec": 5.2,
+      "fps": 86.7,
+      "frames_flagged": {
+        "FrameDiff": 159,
+        "MOG2_clean": 240
+      },
+      "frames_flagged_no_safetynet": {
+        "FrameDiff": 149,
+        "MOG2_clean": 233
+      },
+      "max_blackout_frames": {
+        "FrameDiff": 29,
+        "MOG2_clean": 20
+      }
+    },
+    "2_096_1": {
+      "n_frames": 450,
+      "n_anomalous_frames": 198,
+      "frames_with_actor": 108,
+      "elapsed_sec": 5.3,
+      "fps": 84.8,
+      "frames_flagged": {
+        "FrameDiff": 197,
+        "MOG2_clean": 194
+      },
+      "frames_flagged_no_safetynet": {
+        "FrameDiff": 188,
+        "MOG2_clean": 185
+      },
+      "max_blackout_frames": {
+        "FrameDiff": 0,
+        "MOG2_clean": 0
+      }
+    },
+    "3_001_0": {
+      "n_frames": 5398,
+      "n_anomalous_frames": 0,
+      "frames_with_actor": 5396,
+      "elapsed_sec": 63.2,
+      "fps": 85.4,
+      "frames_flagged": {
+        "FrameDiff": 2525,
+        "MOG2_clean": 3787
+      },
+      "frames_flagged_no_safetynet": {
+        "FrameDiff": 2427,
+        "MOG2_clean": 3731
+      },
+      "max_blackout_frames": {
+        "FrameDiff": 29,
+        "MOG2_clean": 29
+      }
+    },
+    "3_002_0": {
+      "n_frames": 5398,
+      "n_anomalous_frames": 0,
+      "frames_with_actor": 4677,
+      "elapsed_sec": 63.7,
+      "fps": 84.7,
+      "frames_flagged": {
+        "FrameDiff": 2050,
+        "MOG2_clean": 3416
+      },
+      "frames_flagged_no_safetynet": {
+        "FrameDiff": 1930,
+        "MOG2_clean": 3346
+      },
+      "max_blackout_frames": {
+        "FrameDiff": 29,
+        "MOG2_clean": 29
+      }
+    },
+    "3_003_0": {
+      "n_frames": 5398,
+      "n_anomalous_frames": 0,
+      "frames_with_actor": 3277,
+      "elapsed_sec": 64.2,
+      "fps": 84.1,
+      "frames_flagged": {
+        "FrameDiff": 1763,
+        "MOG2_clean": 3069
+      },
+      "frames_flagged_no_safetynet": {
+        "FrameDiff": 1641,
+        "MOG2_clean": 2985
+      },
+      "max_blackout_frames": {
+        "FrameDiff": 29,
+        "MOG2_clean": 29
+      }
+    },
+    "3_004_0": {
+      "n_frames": 5398,
+      "n_anomalous_frames": 0,
+      "frames_with_actor": 4139,
+      "elapsed_sec": 63.7,
+      "fps": 84.8,
+      "frames_flagged": {
+        "FrameDiff": 2512,
+        "MOG2_clean": 3413
+      },
+      "frames_flagged_no_safetynet": {
+        "FrameDiff": 2414,
+        "MOG2_clean": 3345
+      },
+      "max_blackout_frames": {
+        "FrameDiff": 29,
+        "MOG2_clean": 29
+      }
+    },
+    "3_005_0": {
+      "n_frames": 5398,
+      "n_anomalous_frames": 0,
+      "frames_with_actor": 3228,
+      "elapsed_sec": 62.8,
+      "fps": 86.0,
+      "frames_flagged": {
+        "FrameDiff": 2283,
+        "MOG2_clean": 3222
+      },
+      "frames_flagged_no_safetynet": {
+        "FrameDiff": 2173,
+        "MOG2_clean": 3144
+      },
+      "max_blackout_frames": {
+        "FrameDiff": 29,
+        "MOG2_clean": 29
+      }
+    },
+    "3_006_0": {
+      "n_frames": 2997,
+      "n_anomalous_frames": 0,
+      "frames_with_actor": 1114,
+      "elapsed_sec": 35.8,
+      "fps": 83.6,
+      "frames_flagged": {
+        "FrameDiff": 1309,
+        "MOG2_clean": 1738
+      },
+      "frames_flagged_no_safetynet": {
+        "FrameDiff": 1250,
+        "MOG2_clean": 1693
+      },
+      "max_blackout_frames": {
+        "FrameDiff": 29,
+        "MOG2_clean": 14
+      }
+    },
+    "3_007_0": {
+      "n_frames": 5398,
+      "n_anomalous_frames": 0,
+      "frames_with_actor": 3435,
+      "elapsed_sec": 65.3,
+      "fps": 82.6,
+      "frames_flagged": {
+        "FrameDiff": 2026,
+        "MOG2_clean": 3418
+      },
+      "frames_flagged_no_safetynet": {
+        "FrameDiff": 1915,
+        "MOG2_clean": 3353
+      },
+      "max_blackout_frames": {
+        "FrameDiff": 29,
+        "MOG2_clean": 29
+      }
+    },
+    "3_008_0": {
+      "n_frames": 5398,
+      "n_anomalous_frames": 0,
+      "frames_with_actor": 3682,
+      "elapsed_sec": 64.2,
+      "fps": 84.1,
+      "frames_flagged": {
+        "FrameDiff": 2030,
+        "MOG2_clean": 3556
+      },
+      "frames_flagged_no_safetynet": {
+        "FrameDiff": 1917,
+        "MOG2_clean": 3493
+      },
+      "max_blackout_frames": {
+        "FrameDiff": 29,
+        "MOG2_clean": 29
+      }
+    },
+    "3_009_0": {
+      "n_frames": 5398,
+      "n_anomalous_frames": 0,
+      "frames_with_actor": 5218,
+      "elapsed_sec": 63.9,
+      "fps": 84.5,
+      "frames_flagged": {
+        "FrameDiff": 2461,
+        "MOG2_clean": 3863
+      },
+      "frames_flagged_no_safetynet": {
+        "FrameDiff": 2355,
+        "MOG2_clean": 3809
+      },
+      "max_blackout_frames": {
+        "FrameDiff": 29,
+        "MOG2_clean": 29
+      }
+    },
+    "3_010_0": {
+      "n_frames": 2937,
+      "n_anomalous_frames": 0,
+      "frames_with_actor": 616,
+      "elapsed_sec": 34.7,
+      "fps": 84.7,
+      "frames_flagged": {
+        "FrameDiff": 891,
+        "MOG2_clean": 1385
+      },
+      "frames_flagged_no_safetynet": {
+        "FrameDiff": 821,
+        "MOG2_clean": 1334
+      },
+      "max_blackout_frames": {
+        "FrameDiff": 29,
+        "MOG2_clean": 29
+      }
+    },
+    "3_011_0": {
+      "n_frames": 5398,
+      "n_anomalous_frames": 0,
+      "frames_with_actor": 478,
+      "elapsed_sec": 63.9,
+      "fps": 84.4,
+      "frames_flagged": {
+        "FrameDiff": 1308,
+        "MOG2_clean": 2302
+      },
+      "frames_flagged_no_safetynet": {
+        "FrameDiff": 1169,
+        "MOG2_clean": 2196
+      },
+      "max_blackout_frames": {
+        "FrameDiff": 29,
+        "MOG2_clean": 22
+      }
+    },
+    "3_012_0": {
+      "n_frames": 5398,
+      "n_anomalous_frames": 0,
+      "frames_with_actor": 385,
+      "elapsed_sec": 64.3,
+      "fps": 84.0,
+      "frames_flagged": {
+        "FrameDiff": 2132,
+        "MOG2_clean": 2749
+      },
+      "frames_flagged_no_safetynet": {
+        "FrameDiff": 2022,
+        "MOG2_clean": 2657
+      },
+      "max_blackout_frames": {
+        "FrameDiff": 12,
+        "MOG2_clean": 0
+      }
+    },
+    "3_013_0": {
+      "n_frames": 4648,
+      "n_anomalous_frames": 0,
+      "frames_with_actor": 1215,
+      "elapsed_sec": 54.9,
+      "fps": 84.6,
+      "frames_flagged": {
+        "FrameDiff": 1524,
+        "MOG2_clean": 2077
+      },
+      "frames_flagged_no_safetynet": {
+        "FrameDiff": 1417,
+        "MOG2_clean": 1987
+      },
+      "max_blackout_frames": {
+        "FrameDiff": 29,
+        "MOG2_clean": 29
+      }
+    },
+    "3_014_0": {
+      "n_frames": 3898,
+      "n_anomalous_frames": 0,
+      "frames_with_actor": 28,
+      "elapsed_sec": 45.4,
+      "fps": 85.8,
+      "frames_flagged": {
+        "FrameDiff": 759,
+        "MOG2_clean": 1422
+      },
+      "frames_flagged_no_safetynet": {
+        "FrameDiff": 646,
+        "MOG2_clean": 1335
+      },
+      "max_blackout_frames": {
+        "FrameDiff": 9,
+        "MOG2_clean": 9
+      }
+    },
+    "3_015_0": {
+      "n_frames": 5398,
+      "n_anomalous_frames": 0,
+      "frames_with_actor": 1,
+      "elapsed_sec": 64.2,
+      "fps": 84.1,
+      "frames_flagged": {
+        "FrameDiff": 1352,
+        "MOG2_clean": 2063
+      },
+      "frames_flagged_no_safetynet": {
+        "FrameDiff": 1210,
+        "MOG2_clean": 1944
+      },
+      "max_blackout_frames": {
+        "FrameDiff": 0,
+        "MOG2_clean": 0
+      }
+    },
+    "3_016_0": {
+      "n_frames": 5398,
+      "n_anomalous_frames": 0,
+      "frames_with_actor": 2891,
+      "elapsed_sec": 64.3,
+      "fps": 84.0,
+      "frames_flagged": {
+        "FrameDiff": 2376,
+        "MOG2_clean": 3590
+      },
+      "frames_flagged_no_safetynet": {
+        "FrameDiff": 2265,
+        "MOG2_clean": 3527
+      },
+      "max_blackout_frames": {
+        "FrameDiff": 29,
+        "MOG2_clean": 29
+      }
+    },
+    "3_017_0": {
+      "n_frames": 5398,
+      "n_anomalous_frames": 0,
+      "frames_with_actor": 5396,
+      "elapsed_sec": 64.4,
+      "fps": 83.9,
+      "frames_flagged": {
+        "FrameDiff": 3100,
+        "MOG2_clean": 3692
+      },
+      "frames_flagged_no_safetynet": {
+        "FrameDiff": 3021,
+        "MOG2_clean": 3635
+      },
+      "max_blackout_frames": {
+        "FrameDiff": 29,
+        "MOG2_clean": 29
+      }
+    },
+    "3_018_0": {
+      "n_frames": 5398,
+      "n_anomalous_frames": 0,
+      "frames_with_actor": 2672,
+      "elapsed_sec": 63.0,
+      "fps": 85.7,
+      "frames_flagged": {
+        "FrameDiff": 2467,
+        "MOG2_clean": 3435
+      },
+      "frames_flagged_no_safetynet": {
+        "FrameDiff": 2367,
+        "MOG2_clean": 3364
+      },
+      "max_blackout_frames": {
+        "FrameDiff": 29,
+        "MOG2_clean": 29
+      }
+    },
+    "3_019_0": {
+      "n_frames": 5398,
+      "n_anomalous_frames": 0,
+      "frames_with_actor": 2280,
+      "elapsed_sec": 60.6,
+      "fps": 89.1,
+      "frames_flagged": {
+        "FrameDiff": 2696,
+        "MOG2_clean": 3422
+      },
+      "frames_flagged_no_safetynet": {
+        "FrameDiff": 2599,
+        "MOG2_clean": 3357
+      },
+      "max_blackout_frames": {
+        "FrameDiff": 29,
+        "MOG2_clean": 27
+      }
+    },
+    "3_020_0": {
+      "n_frames": 5398,
+      "n_anomalous_frames": 0,
+      "frames_with_actor": 1118,
+      "elapsed_sec": 62.7,
+      "fps": 86.1,
+      "frames_flagged": {
+        "FrameDiff": 1816,
+        "MOG2_clean": 2752
+      },
+      "frames_flagged_no_safetynet": {
+        "FrameDiff": 1692,
+        "MOG2_clean": 2660
+      },
+      "max_blackout_frames": {
+        "FrameDiff": 29,
+        "MOG2_clean": 29
+      }
+    },
+    "3_021_0": {
+      "n_frames": 5398,
+      "n_anomalous_frames": 0,
+      "frames_with_actor": 5335,
+      "elapsed_sec": 64.3,
+      "fps": 84.0,
+      "frames_flagged": {
+        "FrameDiff": 3338,
+        "MOG2_clean": 4543
+      },
+      "frames_flagged_no_safetynet": {
+        "FrameDiff": 3270,
+        "MOG2_clean": 4513
+      },
+      "max_blackout_frames": {
+        "FrameDiff": 29,
+        "MOG2_clean": 29
+      }
+    },
+    "3_022_0": {
+      "n_frames": 5398,
+      "n_anomalous_frames": 0,
+      "frames_with_actor": 5000,
+      "elapsed_sec": 64.0,
+      "fps": 84.3,
+      "frames_flagged": {
+        "FrameDiff": 3064,
+        "MOG2_clean": 4032
+      },
+      "frames_flagged_no_safetynet": {
+        "FrameDiff": 2988,
+        "MOG2_clean": 3986
+      },
+      "max_blackout_frames": {
+        "FrameDiff": 29,
+        "MOG2_clean": 29
+      }
+    },
+    "3_023_0": {
+      "n_frames": 5398,
+      "n_anomalous_frames": 0,
+      "frames_with_actor": 5396,
+      "elapsed_sec": 64.6,
+      "fps": 83.6,
+      "frames_flagged": {
+        "FrameDiff": 2811,
+        "MOG2_clean": 3855
+      },
+      "frames_flagged_no_safetynet": {
+        "FrameDiff": 2719,
+        "MOG2_clean": 3799
+      },
+      "max_blackout_frames": {
+        "FrameDiff": 29,
+        "MOG2_clean": 29
+      }
+    },
+    "3_024_0": {
+      "n_frames": 5398,
+      "n_anomalous_frames": 0,
+      "frames_with_actor": 5287,
+      "elapsed_sec": 65.2,
+      "fps": 82.8,
+      "frames_flagged": {
+        "FrameDiff": 3161,
+        "MOG2_clean": 4528
+      },
+      "frames_flagged_no_safetynet": {
+        "FrameDiff": 3082,
+        "MOG2_clean": 4496
+      },
+      "max_blackout_frames": {
+        "FrameDiff": 29,
+        "MOG2_clean": 29
+      }
+    },
+    "3_025_0": {
+      "n_frames": 5398,
+      "n_anomalous_frames": 0,
+      "frames_with_actor": 3740,
+      "elapsed_sec": 63.4,
+      "fps": 85.1,
+      "frames_flagged": {
+        "FrameDiff": 2423,
+        "MOG2_clean": 3709
+      },
+      "frames_flagged_no_safetynet": {
+        "FrameDiff": 2317,
+        "MOG2_clean": 3653
+      },
+      "max_blackout_frames": {
+        "FrameDiff": 29,
+        "MOG2_clean": 29
+      }
+    },
+    "3_026_0": {
+      "n_frames": 5398,
+      "n_anomalous_frames": 0,
+      "frames_with_actor": 5173,
+      "elapsed_sec": 63.6,
+      "fps": 84.9,
+      "frames_flagged": {
+        "FrameDiff": 2503,
+        "MOG2_clean": 3727
+      },
+      "frames_flagged_no_safetynet": {
+        "FrameDiff": 2405,
+        "MOG2_clean": 3668
+      },
+      "max_blackout_frames": {
+        "FrameDiff": 29,
+        "MOG2_clean": 29
+      }
+    },
+    "3_027_0": {
+      "n_frames": 5398,
+      "n_anomalous_frames": 0,
+      "frames_with_actor": 5396,
+      "elapsed_sec": 64.0,
+      "fps": 84.3,
+      "frames_flagged": {
+        "FrameDiff": 1616,
+        "MOG2_clean": 2901
+      },
+      "frames_flagged_no_safetynet": {
+        "FrameDiff": 1487,
+        "MOG2_clean": 2813
+      },
+      "max_blackout_frames": {
+        "FrameDiff": 29,
+        "MOG2_clean": 29
+      }
+    },
+    "3_028_0": {
+      "n_frames": 5398,
+      "n_anomalous_frames": 0,
+      "frames_with_actor": 4585,
+      "elapsed_sec": 64.3,
+      "fps": 83.9,
+      "frames_flagged": {
+        "FrameDiff": 2262,
+        "MOG2_clean": 3240
+      },
+      "frames_flagged_no_safetynet": {
+        "FrameDiff": 2153,
+        "MOG2_clean": 3162
+      },
+      "max_blackout_frames": {
+        "FrameDiff": 29,
+        "MOG2_clean": 29
+      }
+    },
+    "3_029_0": {
+      "n_frames": 5398,
+      "n_anomalous_frames": 0,
+      "frames_with_actor": 3414,
+      "elapsed_sec": 64.0,
+      "fps": 84.3,
+      "frames_flagged": {
+        "FrameDiff": 1910,
+        "MOG2_clean": 2545
+      },
+      "frames_flagged_no_safetynet": {
+        "FrameDiff": 1786,
+        "MOG2_clean": 2446
+      },
+      "max_blackout_frames": {
+        "FrameDiff": 29,
+        "MOG2_clean": 29
+      }
+    },
+    "3_030_0": {
+      "n_frames": 3299,
+      "n_anomalous_frames": 0,
+      "frames_with_actor": 1744,
+      "elapsed_sec": 39.6,
+      "fps": 83.3,
+      "frames_flagged": {
+        "FrameDiff": 815,
+        "MOG2_clean": 1654
+      },
+      "frames_flagged_no_safetynet": {
+        "FrameDiff": 729,
+        "MOG2_clean": 1598
+      },
+      "max_blackout_frames": {
+        "FrameDiff": 29,
+        "MOG2_clean": 29
+      }
+    },
+    "3_031_0": {
+      "n_frames": 2099,
+      "n_anomalous_frames": 0,
+      "frames_with_actor": 1613,
+      "elapsed_sec": 25.6,
+      "fps": 81.9,
+      "frames_flagged": {
+        "FrameDiff": 1359,
+        "MOG2_clean": 1781
+      },
+      "frames_flagged_no_safetynet": {
+        "FrameDiff": 1335,
+        "MOG2_clean": 1771
+      },
+      "max_blackout_frames": {
+        "FrameDiff": 29,
+        "MOG2_clean": 29
+      }
+    },
+    "3_032_0": {
+      "n_frames": 1649,
+      "n_anomalous_frames": 0,
+      "frames_with_actor": 1589,
+      "elapsed_sec": 19.2,
+      "fps": 85.9,
+      "frames_flagged": {
+        "FrameDiff": 610,
+        "MOG2_clean": 1016
+      },
+      "frames_flagged_no_safetynet": {
+        "FrameDiff": 571,
+        "MOG2_clean": 994
+      },
+      "max_blackout_frames": {
+        "FrameDiff": 29,
+        "MOG2_clean": 29
+      }
+    },
+    "3_033_0": {
+      "n_frames": 2999,
+      "n_anomalous_frames": 0,
+      "frames_with_actor": 2961,
+      "elapsed_sec": 35.6,
+      "fps": 84.2,
+      "frames_flagged": {
+        "FrameDiff": 1569,
+        "MOG2_clean": 2338
+      },
+      "frames_flagged_no_safetynet": {
+        "FrameDiff": 1518,
+        "MOG2_clean": 2318
+      },
+      "max_blackout_frames": {
+        "FrameDiff": 29,
+        "MOG2_clean": 29
+      }
+    },
+    "3_034_0": {
+      "n_frames": 2699,
+      "n_anomalous_frames": 0,
+      "frames_with_actor": 1980,
+      "elapsed_sec": 32.4,
+      "fps": 83.4,
+      "frames_flagged": {
+        "FrameDiff": 1795,
+        "MOG2_clean": 2250
+      },
+      "frames_flagged_no_safetynet": {
+        "FrameDiff": 1763,
+        "MOG2_clean": 2233
+      },
+      "max_blackout_frames": {
+        "FrameDiff": 29,
+        "MOG2_clean": 29
+      }
+    },
+    "3_035_0": {
+      "n_frames": 1353,
+      "n_anomalous_frames": 0,
+      "frames_with_actor": 746,
+      "elapsed_sec": 16.2,
+      "fps": 83.6,
+      "frames_flagged": {
+        "FrameDiff": 700,
+        "MOG2_clean": 947
+      },
+      "frames_flagged_no_safetynet": {
+        "FrameDiff": 676,
+        "MOG2_clean": 935
+      },
+      "max_blackout_frames": {
+        "FrameDiff": 29,
+        "MOG2_clean": 28
+      }
+    },
+    "3_036_0": {
+      "n_frames": 1986,
+      "n_anomalous_frames": 0,
+      "frames_with_actor": 1555,
+      "elapsed_sec": 23.5,
+      "fps": 84.3,
+      "frames_flagged": {
+        "FrameDiff": 991,
+        "MOG2_clean": 1385
+      },
+      "frames_flagged_no_safetynet": {
+        "FrameDiff": 955,
+        "MOG2_clean": 1365
+      },
+      "max_blackout_frames": {
+        "FrameDiff": 29,
+        "MOG2_clean": 29
+      }
+    },
+    "3_037_0": {
+      "n_frames": 1508,
+      "n_anomalous_frames": 0,
+      "frames_with_actor": 50,
+      "elapsed_sec": 17.7,
+      "fps": 85.3,
+      "frames_flagged": {
+        "FrameDiff": 551,
+        "MOG2_clean": 649
+      },
+      "frames_flagged_no_safetynet": {
+        "FrameDiff": 517,
+        "MOG2_clean": 618
+      },
+      "max_blackout_frames": {
+        "FrameDiff": 0,
+        "MOG2_clean": 0
+      }
+    },
+    "3_038_0": {
+      "n_frames": 1199,
+      "n_anomalous_frames": 0,
+      "frames_with_actor": 732,
+      "elapsed_sec": 14.4,
+      "fps": 83.2,
+      "frames_flagged": {
+        "FrameDiff": 465,
+        "MOG2_clean": 734
+      },
+      "frames_flagged_no_safetynet": {
+        "FrameDiff": 437,
+        "MOG2_clean": 719
+      },
+      "max_blackout_frames": {
+        "FrameDiff": 29,
+        "MOG2_clean": 29
+      }
+    },
+    "3_039_0": {
+      "n_frames": 1199,
+      "n_anomalous_frames": 0,
+      "frames_with_actor": 755,
+      "elapsed_sec": 14.3,
+      "fps": 83.8,
+      "frames_flagged": {
+        "FrameDiff": 312,
+        "MOG2_clean": 709
+      },
+      "frames_flagged_no_safetynet": {
+        "FrameDiff": 279,
+        "MOG2_clean": 693
+      },
+      "max_blackout_frames": {
+        "FrameDiff": 29,
+        "MOG2_clean": 29
+      }
+    },
+    "3_040_0": {
+      "n_frames": 917,
+      "n_anomalous_frames": 0,
+      "frames_with_actor": 518,
+      "elapsed_sec": 11.2,
+      "fps": 82.2,
+      "frames_flagged": {
+        "FrameDiff": 526,
+        "MOG2_clean": 734
+      },
+      "frames_flagged_no_safetynet": {
+        "FrameDiff": 511,
+        "MOG2_clean": 728
+      },
+      "max_blackout_frames": {
+        "FrameDiff": 29,
+        "MOG2_clean": 17
+      }
+    },
+    "3_041_0": {
+      "n_frames": 899,
+      "n_anomalous_frames": 0,
+      "frames_with_actor": 771,
+      "elapsed_sec": 11.3,
+      "fps": 79.5,
+      "frames_flagged": {
+        "FrameDiff": 616,
+        "MOG2_clean": 822
+      },
+      "frames_flagged_no_safetynet": {
+        "FrameDiff": 605,
+        "MOG2_clean": 820
+      },
+      "max_blackout_frames": {
+        "FrameDiff": 29,
+        "MOG2_clean": 23
+      }
+    },
+    "3_042_0": {
+      "n_frames": 2699,
+      "n_anomalous_frames": 0,
+      "frames_with_actor": 1895,
+      "elapsed_sec": 32.7,
+      "fps": 82.5,
+      "frames_flagged": {
+        "FrameDiff": 1342,
+        "MOG2_clean": 1755
+      },
+      "frames_flagged_no_safetynet": {
+        "FrameDiff": 1297,
+        "MOG2_clean": 1726
+      },
+      "max_blackout_frames": {
+        "FrameDiff": 29,
+        "MOG2_clean": 29
+      }
+    },
+    "3_043_0": {
+      "n_frames": 1949,
+      "n_anomalous_frames": 0,
+      "frames_with_actor": 1503,
+      "elapsed_sec": 23.2,
+      "fps": 84.0,
+      "frames_flagged": {
+        "FrameDiff": 508,
+        "MOG2_clean": 1060
+      },
+      "frames_flagged_no_safetynet": {
+        "FrameDiff": 459,
+        "MOG2_clean": 1026
+      },
+      "max_blackout_frames": {
+        "FrameDiff": 29,
+        "MOG2_clean": 29
+      }
+    },
+    "3_044_0": {
+      "n_frames": 2849,
+      "n_anomalous_frames": 0,
+      "frames_with_actor": 2776,
+      "elapsed_sec": 33.7,
+      "fps": 84.6,
+      "frames_flagged": {
+        "FrameDiff": 690,
+        "MOG2_clean": 1926
+      },
+      "frames_flagged_no_safetynet": {
+        "FrameDiff": 616,
+        "MOG2_clean": 1899
+      },
+      "max_blackout_frames": {
+        "FrameDiff": 29,
+        "MOG2_clean": 29
+      }
+    },
+    "3_045_0": {
+      "n_frames": 2849,
+      "n_anomalous_frames": 0,
+      "frames_with_actor": 2583,
+      "elapsed_sec": 33.3,
+      "fps": 85.5,
+      "frames_flagged": {
+        "FrameDiff": 989,
+        "MOG2_clean": 2051
+      },
+      "frames_flagged_no_safetynet": {
+        "FrameDiff": 922,
+        "MOG2_clean": 2021
+      },
+      "max_blackout_frames": {
+        "FrameDiff": 29,
+        "MOG2_clean": 29
+      }
+    },
+    "3_046_0": {
+      "n_frames": 599,
+      "n_anomalous_frames": 0,
+      "frames_with_actor": 357,
+      "elapsed_sec": 7.2,
+      "fps": 83.7,
+      "frames_flagged": {
+        "FrameDiff": 122,
+        "MOG2_clean": 305
+      },
+      "frames_flagged_no_safetynet": {
+        "FrameDiff": 106,
+        "MOG2_clean": 294
+      },
+      "max_blackout_frames": {
+        "FrameDiff": 29,
+        "MOG2_clean": 29
+      }
+    },
+    "3_047_0": {
+      "n_frames": 1649,
+      "n_anomalous_frames": 0,
+      "frames_with_actor": 1531,
+      "elapsed_sec": 19.4,
+      "fps": 85.1,
+      "frames_flagged": {
+        "FrameDiff": 539,
+        "MOG2_clean": 1005
+      },
+      "frames_flagged_no_safetynet": {
+        "FrameDiff": 501,
+        "MOG2_clean": 983
+      },
+      "max_blackout_frames": {
+        "FrameDiff": 29,
+        "MOG2_clean": 29
+      }
+    },
+    "3_048_0": {
+      "n_frames": 2699,
+      "n_anomalous_frames": 0,
+      "frames_with_actor": 1470,
+      "elapsed_sec": 34.6,
+      "fps": 77.9,
+      "frames_flagged": {
+        "FrameDiff": 1167,
+        "MOG2_clean": 1885
+      },
+      "frames_flagged_no_safetynet": {
+        "FrameDiff": 1110,
+        "MOG2_clean": 1855
+      },
+      "max_blackout_frames": {
+        "FrameDiff": 29,
+        "MOG2_clean": 29
+      }
+    },
+    "3_049_0": {
+      "n_frames": 1949,
+      "n_anomalous_frames": 0,
+      "frames_with_actor": 1320,
+      "elapsed_sec": 23.3,
+      "fps": 83.6,
+      "frames_flagged": {
+        "FrameDiff": 614,
+        "MOG2_clean": 910
+      },
+      "frames_flagged_no_safetynet": {
+        "FrameDiff": 566,
+        "MOG2_clean": 879
+      },
+      "max_blackout_frames": {
+        "FrameDiff": 29,
+        "MOG2_clean": 29
+      }
+    },
+    "3_050_0": {
+      "n_frames": 899,
+      "n_anomalous_frames": 0,
+      "frames_with_actor": 897,
+      "elapsed_sec": 10.8,
+      "fps": 83.3,
+      "frames_flagged": {
+        "FrameDiff": 425,
+        "MOG2_clean": 653
+      },
+      "frames_flagged_no_safetynet": {
+        "FrameDiff": 408,
+        "MOG2_clean": 646
+      },
+      "max_blackout_frames": {
+        "FrameDiff": 29,
+        "MOG2_clean": 28
+      }
+    },
+    "3_051_0": {
+      "n_frames": 3748,
+      "n_anomalous_frames": 0,
+      "frames_with_actor": 3032,
+      "elapsed_sec": 45.0,
+      "fps": 83.3,
+      "frames_flagged": {
+        "FrameDiff": 1600,
+        "MOG2_clean": 2811
+      },
+      "frames_flagged_no_safetynet": {
+        "FrameDiff": 1524,
+        "MOG2_clean": 2775
+      },
+      "max_blackout_frames": {
+        "FrameDiff": 29,
+        "MOG2_clean": 29
+      }
+    },
+    "3_052_0": {
+      "n_frames": 1199,
+      "n_anomalous_frames": 0,
+      "frames_with_actor": 1183,
+      "elapsed_sec": 14.2,
+      "fps": 84.3,
+      "frames_flagged": {
+        "FrameDiff": 659,
+        "MOG2_clean": 1043
+      },
+      "frames_flagged_no_safetynet": {
+        "FrameDiff": 642,
+        "MOG2_clean": 1037
+      },
+      "max_blackout_frames": {
+        "FrameDiff": 29,
+        "MOG2_clean": 29
+      }
+    },
+    "3_053_0": {
+      "n_frames": 749,
+      "n_anomalous_frames": 0,
+      "frames_with_actor": 568,
+      "elapsed_sec": 9.0,
+      "fps": 83.4,
+      "frames_flagged": {
+        "FrameDiff": 374,
+        "MOG2_clean": 480
+      },
+      "frames_flagged_no_safetynet": {
+        "FrameDiff": 360,
+        "MOG2_clean": 468
+      },
+      "max_blackout_frames": {
+        "FrameDiff": 29,
+        "MOG2_clean": 29
+      }
+    },
+    "3_054_0": {
+      "n_frames": 899,
+      "n_anomalous_frames": 0,
+      "frames_with_actor": 590,
+      "elapsed_sec": 10.7,
+      "fps": 83.7,
+      "frames_flagged": {
+        "FrameDiff": 35,
+        "MOG2_clean": 147
+      },
+      "frames_flagged_no_safetynet": {
+        "FrameDiff": 5,
+        "MOG2_clean": 127
+      },
+      "max_blackout_frames": {
+        "FrameDiff": 29,
+        "MOG2_clean": 29
+      }
+    },
+    "3_055_0": {
+      "n_frames": 749,
+      "n_anomalous_frames": 0,
+      "frames_with_actor": 599,
+      "elapsed_sec": 9.0,
+      "fps": 83.5,
+      "frames_flagged": {
+        "FrameDiff": 379,
+        "MOG2_clean": 505
+      },
+      "frames_flagged_no_safetynet": {
+        "FrameDiff": 367,
+        "MOG2_clean": 495
+      },
+      "max_blackout_frames": {
+        "FrameDiff": 29,
+        "MOG2_clean": 29
+      }
+    },
+    "3_056_0": {
+      "n_frames": 5398,
+      "n_anomalous_frames": 0,
+      "frames_with_actor": 4610,
+      "elapsed_sec": 64.8,
+      "fps": 83.3,
+      "frames_flagged": {
+        "FrameDiff": 2316,
+        "MOG2_clean": 3494
+      },
+      "frames_flagged_no_safetynet": {
+        "FrameDiff": 2210,
+        "MOG2_clean": 3430
+      },
+      "max_blackout_frames": {
+        "FrameDiff": 29,
+        "MOG2_clean": 29
+      }
+    },
+    "3_057_0": {
+      "n_frames": 3299,
+      "n_anomalous_frames": 0,
+      "frames_with_actor": 3097,
+      "elapsed_sec": 39.4,
+      "fps": 83.8,
+      "frames_flagged": {
+        "FrameDiff": 1997,
+        "MOG2_clean": 2755
+      },
+      "frames_flagged_no_safetynet": {
+        "FrameDiff": 1951,
+        "MOG2_clean": 2739
+      },
+      "max_blackout_frames": {
+        "FrameDiff": 29,
+        "MOG2_clean": 29
+      }
+    },
+    "3_058_0": {
+      "n_frames": 1049,
+      "n_anomalous_frames": 0,
+      "frames_with_actor": 704,
+      "elapsed_sec": 12.8,
+      "fps": 82.0,
+      "frames_flagged": {
+        "FrameDiff": 703,
+        "MOG2_clean": 865
+      },
+      "frames_flagged_no_safetynet": {
+        "FrameDiff": 692,
+        "MOG2_clean": 858
+      },
+      "max_blackout_frames": {
+        "FrameDiff": 28,
+        "MOG2_clean": 13
+      }
+    },
+    "3_059_0": {
+      "n_frames": 7497,
+      "n_anomalous_frames": 0,
+      "frames_with_actor": 7465,
+      "elapsed_sec": 90.3,
+      "fps": 83.0,
+      "frames_flagged": {
+        "FrameDiff": 2837,
+        "MOG2_clean": 4887
+      },
+      "frames_flagged_no_safetynet": {
+        "FrameDiff": 2669,
+        "MOG2_clean": 4794
+      },
+      "max_blackout_frames": {
+        "FrameDiff": 29,
+        "MOG2_clean": 29
+      }
+    },
+    "3_060_0": {
+      "n_frames": 2699,
+      "n_anomalous_frames": 0,
+      "frames_with_actor": 2589,
+      "elapsed_sec": 32.2,
+      "fps": 83.9,
+      "frames_flagged": {
+        "FrameDiff": 991,
+        "MOG2_clean": 1972
+      },
+      "frames_flagged_no_safetynet": {
+        "FrameDiff": 929,
+        "MOG2_clean": 1945
+      },
+      "max_blackout_frames": {
+        "FrameDiff": 29,
+        "MOG2_clean": 29
+      }
+    },
+    "3_061_0": {
+      "n_frames": 599,
+      "n_anomalous_frames": 0,
+      "frames_with_actor": 568,
+      "elapsed_sec": 6.9,
+      "fps": 86.8,
+      "frames_flagged": {
+        "FrameDiff": 141,
+        "MOG2_clean": 418
+      },
+      "frames_flagged_no_safetynet": {
+        "FrameDiff": 126,
+        "MOG2_clean": 411
+      },
+      "max_blackout_frames": {
+        "FrameDiff": 29,
+        "MOG2_clean": 29
+      }
+    },
+    "3_062_0": {
+      "n_frames": 2999,
+      "n_anomalous_frames": 0,
+      "frames_with_actor": 2084,
+      "elapsed_sec": 35.3,
+      "fps": 84.9,
+      "frames_flagged": {
+        "FrameDiff": 1724,
+        "MOG2_clean": 2571
+      },
+      "frames_flagged_no_safetynet": {
+        "FrameDiff": 1678,
+        "MOG2_clean": 2555
+      },
+      "max_blackout_frames": {
+        "FrameDiff": 29,
+        "MOG2_clean": 22
+      }
+    },
+    "3_063_0": {
+      "n_frames": 3599,
+      "n_anomalous_frames": 0,
+      "frames_with_actor": 3597,
+      "elapsed_sec": 43.1,
+      "fps": 83.5,
+      "frames_flagged": {
+        "FrameDiff": 2028,
+        "MOG2_clean": 3087
+      },
+      "frames_flagged_no_safetynet": {
+        "FrameDiff": 1972,
+        "MOG2_clean": 3070
+      },
+      "max_blackout_frames": {
+        "FrameDiff": 29,
+        "MOG2_clean": 29
+      }
+    },
+    "3_064_0": {
+      "n_frames": 3599,
+      "n_anomalous_frames": 0,
+      "frames_with_actor": 3515,
+      "elapsed_sec": 43.3,
+      "fps": 83.0,
+      "frames_flagged": {
+        "FrameDiff": 1713,
+        "MOG2_clean": 3067
+      },
+      "frames_flagged_no_safetynet": {
+        "FrameDiff": 1648,
+        "MOG2_clean": 3048
+      },
+      "max_blackout_frames": {
+        "FrameDiff": 29,
+        "MOG2_clean": 29
+      }
+    },
+    "3_065_0": {
+      "n_frames": 2849,
+      "n_anomalous_frames": 0,
+      "frames_with_actor": 1888,
+      "elapsed_sec": 34.0,
+      "fps": 83.8,
+      "frames_flagged": {
+        "FrameDiff": 1289,
+        "MOG2_clean": 1963
+      },
+      "frames_flagged_no_safetynet": {
+        "FrameDiff": 1235,
+        "MOG2_clean": 1934
+      },
+      "max_blackout_frames": {
+        "FrameDiff": 29,
+        "MOG2_clean": 29
+      }
+    },
+    "3_066_0": {
+      "n_frames": 2249,
+      "n_anomalous_frames": 0,
+      "frames_with_actor": 1661,
+      "elapsed_sec": 26.9,
+      "fps": 83.7,
+      "frames_flagged": {
+        "FrameDiff": 884,
+        "MOG2_clean": 1278
+      },
+      "frames_flagged_no_safetynet": {
+        "FrameDiff": 835,
+        "MOG2_clean": 1244
+      },
+      "max_blackout_frames": {
+        "FrameDiff": 29,
+        "MOG2_clean": 29
+      }
+    },
+    "3_067_0": {
+      "n_frames": 7198,
+      "n_anomalous_frames": 0,
+      "frames_with_actor": 6195,
+      "elapsed_sec": 84.9,
+      "fps": 84.8,
+      "frames_flagged": {
+        "FrameDiff": 2315,
+        "MOG2_clean": 3705
+      },
+      "frames_flagged_no_safetynet": {
+        "FrameDiff": 2152,
+        "MOG2_clean": 3577
+      },
+      "max_blackout_frames": {
+        "FrameDiff": 29,
+        "MOG2_clean": 29
+      }
+    },
+    "3_068_0": {
+      "n_frames": 5398,
+      "n_anomalous_frames": 0,
+      "frames_with_actor": 3446,
+      "elapsed_sec": 62.8,
+      "fps": 86.0,
+      "frames_flagged": {
+        "FrameDiff": 1690,
+        "MOG2_clean": 2513
+      },
+      "frames_flagged_no_safetynet": {
+        "FrameDiff": 1564,
+        "MOG2_clean": 2410
+      },
+      "max_blackout_frames": {
+        "FrameDiff": 29,
+        "MOG2_clean": 29
+      }
+    },
+    "3_069_0": {
+      "n_frames": 5398,
+      "n_anomalous_frames": 0,
+      "frames_with_actor": 2175,
+      "elapsed_sec": 62.9,
+      "fps": 85.8,
+      "frames_flagged": {
+        "FrameDiff": 1622,
+        "MOG2_clean": 3008
+      },
+      "frames_flagged_no_safetynet": {
+        "FrameDiff": 1489,
+        "MOG2_clean": 2924
+      },
+      "max_blackout_frames": {
+        "FrameDiff": 29,
+        "MOG2_clean": 29
+      }
+    },
+    "3_070_0": {
+      "n_frames": 5362,
+      "n_anomalous_frames": 0,
+      "frames_with_actor": 5043,
+      "elapsed_sec": 63.2,
+      "fps": 84.9,
+      "frames_flagged": {
+        "FrameDiff": 3036,
+        "MOG2_clean": 4298
+      },
+      "frames_flagged_no_safetynet": {
+        "FrameDiff": 2959,
+        "MOG2_clean": 4269
+      },
+      "max_blackout_frames": {
+        "FrameDiff": 29,
+        "MOG2_clean": 29
+      }
+    },
+    "3_071_0": {
+      "n_frames": 449,
+      "n_anomalous_frames": 0,
+      "frames_with_actor": 203,
+      "elapsed_sec": 5.5,
+      "fps": 82.1,
+      "frames_flagged": {
+        "FrameDiff": 191,
+        "MOG2_clean": 248
+      },
+      "frames_flagged_no_safetynet": {
+        "FrameDiff": 182,
+        "MOG2_clean": 240
+      },
+      "max_blackout_frames": {
+        "FrameDiff": 11,
+        "MOG2_clean": 14
+      }
+    },
+    "3_072_0": {
+      "n_frames": 3715,
+      "n_anomalous_frames": 0,
+      "frames_with_actor": 3361,
+      "elapsed_sec": 44.8,
+      "fps": 83.0,
+      "frames_flagged": {
+        "FrameDiff": 1715,
+        "MOG2_clean": 2824
+      },
+      "frames_flagged_no_safetynet": {
+        "FrameDiff": 1646,
+        "MOG2_clean": 2792
+      },
+      "max_blackout_frames": {
+        "FrameDiff": 29,
+        "MOG2_clean": 29
+      }
+    },
+    "3_073_0": {
+      "n_frames": 289,
+      "n_anomalous_frames": 0,
+      "frames_with_actor": 249,
+      "elapsed_sec": 3.7,
+      "fps": 77.4,
+      "frames_flagged": {
+        "FrameDiff": 36,
+        "MOG2_clean": 66
+      },
+      "frames_flagged_no_safetynet": {
+        "FrameDiff": 27,
+        "MOG2_clean": 58
+      },
+      "max_blackout_frames": {
+        "FrameDiff": 29,
+        "MOG2_clean": 29
+      }
+    },
+    "3_074_0": {
+      "n_frames": 1010,
+      "n_anomalous_frames": 0,
+      "frames_with_actor": 205,
+      "elapsed_sec": 12.2,
+      "fps": 83.1,
+      "frames_flagged": {
+        "FrameDiff": 592,
+        "MOG2_clean": 763
+      },
+      "frames_flagged_no_safetynet": {
+        "FrameDiff": 576,
+        "MOG2_clean": 754
+      },
+      "max_blackout_frames": {
+        "FrameDiff": 17,
+        "MOG2_clean": 14
+      }
+    },
+    "3_074_1": {
+      "n_frames": 599,
+      "n_anomalous_frames": 41,
+      "frames_with_actor": 597,
+      "elapsed_sec": 7.4,
+      "fps": 81.4,
+      "frames_flagged": {
+        "FrameDiff": 582,
+        "MOG2_clean": 590
+      },
+      "frames_flagged_no_safetynet": {
+        "FrameDiff": 580,
+        "MOG2_clean": 589
+      },
+      "max_blackout_frames": {
+        "FrameDiff": 5,
+        "MOG2_clean": 5
+      }
+    },
+    "3_075_1": {
+      "n_frames": 906,
+      "n_anomalous_frames": 185,
+      "frames_with_actor": 829,
+      "elapsed_sec": 11.0,
+      "fps": 82.3,
+      "frames_flagged": {
+        "FrameDiff": 677,
+        "MOG2_clean": 808
+      },
+      "frames_flagged_no_safetynet": {
+        "FrameDiff": 667,
+        "MOG2_clean": 803
+      },
+      "max_blackout_frames": {
+        "FrameDiff": 29,
+        "MOG2_clean": 26
+      }
+    },
+    "3_076_1": {
+      "n_frames": 1492,
+      "n_anomalous_frames": 876,
+      "frames_with_actor": 1443,
+      "elapsed_sec": 18.1,
+      "fps": 82.6,
+      "frames_flagged": {
+        "FrameDiff": 1290,
+        "MOG2_clean": 1486
+      },
+      "frames_flagged_no_safetynet": {
+        "FrameDiff": 1283,
+        "MOG2_clean": 1485
+      },
+      "max_blackout_frames": {
+        "FrameDiff": 29,
+        "MOG2_clean": 3
+      }
+    },
+    "3_077_1": {
+      "n_frames": 899,
+      "n_anomalous_frames": 355,
+      "frames_with_actor": 897,
+      "elapsed_sec": 10.8,
+      "fps": 83.1,
+      "frames_flagged": {
+        "FrameDiff": 674,
+        "MOG2_clean": 801
+      },
+      "frames_flagged_no_safetynet": {
+        "FrameDiff": 666,
+        "MOG2_clean": 796
+      },
+      "max_blackout_frames": {
+        "FrameDiff": 29,
+        "MOG2_clean": 29
+      }
+    },
+    "3_078_1": {
+      "n_frames": 1499,
+      "n_anomalous_frames": 255,
+      "frames_with_actor": 1497,
+      "elapsed_sec": 17.7,
+      "fps": 84.5,
+      "frames_flagged": {
+        "FrameDiff": 1088,
+        "MOG2_clean": 1448
+      },
+      "frames_flagged_no_safetynet": {
+        "FrameDiff": 1073,
+        "MOG2_clean": 1447
+      },
+      "max_blackout_frames": {
+        "FrameDiff": 29,
+        "MOG2_clean": 19
+      }
+    },
+    "3_079_1": {
+      "n_frames": 1349,
+      "n_anomalous_frames": 538,
+      "frames_with_actor": 1072,
+      "elapsed_sec": 16.0,
+      "fps": 84.3,
+      "frames_flagged": {
+        "FrameDiff": 774,
+        "MOG2_clean": 1151
+      },
+      "frames_flagged_no_safetynet": {
+        "FrameDiff": 752,
+        "MOG2_clean": 1142
+      },
+      "max_blackout_frames": {
+        "FrameDiff": 29,
+        "MOG2_clean": 29
+      }
+    },
+    "3_080_1": {
+      "n_frames": 899,
+      "n_anomalous_frames": 238,
+      "frames_with_actor": 688,
+      "elapsed_sec": 10.6,
+      "fps": 84.8,
+      "frames_flagged": {
+        "FrameDiff": 526,
+        "MOG2_clean": 651
+      },
+      "frames_flagged_no_safetynet": {
+        "FrameDiff": 513,
+        "MOG2_clean": 643
+      },
+      "max_blackout_frames": {
+        "FrameDiff": 29,
+        "MOG2_clean": 29
+      }
+    },
+    "3_081_1": {
+      "n_frames": 890,
+      "n_anomalous_frames": 192,
+      "frames_with_actor": 720,
+      "elapsed_sec": 10.6,
+      "fps": 84.0,
+      "frames_flagged": {
+        "FrameDiff": 350,
+        "MOG2_clean": 544
+      },
+      "frames_flagged_no_safetynet": {
+        "FrameDiff": 331,
+        "MOG2_clean": 532
+      },
+      "max_blackout_frames": {
+        "FrameDiff": 29,
+        "MOG2_clean": 29
+      }
+    },
+    "3_082_1": {
+      "n_frames": 899,
+      "n_anomalous_frames": 126,
+      "frames_with_actor": 876,
+      "elapsed_sec": 10.8,
+      "fps": 83.3,
+      "frames_flagged": {
+        "FrameDiff": 623,
+        "MOG2_clean": 833
+      },
+      "frames_flagged_no_safetynet": {
+        "FrameDiff": 612,
+        "MOG2_clean": 832
+      },
+      "max_blackout_frames": {
+        "FrameDiff": 29,
+        "MOG2_clean": 28
+      }
+    },
+    "3_083_1": {
+      "n_frames": 599,
+      "n_anomalous_frames": 158,
+      "frames_with_actor": 520,
+      "elapsed_sec": 7.3,
+      "fps": 82.2,
+      "frames_flagged": {
+        "FrameDiff": 290,
+        "MOG2_clean": 540
+      },
+      "frames_flagged_no_safetynet": {
+        "FrameDiff": 277,
+        "MOG2_clean": 537
+      },
+      "max_blackout_frames": {
+        "FrameDiff": 29,
+        "MOG2_clean": 15
+      }
+    },
+    "3_084_1": {
+      "n_frames": 731,
+      "n_anomalous_frames": 161,
+      "frames_with_actor": 689,
+      "elapsed_sec": 8.8,
+      "fps": 82.7,
+      "frames_flagged": {
+        "FrameDiff": 600,
+        "MOG2_clean": 670
+      },
+      "frames_flagged_no_safetynet": {
+        "FrameDiff": 594,
+        "MOG2_clean": 666
+      },
+      "max_blackout_frames": {
+        "FrameDiff": 29,
+        "MOG2_clean": 29
+      }
+    },
+    "3_085_1": {
+      "n_frames": 599,
+      "n_anomalous_frames": 127,
+      "frames_with_actor": 597,
+      "elapsed_sec": 7.1,
+      "fps": 83.9,
+      "frames_flagged": {
+        "FrameDiff": 396,
+        "MOG2_clean": 538
+      },
+      "frames_flagged_no_safetynet": {
+        "FrameDiff": 389,
+        "MOG2_clean": 536
+      },
+      "max_blackout_frames": {
+        "FrameDiff": 29,
+        "MOG2_clean": 28
+      }
+    },
+    "3_086_1": {
+      "n_frames": 2699,
+      "n_anomalous_frames": 701,
+      "frames_with_actor": 2562,
+      "elapsed_sec": 32.2,
+      "fps": 83.7,
+      "frames_flagged": {
+        "FrameDiff": 1292,
+        "MOG2_clean": 2146
+      },
+      "frames_flagged_no_safetynet": {
+        "FrameDiff": 1244,
+        "MOG2_clean": 2125
+      },
+      "max_blackout_frames": {
+        "FrameDiff": 29,
+        "MOG2_clean": 29
+      }
+    },
+    "3_087_1": {
+      "n_frames": 599,
+      "n_anomalous_frames": 184,
+      "frames_with_actor": 590,
+      "elapsed_sec": 7.2,
+      "fps": 82.8,
+      "frames_flagged": {
+        "FrameDiff": 331,
+        "MOG2_clean": 476
+      },
+      "frames_flagged_no_safetynet": {
+        "FrameDiff": 324,
+        "MOG2_clean": 473
+      },
+      "max_blackout_frames": {
+        "FrameDiff": 29,
+        "MOG2_clean": 22
+      }
+    },
+    "3_088_1": {
+      "n_frames": 599,
+      "n_anomalous_frames": 75,
+      "frames_with_actor": 564,
+      "elapsed_sec": 6.9,
+      "fps": 86.3,
+      "frames_flagged": {
+        "FrameDiff": 356,
+        "MOG2_clean": 501
+      },
+      "frames_flagged_no_safetynet": {
+        "FrameDiff": 347,
+        "MOG2_clean": 498
+      },
+      "max_blackout_frames": {
+        "FrameDiff": 29,
+        "MOG2_clean": 28
+      }
+    },
+    "3_089_1": {
+      "n_frames": 899,
+      "n_anomalous_frames": 581,
+      "frames_with_actor": 630,
+      "elapsed_sec": 10.6,
+      "fps": 84.7,
+      "frames_flagged": {
+        "FrameDiff": 301,
+        "MOG2_clean": 585
+      },
+      "frames_flagged_no_safetynet": {
+        "FrameDiff": 281,
+        "MOG2_clean": 576
+      },
+      "max_blackout_frames": {
+        "FrameDiff": 29,
+        "MOG2_clean": 15
+      }
+    },
+    "3_090_1": {
+      "n_frames": 599,
+      "n_anomalous_frames": 147,
+      "frames_with_actor": 575,
+      "elapsed_sec": 7.2,
+      "fps": 83.5,
+      "frames_flagged": {
+        "FrameDiff": 264,
+        "MOG2_clean": 283
+      },
+      "frames_flagged_no_safetynet": {
+        "FrameDiff": 251,
+        "MOG2_clean": 271
+      },
+      "max_blackout_frames": {
+        "FrameDiff": 29,
+        "MOG2_clean": 29
+      }
+    },
+    "3_091_1": {
+      "n_frames": 599,
+      "n_anomalous_frames": 166,
+      "frames_with_actor": 597,
+      "elapsed_sec": 7.2,
+      "fps": 83.1,
+      "frames_flagged": {
+        "FrameDiff": 291,
+        "MOG2_clean": 490
+      },
+      "frames_flagged_no_safetynet": {
+        "FrameDiff": 282,
+        "MOG2_clean": 486
+      },
+      "max_blackout_frames": {
+        "FrameDiff": 29,
+        "MOG2_clean": 29
+      }
+    },
+    "3_092_1": {
+      "n_frames": 2099,
+      "n_anomalous_frames": 960,
+      "frames_with_actor": 1683,
+      "elapsed_sec": 24.9,
+      "fps": 84.4,
+      "frames_flagged": {
+        "FrameDiff": 473,
+        "MOG2_clean": 1212
+      },
+      "frames_flagged_no_safetynet": {
+        "FrameDiff": 417,
+        "MOG2_clean": 1179
+      },
+      "max_blackout_frames": {
+        "FrameDiff": 29,
+        "MOG2_clean": 29
+      }
+    },
+    "3_093_1": {
+      "n_frames": 1049,
+      "n_anomalous_frames": 336,
+      "frames_with_actor": 978,
+      "elapsed_sec": 12.5,
+      "fps": 83.8,
+      "frames_flagged": {
+        "FrameDiff": 751,
+        "MOG2_clean": 864
+      },
+      "frames_flagged_no_safetynet": {
+        "FrameDiff": 740,
+        "MOG2_clean": 858
+      },
+      "max_blackout_frames": {
+        "FrameDiff": 29,
+        "MOG2_clean": 29
+      }
+    },
+    "3_094_1": {
+      "n_frames": 749,
+      "n_anomalous_frames": 192,
+      "frames_with_actor": 637,
+      "elapsed_sec": 9.1,
+      "fps": 81.9,
+      "frames_flagged": {
+        "FrameDiff": 551,
+        "MOG2_clean": 687
+      },
+      "frames_flagged_no_safetynet": {
+        "FrameDiff": 543,
+        "MOG2_clean": 684
+      },
+      "max_blackout_frames": {
+        "FrameDiff": 29,
+        "MOG2_clean": 28
+      }
+    },
+    "3_095_1": {
+      "n_frames": 749,
+      "n_anomalous_frames": 344,
+      "frames_with_actor": 747,
+      "elapsed_sec": 9.1,
+      "fps": 82.5,
+      "frames_flagged": {
+        "FrameDiff": 510,
+        "MOG2_clean": 607
+      },
+      "frames_flagged_no_safetynet": {
+        "FrameDiff": 502,
+        "MOG2_clean": 603
+      },
+      "max_blackout_frames": {
+        "FrameDiff": 29,
+        "MOG2_clean": 29
+      }
+    },
+    "3_096_1": {
+      "n_frames": 449,
+      "n_anomalous_frames": 191,
+      "frames_with_actor": 447,
+      "elapsed_sec": 5.6,
+      "fps": 80.7,
+      "frames_flagged": {
+        "FrameDiff": 440,
+        "MOG2_clean": 435
+      },
+      "frames_flagged_no_safetynet": {
+        "FrameDiff": 439,
+        "MOG2_clean": 434
+      },
+      "max_blackout_frames": {
+        "FrameDiff": 5,
+        "MOG2_clean": 8
+      }
+    },
+    "3_097_1": {
+      "n_frames": 749,
+      "n_anomalous_frames": 226,
+      "frames_with_actor": 387,
+      "elapsed_sec": 9.1,
+      "fps": 82.0,
+      "frames_flagged": {
+        "FrameDiff": 393,
+        "MOG2_clean": 590
+      },
+      "frames_flagged_no_safetynet": {
+        "FrameDiff": 380,
+        "MOG2_clean": 582
+      },
+      "max_blackout_frames": {
+        "FrameDiff": 29,
+        "MOG2_clean": 15
+      }
+    },
+    "3_098_1": {
+      "n_frames": 1499,
+      "n_anomalous_frames": 478,
+      "frames_with_actor": 1445,
+      "elapsed_sec": 17.9,
+      "fps": 83.9,
+      "frames_flagged": {
+        "FrameDiff": 1074,
+        "MOG2_clean": 1266
+      },
+      "frames_flagged_no_safetynet": {
+        "FrameDiff": 1057,
+        "MOG2_clean": 1256
+      },
+      "max_blackout_frames": {
+        "FrameDiff": 29,
+        "MOG2_clean": 29
+      }
+    },
+    "3_099_1": {
+      "n_frames": 1649,
+      "n_anomalous_frames": 1301,
+      "frames_with_actor": 1357,
+      "elapsed_sec": 19.6,
+      "fps": 84.3,
+      "frames_flagged": {
+        "FrameDiff": 508,
+        "MOG2_clean": 907
+      },
+      "frames_flagged_no_safetynet": {
+        "FrameDiff": 471,
+        "MOG2_clean": 882
+      },
+      "max_blackout_frames": {
+        "FrameDiff": 29,
+        "MOG2_clean": 29
+      }
+    },
+    "3_100_1": {
+      "n_frames": 599,
+      "n_anomalous_frames": 381,
+      "frames_with_actor": 543,
+      "elapsed_sec": 7.1,
+      "fps": 84.1,
+      "frames_flagged": {
+        "FrameDiff": 424,
+        "MOG2_clean": 571
+      },
+      "frames_flagged_no_safetynet": {
+        "FrameDiff": 419,
+        "MOG2_clean": 570
+      },
+      "max_blackout_frames": {
+        "FrameDiff": 29,
+        "MOG2_clean": 22
+      }
+    },
+    "3_101_1": {
+      "n_frames": 4348,
+      "n_anomalous_frames": 2962,
+      "frames_with_actor": 4346,
+      "elapsed_sec": 51.5,
+      "fps": 84.5,
+      "frames_flagged": {
+        "FrameDiff": 3531,
+        "MOG2_clean": 4134
+      },
+      "frames_flagged_no_safetynet": {
+        "FrameDiff": 3502,
+        "MOG2_clean": 4127
+      },
+      "max_blackout_frames": {
+        "FrameDiff": 29,
+        "MOG2_clean": 27
+      }
+    },
+    "3_102_1": {
+      "n_frames": 2399,
+      "n_anomalous_frames": 1312,
+      "frames_with_actor": 2397,
+      "elapsed_sec": 28.4,
+      "fps": 84.4,
+      "frames_flagged": {
+        "FrameDiff": 1880,
+        "MOG2_clean": 2380
+      },
+      "frames_flagged_no_safetynet": {
+        "FrameDiff": 1861,
+        "MOG2_clean": 2379
+      },
+      "max_blackout_frames": {
+        "FrameDiff": 29,
+        "MOG2_clean": 17
+      }
+    },
+    "3_103_1": {
+      "n_frames": 449,
+      "n_anomalous_frames": 128,
+      "frames_with_actor": 368,
+      "elapsed_sec": 5.5,
+      "fps": 81.9,
+      "frames_flagged": {
+        "FrameDiff": 244,
+        "MOG2_clean": 337
+      },
+      "frames_flagged_no_safetynet": {
+        "FrameDiff": 236,
+        "MOG2_clean": 333
+      },
+      "max_blackout_frames": {
+        "FrameDiff": 29,
+        "MOG2_clean": 28
+      }
+    },
+    "3_104_1": {
+      "n_frames": 749,
+      "n_anomalous_frames": 338,
+      "frames_with_actor": 732,
+      "elapsed_sec": 9.1,
+      "fps": 82.2,
+      "frames_flagged": {
+        "FrameDiff": 193,
+        "MOG2_clean": 359
+      },
+      "frames_flagged_no_safetynet": {
+        "FrameDiff": 174,
+        "MOG2_clean": 347
+      },
+      "max_blackout_frames": {
+        "FrameDiff": 29,
+        "MOG2_clean": 29
+      }
+    },
+    "3_105_1": {
+      "n_frames": 601,
+      "n_anomalous_frames": 265,
+      "frames_with_actor": 327,
+      "elapsed_sec": 7.4,
+      "fps": 81.2,
+      "frames_flagged": {
+        "FrameDiff": 477,
+        "MOG2_clean": 519
+      },
+      "frames_flagged_no_safetynet": {
+        "FrameDiff": 473,
+        "MOG2_clean": 516
+      },
+      "max_blackout_frames": {
+        "FrameDiff": 15,
+        "MOG2_clean": 10
+      }
+    },
+    "3_106_1": {
+      "n_frames": 449,
+      "n_anomalous_frames": 255,
+      "frames_with_actor": 193,
+      "elapsed_sec": 5.3,
+      "fps": 84.4,
+      "frames_flagged": {
+        "FrameDiff": 289,
+        "MOG2_clean": 303
+      },
+      "frames_flagged_no_safetynet": {
+        "FrameDiff": 284,
+        "MOG2_clean": 296
+      },
+      "max_blackout_frames": {
+        "FrameDiff": 20,
+        "MOG2_clean": 11
+      }
+    },
+    "4_001_0": {
+      "n_frames": 5249,
+      "n_anomalous_frames": 0,
+      "frames_with_actor": 4880,
+      "elapsed_sec": 40.3,
+      "fps": 130.2,
+      "frames_flagged": {
+        "FrameDiff": 1128,
+        "MOG2_clean": 2675
+      },
+      "frames_flagged_no_safetynet": {
+        "FrameDiff": 990,
+        "MOG2_clean": 2584
+      },
+      "max_blackout_frames": {
+        "FrameDiff": 29,
+        "MOG2_clean": 29
+      }
+    },
+    "4_002_0": {
+      "n_frames": 5399,
+      "n_anomalous_frames": 0,
+      "frames_with_actor": 5278,
+      "elapsed_sec": 41.0,
+      "fps": 131.7,
+      "frames_flagged": {
+        "FrameDiff": 1569,
+        "MOG2_clean": 2912
+      },
+      "frames_flagged_no_safetynet": {
+        "FrameDiff": 1437,
+        "MOG2_clean": 2830
+      },
+      "max_blackout_frames": {
+        "FrameDiff": 29,
+        "MOG2_clean": 29
+      }
+    },
+    "4_003_0": {
+      "n_frames": 1709,
+      "n_anomalous_frames": 0,
+      "frames_with_actor": 1188,
+      "elapsed_sec": 12.7,
+      "fps": 134.4,
+      "frames_flagged": {
+        "FrameDiff": 93,
+        "MOG2_clean": 405
+      },
+      "frames_flagged_no_safetynet": {
+        "FrameDiff": 38,
+        "MOG2_clean": 361
+      },
+      "max_blackout_frames": {
+        "FrameDiff": 29,
+        "MOG2_clean": 29
+      }
+    },
+    "4_004_0": {
+      "n_frames": 1829,
+      "n_anomalous_frames": 0,
+      "frames_with_actor": 143,
+      "elapsed_sec": 13.8,
+      "fps": 132.2,
+      "frames_flagged": {
+        "FrameDiff": 209,
+        "MOG2_clean": 332
+      },
+      "frames_flagged_no_safetynet": {
+        "FrameDiff": 153,
+        "MOG2_clean": 279
+      },
+      "max_blackout_frames": {
+        "FrameDiff": 0,
+        "MOG2_clean": 0
+      }
+    },
+    "4_005_0": {
+      "n_frames": 5849,
+      "n_anomalous_frames": 0,
+      "frames_with_actor": 3766,
+      "elapsed_sec": 43.8,
+      "fps": 133.5,
+      "frames_flagged": {
+        "FrameDiff": 1080,
+        "MOG2_clean": 2837
+      },
+      "frames_flagged_no_safetynet": {
+        "FrameDiff": 916,
+        "MOG2_clean": 2733
+      },
+      "max_blackout_frames": {
+        "FrameDiff": 29,
+        "MOG2_clean": 29
+      }
+    },
+    "4_006_0": {
+      "n_frames": 5399,
+      "n_anomalous_frames": 0,
+      "frames_with_actor": 4752,
+      "elapsed_sec": 40.8,
+      "fps": 132.3,
+      "frames_flagged": {
+        "FrameDiff": 736,
+        "MOG2_clean": 2770
+      },
+      "frames_flagged_no_safetynet": {
+        "FrameDiff": 573,
+        "MOG2_clean": 2678
+      },
+      "max_blackout_frames": {
+        "FrameDiff": 29,
+        "MOG2_clean": 29
+      }
+    },
+    "4_007_0": {
+      "n_frames": 3455,
+      "n_anomalous_frames": 0,
+      "frames_with_actor": 2532,
+      "elapsed_sec": 26.6,
+      "fps": 129.7,
+      "frames_flagged": {
+        "FrameDiff": 1387,
+        "MOG2_clean": 2133
+      },
+      "frames_flagged_no_safetynet": {
+        "FrameDiff": 1314,
+        "MOG2_clean": 2085
+      },
+      "max_blackout_frames": {
+        "FrameDiff": 29,
+        "MOG2_clean": 29
+      }
+    },
+    "4_008_0": {
+      "n_frames": 1079,
+      "n_anomalous_frames": 0,
+      "frames_with_actor": 797,
+      "elapsed_sec": 12.9,
+      "fps": 83.6,
+      "frames_flagged": {
+        "FrameDiff": 569,
+        "MOG2_clean": 844
+      },
+      "frames_flagged_no_safetynet": {
+        "FrameDiff": 553,
+        "MOG2_clean": 836
+      },
+      "max_blackout_frames": {
+        "FrameDiff": 29,
+        "MOG2_clean": 15
+      }
+    },
+    "4_009_0": {
+      "n_frames": 3899,
+      "n_anomalous_frames": 0,
+      "frames_with_actor": 2904,
+      "elapsed_sec": 29.2,
+      "fps": 133.7,
+      "frames_flagged": {
+        "FrameDiff": 362,
+        "MOG2_clean": 1601
+      },
+      "frames_flagged_no_safetynet": {
+        "FrameDiff": 242,
+        "MOG2_clean": 1517
+      },
+      "max_blackout_frames": {
+        "FrameDiff": 29,
+        "MOG2_clean": 29
+      }
+    },
+    "4_010_0": {
+      "n_frames": 5399,
+      "n_anomalous_frames": 0,
+      "frames_with_actor": 3688,
+      "elapsed_sec": 40.9,
+      "fps": 132.0,
+      "frames_flagged": {
+        "FrameDiff": 979,
+        "MOG2_clean": 3162
+      },
+      "frames_flagged_no_safetynet": {
+        "FrameDiff": 826,
+        "MOG2_clean": 3087
+      },
+      "max_blackout_frames": {
+        "FrameDiff": 29,
+        "MOG2_clean": 29
+      }
+    },
+    "4_011_0": {
+      "n_frames": 5399,
+      "n_anomalous_frames": 0,
+      "frames_with_actor": 5241,
+      "elapsed_sec": 41.0,
+      "fps": 131.6,
+      "frames_flagged": {
+        "FrameDiff": 1102,
+        "MOG2_clean": 2511
+      },
+      "frames_flagged_no_safetynet": {
+        "FrameDiff": 951,
+        "MOG2_clean": 2411
+      },
+      "max_blackout_frames": {
+        "FrameDiff": 29,
+        "MOG2_clean": 29
+      }
+    },
+    "4_012_0": {
+      "n_frames": 5399,
+      "n_anomalous_frames": 0,
+      "frames_with_actor": 2110,
+      "elapsed_sec": 41.4,
+      "fps": 130.4,
+      "frames_flagged": {
+        "FrameDiff": 1548,
+        "MOG2_clean": 2699
+      },
+      "frames_flagged_no_safetynet": {
+        "FrameDiff": 1416,
+        "MOG2_clean": 2606
+      },
+      "max_blackout_frames": {
+        "FrameDiff": 29,
+        "MOG2_clean": 29
+      }
+    },
+    "4_013_0": {
+      "n_frames": 5399,
+      "n_anomalous_frames": 0,
+      "frames_with_actor": 3165,
+      "elapsed_sec": 42.1,
+      "fps": 128.2,
+      "frames_flagged": {
+        "FrameDiff": 1676,
+        "MOG2_clean": 2977
+      },
+      "frames_flagged_no_safetynet": {
+        "FrameDiff": 1549,
+        "MOG2_clean": 2897
+      },
+      "max_blackout_frames": {
+        "FrameDiff": 29,
+        "MOG2_clean": 29
+      }
+    },
+    "4_014_0": {
+      "n_frames": 5399,
+      "n_anomalous_frames": 0,
+      "frames_with_actor": 145,
+      "elapsed_sec": 41.3,
+      "fps": 130.8,
+      "frames_flagged": {
+        "FrameDiff": 525,
+        "MOG2_clean": 1346
+      },
+      "frames_flagged_no_safetynet": {
+        "FrameDiff": 356,
+        "MOG2_clean": 1204
+      },
+      "max_blackout_frames": {
+        "FrameDiff": 29,
+        "MOG2_clean": 29
+      }
+    },
+    "4_015_0": {
+      "n_frames": 5399,
+      "n_anomalous_frames": 0,
+      "frames_with_actor": 2037,
+      "elapsed_sec": 41.4,
+      "fps": 130.4,
+      "frames_flagged": {
+        "FrameDiff": 1114,
+        "MOG2_clean": 1868
+      },
+      "frames_flagged_no_safetynet": {
+        "FrameDiff": 969,
+        "MOG2_clean": 1747
+      },
+      "max_blackout_frames": {
+        "FrameDiff": 29,
+        "MOG2_clean": 29
+      }
+    },
+    "4_016_0": {
+      "n_frames": 1049,
+      "n_anomalous_frames": 0,
+      "frames_with_actor": 0,
+      "elapsed_sec": 10.8,
+      "fps": 97.0,
+      "frames_flagged": {
+        "FrameDiff": 48,
+        "MOG2_clean": 214
+      },
+      "frames_flagged_no_safetynet": {
+        "FrameDiff": 14,
+        "MOG2_clean": 185
+      },
+      "max_blackout_frames": {
+        "FrameDiff": 0,
+        "MOG2_clean": 0
+      }
+    },
+    "4_017_0": {
+      "n_frames": 4019,
+      "n_anomalous_frames": 0,
+      "frames_with_actor": 296,
+      "elapsed_sec": 32.5,
+      "fps": 123.7,
+      "frames_flagged": {
+        "FrameDiff": 167,
+        "MOG2_clean": 619
+      },
+      "frames_flagged_no_safetynet": {
+        "FrameDiff": 34,
+        "MOG2_clean": 502
+      },
+      "max_blackout_frames": {
+        "FrameDiff": 29,
+        "MOG2_clean": 29
+      }
+    },
+    "4_018_0": {
+      "n_frames": 5399,
+      "n_anomalous_frames": 0,
+      "frames_with_actor": 191,
+      "elapsed_sec": 40.9,
+      "fps": 131.9,
+      "frames_flagged": {
+        "FrameDiff": 323,
+        "MOG2_clean": 971
+      },
+      "frames_flagged_no_safetynet": {
+        "FrameDiff": 147,
+        "MOG2_clean": 822
+      },
+      "max_blackout_frames": {
+        "FrameDiff": 29,
+        "MOG2_clean": 29
+      }
+    },
+    "4_019_0": {
+      "n_frames": 5399,
+      "n_anomalous_frames": 0,
+      "frames_with_actor": 2691,
+      "elapsed_sec": 40.8,
+      "fps": 132.4,
+      "frames_flagged": {
+        "FrameDiff": 872,
+        "MOG2_clean": 2609
+      },
+      "frames_flagged_no_safetynet": {
+        "FrameDiff": 716,
+        "MOG2_clean": 2517
+      },
+      "max_blackout_frames": {
+        "FrameDiff": 29,
+        "MOG2_clean": 29
+      }
+    },
+    "4_020_0": {
+      "n_frames": 2666,
+      "n_anomalous_frames": 0,
+      "frames_with_actor": 2664,
+      "elapsed_sec": 20.0,
+      "fps": 133.0,
+      "frames_flagged": {
+        "FrameDiff": 454,
+        "MOG2_clean": 787
+      },
+      "frames_flagged_no_safetynet": {
+        "FrameDiff": 376,
+        "MOG2_clean": 723
+      },
+      "max_blackout_frames": {
+        "FrameDiff": 29,
+        "MOG2_clean": 29
+      }
+    },
+    "4_021_0": {
+      "n_frames": 5399,
+      "n_anomalous_frames": 0,
+      "frames_with_actor": 3169,
+      "elapsed_sec": 41.2,
+      "fps": 131.2,
+      "frames_flagged": {
+        "FrameDiff": 1943,
+        "MOG2_clean": 3315
+      },
+      "frames_flagged_no_safetynet": {
+        "FrameDiff": 1826,
+        "MOG2_clean": 3244
+      },
+      "max_blackout_frames": {
+        "FrameDiff": 29,
+        "MOG2_clean": 29
+      }
+    },
+    "4_022_0": {
+      "n_frames": 5399,
+      "n_anomalous_frames": 0,
+      "frames_with_actor": 2650,
+      "elapsed_sec": 41.1,
+      "fps": 131.3,
+      "frames_flagged": {
+        "FrameDiff": 1822,
+        "MOG2_clean": 3062
+      },
+      "frames_flagged_no_safetynet": {
+        "FrameDiff": 1700,
+        "MOG2_clean": 2985
+      },
+      "max_blackout_frames": {
+        "FrameDiff": 29,
+        "MOG2_clean": 20
+      }
+    },
+    "4_023_0": {
+      "n_frames": 5399,
+      "n_anomalous_frames": 0,
+      "frames_with_actor": 1678,
+      "elapsed_sec": 41.9,
+      "fps": 128.8,
+      "frames_flagged": {
+        "FrameDiff": 557,
+        "MOG2_clean": 1695
+      },
+      "frames_flagged_no_safetynet": {
+        "FrameDiff": 390,
+        "MOG2_clean": 1569
+      },
+      "max_blackout_frames": {
+        "FrameDiff": 29,
+        "MOG2_clean": 29
+      }
+    },
+    "4_024_0": {
+      "n_frames": 5399,
+      "n_anomalous_frames": 0,
+      "frames_with_actor": 4202,
+      "elapsed_sec": 41.3,
+      "fps": 130.8,
+      "frames_flagged": {
+        "FrameDiff": 895,
+        "MOG2_clean": 2134
+      },
+      "frames_flagged_no_safetynet": {
+        "FrameDiff": 738,
+        "MOG2_clean": 2024
+      },
+      "max_blackout_frames": {
+        "FrameDiff": 29,
+        "MOG2_clean": 29
+      }
+    },
+    "4_025_0": {
+      "n_frames": 5399,
+      "n_anomalous_frames": 0,
+      "frames_with_actor": 3987,
+      "elapsed_sec": 41.3,
+      "fps": 130.8,
+      "frames_flagged": {
+        "FrameDiff": 1680,
+        "MOG2_clean": 3069
+      },
+      "frames_flagged_no_safetynet": {
+        "FrameDiff": 1554,
+        "MOG2_clean": 2985
+      },
+      "max_blackout_frames": {
+        "FrameDiff": 29,
+        "MOG2_clean": 29
+      }
+    },
+    "4_026_0": {
+      "n_frames": 5399,
+      "n_anomalous_frames": 0,
+      "frames_with_actor": 5304,
+      "elapsed_sec": 40.7,
+      "fps": 132.6,
+      "frames_flagged": {
+        "FrameDiff": 720,
+        "MOG2_clean": 2572
+      },
+      "frames_flagged_no_safetynet": {
+        "FrameDiff": 563,
+        "MOG2_clean": 2476
+      },
+      "max_blackout_frames": {
+        "FrameDiff": 29,
+        "MOG2_clean": 29
+      }
+    },
+    "4_027_0": {
+      "n_frames": 5399,
+      "n_anomalous_frames": 0,
+      "frames_with_actor": 5310,
+      "elapsed_sec": 41.4,
+      "fps": 130.6,
+      "frames_flagged": {
+        "FrameDiff": 1353,
+        "MOG2_clean": 3503
+      },
+      "frames_flagged_no_safetynet": {
+        "FrameDiff": 1214,
+        "MOG2_clean": 3438
+      },
+      "max_blackout_frames": {
+        "FrameDiff": 29,
+        "MOG2_clean": 29
+      }
+    },
+    "4_028_0": {
+      "n_frames": 5399,
+      "n_anomalous_frames": 0,
+      "frames_with_actor": 4468,
+      "elapsed_sec": 41.3,
+      "fps": 130.6,
+      "frames_flagged": {
+        "FrameDiff": 1746,
+        "MOG2_clean": 3691
+      },
+      "frames_flagged_no_safetynet": {
+        "FrameDiff": 1618,
+        "MOG2_clean": 3634
+      },
+      "max_blackout_frames": {
+        "FrameDiff": 29,
+        "MOG2_clean": 29
+      }
+    },
+    "4_029_0": {
+      "n_frames": 5399,
+      "n_anomalous_frames": 0,
+      "frames_with_actor": 3021,
+      "elapsed_sec": 41.2,
+      "fps": 131.2,
+      "frames_flagged": {
+        "FrameDiff": 803,
+        "MOG2_clean": 2377
+      },
+      "frames_flagged_no_safetynet": {
+        "FrameDiff": 648,
+        "MOG2_clean": 2274
+      },
+      "max_blackout_frames": {
+        "FrameDiff": 29,
+        "MOG2_clean": 29
+      }
+    },
+    "4_030_0": {
+      "n_frames": 5399,
+      "n_anomalous_frames": 0,
+      "frames_with_actor": 3316,
+      "elapsed_sec": 41.4,
+      "fps": 130.5,
+      "frames_flagged": {
+        "FrameDiff": 903,
+        "MOG2_clean": 1887
+      },
+      "frames_flagged_no_safetynet": {
+        "FrameDiff": 750,
+        "MOG2_clean": 1772
+      },
+      "max_blackout_frames": {
+        "FrameDiff": 29,
+        "MOG2_clean": 29
+      }
+    },
+    "4_031_0": {
+      "n_frames": 5399,
+      "n_anomalous_frames": 0,
+      "frames_with_actor": 5376,
+      "elapsed_sec": 41.4,
+      "fps": 130.5,
+      "frames_flagged": {
+        "FrameDiff": 1036,
+        "MOG2_clean": 2197
+      },
+      "frames_flagged_no_safetynet": {
+        "FrameDiff": 885,
+        "MOG2_clean": 2089
+      },
+      "max_blackout_frames": {
+        "FrameDiff": 29,
+        "MOG2_clean": 29
+      }
+    },
+    "4_032_0": {
+      "n_frames": 5399,
+      "n_anomalous_frames": 0,
+      "frames_with_actor": 5368,
+      "elapsed_sec": 41.2,
+      "fps": 131.1,
+      "frames_flagged": {
+        "FrameDiff": 473,
+        "MOG2_clean": 1458
+      },
+      "frames_flagged_no_safetynet": {
+        "FrameDiff": 302,
+        "MOG2_clean": 1315
+      },
+      "max_blackout_frames": {
+        "FrameDiff": 29,
+        "MOG2_clean": 29
+      }
+    },
+    "4_033_0": {
+      "n_frames": 5849,
+      "n_anomalous_frames": 0,
+      "frames_with_actor": 5411,
+      "elapsed_sec": 44.4,
+      "fps": 131.7,
+      "frames_flagged": {
+        "FrameDiff": 1571,
+        "MOG2_clean": 3005
+      },
+      "frames_flagged_no_safetynet": {
+        "FrameDiff": 1424,
+        "MOG2_clean": 2909
+      },
+      "max_blackout_frames": {
+        "FrameDiff": 29,
+        "MOG2_clean": 29
+      }
+    },
+    "4_034_0": {
+      "n_frames": 1199,
+      "n_anomalous_frames": 0,
+      "frames_with_actor": 969,
+      "elapsed_sec": 9.4,
+      "fps": 127.4,
+      "frames_flagged": {
+        "FrameDiff": 763,
+        "MOG2_clean": 994
+      },
+      "frames_flagged_no_safetynet": {
+        "FrameDiff": 746,
+        "MOG2_clean": 986
+      },
+      "max_blackout_frames": {
+        "FrameDiff": 29,
+        "MOG2_clean": 20
+      }
+    },
+    "4_035_0": {
+      "n_frames": 1739,
+      "n_anomalous_frames": 0,
+      "frames_with_actor": 1737,
+      "elapsed_sec": 13.2,
+      "fps": 131.4,
+      "frames_flagged": {
+        "FrameDiff": 413,
+        "MOG2_clean": 925
+      },
+      "frames_flagged_no_safetynet": {
+        "FrameDiff": 366,
+        "MOG2_clean": 897
+      },
+      "max_blackout_frames": {
+        "FrameDiff": 29,
+        "MOG2_clean": 29
+      }
+    },
+    "4_036_0": {
+      "n_frames": 3599,
+      "n_anomalous_frames": 0,
+      "frames_with_actor": 3597,
+      "elapsed_sec": 27.0,
+      "fps": 133.5,
+      "frames_flagged": {
+        "FrameDiff": 1335,
+        "MOG2_clean": 2353
+      },
+      "frames_flagged_no_safetynet": {
+        "FrameDiff": 1258,
+        "MOG2_clean": 2308
+      },
+      "max_blackout_frames": {
+        "FrameDiff": 29,
+        "MOG2_clean": 29
+      }
+    },
+    "4_037_0": {
+      "n_frames": 3059,
+      "n_anomalous_frames": 0,
+      "frames_with_actor": 3057,
+      "elapsed_sec": 23.6,
+      "fps": 129.7,
+      "frames_flagged": {
+        "FrameDiff": 1599,
+        "MOG2_clean": 2558
+      },
+      "frames_flagged_no_safetynet": {
+        "FrameDiff": 1548,
+        "MOG2_clean": 2543
+      },
+      "max_blackout_frames": {
+        "FrameDiff": 29,
+        "MOG2_clean": 29
+      }
+    },
+    "4_038_0": {
+      "n_frames": 1229,
+      "n_anomalous_frames": 0,
+      "frames_with_actor": 1212,
+      "elapsed_sec": 9.4,
+      "fps": 130.3,
+      "frames_flagged": {
+        "FrameDiff": 445,
+        "MOG2_clean": 980
+      },
+      "frames_flagged_no_safetynet": {
+        "FrameDiff": 417,
+        "MOG2_clean": 973
+      },
+      "max_blackout_frames": {
+        "FrameDiff": 29,
+        "MOG2_clean": 29
+      }
+    },
+    "4_039_0": {
+      "n_frames": 2549,
+      "n_anomalous_frames": 0,
+      "frames_with_actor": 2192,
+      "elapsed_sec": 19.3,
+      "fps": 132.3,
+      "frames_flagged": {
+        "FrameDiff": 633,
+        "MOG2_clean": 1803
+      },
+      "frames_flagged_no_safetynet": {
+        "FrameDiff": 570,
+        "MOG2_clean": 1780
+      },
+      "max_blackout_frames": {
+        "FrameDiff": 29,
+        "MOG2_clean": 29
+      }
+    },
+    "4_040_0": {
+      "n_frames": 1949,
+      "n_anomalous_frames": 0,
+      "frames_with_actor": 536,
+      "elapsed_sec": 15.2,
+      "fps": 127.9,
+      "frames_flagged": {
+        "FrameDiff": 282,
+        "MOG2_clean": 725
+      },
+      "frames_flagged_no_safetynet": {
+        "FrameDiff": 224,
+        "MOG2_clean": 684
+      },
+      "max_blackout_frames": {
+        "FrameDiff": 29,
+        "MOG2_clean": 29
+      }
+    },
+    "4_041_0": {
+      "n_frames": 1139,
+      "n_anomalous_frames": 0,
+      "frames_with_actor": 814,
+      "elapsed_sec": 8.8,
+      "fps": 129.3,
+      "frames_flagged": {
+        "FrameDiff": 149,
+        "MOG2_clean": 474
+      },
+      "frames_flagged_no_safetynet": {
+        "FrameDiff": 114,
+        "MOG2_clean": 453
+      },
+      "max_blackout_frames": {
+        "FrameDiff": 29,
+        "MOG2_clean": 29
+      }
+    },
+    "4_042_0": {
+      "n_frames": 539,
+      "n_anomalous_frames": 0,
+      "frames_with_actor": 537,
+      "elapsed_sec": 4.3,
+      "fps": 126.5,
+      "frames_flagged": {
+        "FrameDiff": 275,
+        "MOG2_clean": 482
+      },
+      "frames_flagged_no_safetynet": {
+        "FrameDiff": 265,
+        "MOG2_clean": 480
+      },
+      "max_blackout_frames": {
+        "FrameDiff": 29,
+        "MOG2_clean": 25
+      }
+    },
+    "4_043_0": {
+      "n_frames": 989,
+      "n_anomalous_frames": 0,
+      "frames_with_actor": 970,
+      "elapsed_sec": 7.7,
+      "fps": 128.3,
+      "frames_flagged": {
+        "FrameDiff": 239,
+        "MOG2_clean": 342
+      },
+      "frames_flagged_no_safetynet": {
+        "FrameDiff": 212,
+        "MOG2_clean": 319
+      },
+      "max_blackout_frames": {
+        "FrameDiff": 29,
+        "MOG2_clean": 29
+      }
+    },
+    "4_044_0": {
+      "n_frames": 2339,
+      "n_anomalous_frames": 0,
+      "frames_with_actor": 2075,
+      "elapsed_sec": 18.0,
+      "fps": 129.7,
+      "frames_flagged": {
+        "FrameDiff": 744,
+        "MOG2_clean": 2005
+      },
+      "frames_flagged_no_safetynet": {
+        "FrameDiff": 688,
+        "MOG2_clean": 1997
+      },
+      "max_blackout_frames": {
+        "FrameDiff": 29,
+        "MOG2_clean": 20
+      }
+    },
+    "4_045_0": {
+      "n_frames": 3179,
+      "n_anomalous_frames": 0,
+      "frames_with_actor": 2708,
+      "elapsed_sec": 24.9,
+      "fps": 127.9,
+      "frames_flagged": {
+        "FrameDiff": 1214,
+        "MOG2_clean": 1961
+      },
+      "frames_flagged_no_safetynet": {
+        "FrameDiff": 1146,
+        "MOG2_clean": 1919
+      },
+      "max_blackout_frames": {
+        "FrameDiff": 29,
+        "MOG2_clean": 29
+      }
+    },
+    "4_046_0": {
+      "n_frames": 2249,
+      "n_anomalous_frames": 0,
+      "frames_with_actor": 1675,
+      "elapsed_sec": 17.0,
+      "fps": 132.3,
+      "frames_flagged": {
+        "FrameDiff": 109,
+        "MOG2_clean": 896
+      },
+      "frames_flagged_no_safetynet": {
+        "FrameDiff": 37,
+        "MOG2_clean": 850
+      },
+      "max_blackout_frames": {
+        "FrameDiff": 29,
+        "MOG2_clean": 29
+      }
+    },
+    "4_047_0": {
+      "n_frames": 5789,
+      "n_anomalous_frames": 0,
+      "frames_with_actor": 5148,
+      "elapsed_sec": 43.9,
+      "fps": 131.9,
+      "frames_flagged": {
+        "FrameDiff": 1105,
+        "MOG2_clean": 3323
+      },
+      "frames_flagged_no_safetynet": {
+        "FrameDiff": 943,
+        "MOG2_clean": 3239
+      },
+      "max_blackout_frames": {
+        "FrameDiff": 29,
+        "MOG2_clean": 29
+      }
+    },
+    "4_048_0": {
+      "n_frames": 509,
+      "n_anomalous_frames": 0,
+      "frames_with_actor": 455,
+      "elapsed_sec": 4.0,
+      "fps": 128.5,
+      "frames_flagged": {
+        "FrameDiff": 24,
+        "MOG2_clean": 187
+      },
+      "frames_flagged_no_safetynet": {
+        "FrameDiff": 7,
+        "MOG2_clean": 176
+      },
+      "max_blackout_frames": {
+        "FrameDiff": 29,
+        "MOG2_clean": 29
+      }
+    },
+    "4_049_0": {
+      "n_frames": 1949,
+      "n_anomalous_frames": 0,
+      "frames_with_actor": 1907,
+      "elapsed_sec": 14.7,
+      "fps": 132.3,
+      "frames_flagged": {
+        "FrameDiff": 180,
+        "MOG2_clean": 1095
+      },
+      "frames_flagged_no_safetynet": {
+        "FrameDiff": 119,
+        "MOG2_clean": 1069
+      },
+      "max_blackout_frames": {
+        "FrameDiff": 29,
+        "MOG2_clean": 29
+      }
+    },
+    "4_050_0": {
+      "n_frames": 2939,
+      "n_anomalous_frames": 0,
+      "frames_with_actor": 2788,
+      "elapsed_sec": 22.4,
+      "fps": 131.0,
+      "frames_flagged": {
+        "FrameDiff": 884,
+        "MOG2_clean": 1866
+      },
+      "frames_flagged_no_safetynet": {
+        "FrameDiff": 814,
+        "MOG2_clean": 1831
+      },
+      "max_blackout_frames": {
+        "FrameDiff": 29,
+        "MOG2_clean": 29
+      }
+    },
+    "4_051_0": {
+      "n_frames": 2129,
+      "n_anomalous_frames": 0,
+      "frames_with_actor": 2127,
+      "elapsed_sec": 16.5,
+      "fps": 128.9,
+      "frames_flagged": {
+        "FrameDiff": 628,
+        "MOG2_clean": 1047
+      },
+      "frames_flagged_no_safetynet": {
+        "FrameDiff": 577,
+        "MOG2_clean": 1010
+      },
+      "max_blackout_frames": {
+        "FrameDiff": 29,
+        "MOG2_clean": 29
+      }
+    },
+    "4_052_0": {
+      "n_frames": 1079,
+      "n_anomalous_frames": 0,
+      "frames_with_actor": 1077,
+      "elapsed_sec": 8.5,
+      "fps": 127.4,
+      "frames_flagged": {
+        "FrameDiff": 309,
+        "MOG2_clean": 704
+      },
+      "frames_flagged_no_safetynet": {
+        "FrameDiff": 284,
+        "MOG2_clean": 691
+      },
+      "max_blackout_frames": {
+        "FrameDiff": 29,
+        "MOG2_clean": 29
+      }
+    },
+    "4_053_0": {
+      "n_frames": 3269,
+      "n_anomalous_frames": 0,
+      "frames_with_actor": 3011,
+      "elapsed_sec": 25.2,
+      "fps": 129.6,
+      "frames_flagged": {
+        "FrameDiff": 980,
+        "MOG2_clean": 2257
+      },
+      "frames_flagged_no_safetynet": {
+        "FrameDiff": 900,
+        "MOG2_clean": 2222
+      },
+      "max_blackout_frames": {
+        "FrameDiff": 29,
+        "MOG2_clean": 29
+      }
+    },
+    "4_054_0": {
+      "n_frames": 1649,
+      "n_anomalous_frames": 0,
+      "frames_with_actor": 1647,
+      "elapsed_sec": 12.7,
+      "fps": 129.8,
+      "frames_flagged": {
+        "FrameDiff": 602,
+        "MOG2_clean": 1220
+      },
+      "frames_flagged_no_safetynet": {
+        "FrameDiff": 566,
+        "MOG2_clean": 1203
+      },
+      "max_blackout_frames": {
+        "FrameDiff": 29,
+        "MOG2_clean": 29
+      }
+    },
+    "4_055_0": {
+      "n_frames": 599,
+      "n_anomalous_frames": 0,
+      "frames_with_actor": 516,
+      "elapsed_sec": 4.7,
+      "fps": 128.1,
+      "frames_flagged": {
+        "FrameDiff": 215,
+        "MOG2_clean": 361
+      },
+      "frames_flagged_no_safetynet": {
+        "FrameDiff": 201,
+        "MOG2_clean": 353
+      },
+      "max_blackout_frames": {
+        "FrameDiff": 29,
+        "MOG2_clean": 29
+      }
+    },
+    "4_056_0": {
+      "n_frames": 1169,
+      "n_anomalous_frames": 0,
+      "frames_with_actor": 1167,
+      "elapsed_sec": 9.6,
+      "fps": 121.7,
+      "frames_flagged": {
+        "FrameDiff": 146,
+        "MOG2_clean": 455
+      },
+      "frames_flagged_no_safetynet": {
+        "FrameDiff": 111,
+        "MOG2_clean": 431
+      },
+      "max_blackout_frames": {
+        "FrameDiff": 29,
+        "MOG2_clean": 29
+      }
+    },
+    "4_057_0": {
+      "n_frames": 989,
+      "n_anomalous_frames": 0,
+      "frames_with_actor": 929,
+      "elapsed_sec": 7.7,
+      "fps": 127.6,
+      "frames_flagged": {
+        "FrameDiff": 408,
+        "MOG2_clean": 832
+      },
+      "frames_flagged_no_safetynet": {
+        "FrameDiff": 387,
+        "MOG2_clean": 826
+      },
+      "max_blackout_frames": {
+        "FrameDiff": 29,
+        "MOG2_clean": 27
+      }
+    },
+    "4_058_0": {
+      "n_frames": 5249,
+      "n_anomalous_frames": 0,
+      "frames_with_actor": 5221,
+      "elapsed_sec": 41.3,
+      "fps": 127.1,
+      "frames_flagged": {
+        "FrameDiff": 2046,
+        "MOG2_clean": 3841
+      },
+      "frames_flagged_no_safetynet": {
+        "FrameDiff": 1930,
+        "MOG2_clean": 3793
+      },
+      "max_blackout_frames": {
+        "FrameDiff": 29,
+        "MOG2_clean": 29
+      }
+    },
+    "4_059_0": {
+      "n_frames": 3599,
+      "n_anomalous_frames": 0,
+      "frames_with_actor": 3597,
+      "elapsed_sec": 28.5,
+      "fps": 126.1,
+      "frames_flagged": {
+        "FrameDiff": 1421,
+        "MOG2_clean": 2493
+      },
+      "frames_flagged_no_safetynet": {
+        "FrameDiff": 1343,
+        "MOG2_clean": 2453
+      },
+      "max_blackout_frames": {
+        "FrameDiff": 29,
+        "MOG2_clean": 29
+      }
+    },
+    "4_060_0": {
+      "n_frames": 629,
+      "n_anomalous_frames": 0,
+      "frames_with_actor": 488,
+      "elapsed_sec": 5.0,
+      "fps": 126.6,
+      "frames_flagged": {
+        "FrameDiff": 354,
+        "MOG2_clean": 614
+      },
+      "frames_flagged_no_safetynet": {
+        "FrameDiff": 344,
+        "MOG2_clean": 613
+      },
+      "max_blackout_frames": {
+        "FrameDiff": 29,
+        "MOG2_clean": 14
+      }
+    },
+    "4_061_0": {
+      "n_frames": 899,
+      "n_anomalous_frames": 0,
+      "frames_with_actor": 895,
+      "elapsed_sec": 7.2,
+      "fps": 124.0,
+      "frames_flagged": {
+        "FrameDiff": 678,
+        "MOG2_clean": 860
+      },
+      "frames_flagged_no_safetynet": {
+        "FrameDiff": 668,
+        "MOG2_clean": 858
+      },
+      "max_blackout_frames": {
+        "FrameDiff": 29,
+        "MOG2_clean": 18
+      }
+    },
+    "4_062_0": {
+      "n_frames": 4079,
+      "n_anomalous_frames": 0,
+      "frames_with_actor": 3963,
+      "elapsed_sec": 31.7,
+      "fps": 128.6,
+      "frames_flagged": {
+        "FrameDiff": 1008,
+        "MOG2_clean": 2122
+      },
+      "frames_flagged_no_safetynet": {
+        "FrameDiff": 903,
+        "MOG2_clean": 2060
+      },
+      "max_blackout_frames": {
+        "FrameDiff": 29,
+        "MOG2_clean": 29
+      }
+    },
+    "4_063_0": {
+      "n_frames": 3449,
+      "n_anomalous_frames": 0,
+      "frames_with_actor": 3078,
+      "elapsed_sec": 26.3,
+      "fps": 131.1,
+      "frames_flagged": {
+        "FrameDiff": 1067,
+        "MOG2_clean": 2432
+      },
+      "frames_flagged_no_safetynet": {
+        "FrameDiff": 984,
+        "MOG2_clean": 2397
+      },
+      "max_blackout_frames": {
+        "FrameDiff": 29,
+        "MOG2_clean": 29
+      }
+    },
+    "4_064_0": {
+      "n_frames": 3599,
+      "n_anomalous_frames": 0,
+      "frames_with_actor": 3279,
+      "elapsed_sec": 27.9,
+      "fps": 128.8,
+      "frames_flagged": {
+        "FrameDiff": 1126,
+        "MOG2_clean": 2510
+      },
+      "frames_flagged_no_safetynet": {
+        "FrameDiff": 1043,
+        "MOG2_clean": 2471
+      },
+      "max_blackout_frames": {
+        "FrameDiff": 29,
+        "MOG2_clean": 29
+      }
+    },
+    "4_065_0": {
+      "n_frames": 4679,
+      "n_anomalous_frames": 0,
+      "frames_with_actor": 4677,
+      "elapsed_sec": 36.2,
+      "fps": 129.2,
+      "frames_flagged": {
+        "FrameDiff": 2592,
+        "MOG2_clean": 4350
+      },
+      "frames_flagged_no_safetynet": {
+        "FrameDiff": 2519,
+        "MOG2_clean": 4337
+      },
+      "max_blackout_frames": {
+        "FrameDiff": 29,
+        "MOG2_clean": 29
+      }
+    },
+    "4_066_0": {
+      "n_frames": 4199,
+      "n_anomalous_frames": 0,
+      "frames_with_actor": 4169,
+      "elapsed_sec": 36.7,
+      "fps": 114.4,
+      "frames_flagged": {
+        "FrameDiff": 1214,
+        "MOG2_clean": 3271
+      },
+      "frames_flagged_no_safetynet": {
+        "FrameDiff": 1108,
+        "MOG2_clean": 3240
+      },
+      "max_blackout_frames": {
+        "FrameDiff": 29,
+        "MOG2_clean": 29
+      }
+    },
+    "4_067_0": {
+      "n_frames": 3539,
+      "n_anomalous_frames": 0,
+      "frames_with_actor": 3370,
+      "elapsed_sec": 27.6,
+      "fps": 128.3,
+      "frames_flagged": {
+        "FrameDiff": 1741,
+        "MOG2_clean": 3120
+      },
+      "frames_flagged_no_safetynet": {
+        "FrameDiff": 1682,
+        "MOG2_clean": 3102
+      },
+      "max_blackout_frames": {
+        "FrameDiff": 29,
+        "MOG2_clean": 29
+      }
+    },
+    "4_068_0": {
+      "n_frames": 3239,
+      "n_anomalous_frames": 0,
+      "frames_with_actor": 2912,
+      "elapsed_sec": 24.4,
+      "fps": 132.6,
+      "frames_flagged": {
+        "FrameDiff": 967,
+        "MOG2_clean": 1798
+      },
+      "frames_flagged_no_safetynet": {
+        "FrameDiff": 888,
+        "MOG2_clean": 1748
+      },
+      "max_blackout_frames": {
+        "FrameDiff": 29,
+        "MOG2_clean": 29
+      }
+    },
+    "4_069_0": {
+      "n_frames": 4349,
+      "n_anomalous_frames": 0,
+      "frames_with_actor": 3763,
+      "elapsed_sec": 32.8,
+      "fps": 132.4,
+      "frames_flagged": {
+        "FrameDiff": 1129,
+        "MOG2_clean": 2354
+      },
+      "frames_flagged_no_safetynet": {
+        "FrameDiff": 1019,
+        "MOG2_clean": 2288
+      },
+      "max_blackout_frames": {
+        "FrameDiff": 29,
+        "MOG2_clean": 29
+      }
+    },
+    "4_070_0": {
+      "n_frames": 5399,
+      "n_anomalous_frames": 0,
+      "frames_with_actor": 5394,
+      "elapsed_sec": 41.0,
+      "fps": 131.7,
+      "frames_flagged": {
+        "FrameDiff": 449,
+        "MOG2_clean": 1838
+      },
+      "frames_flagged_no_safetynet": {
+        "FrameDiff": 278,
+        "MOG2_clean": 1713
+      },
+      "max_blackout_frames": {
+        "FrameDiff": 29,
+        "MOG2_clean": 29
+      }
+    },
+    "4_071_0": {
+      "n_frames": 5399,
+      "n_anomalous_frames": 0,
+      "frames_with_actor": 3944,
+      "elapsed_sec": 41.3,
+      "fps": 130.7,
+      "frames_flagged": {
+        "FrameDiff": 418,
+        "MOG2_clean": 1357
+      },
+      "frames_flagged_no_safetynet": {
+        "FrameDiff": 247,
+        "MOG2_clean": 1218
+      },
+      "max_blackout_frames": {
+        "FrameDiff": 29,
+        "MOG2_clean": 29
+      }
+    },
+    "4_072_0": {
+      "n_frames": 5399,
+      "n_anomalous_frames": 0,
+      "frames_with_actor": 1968,
+      "elapsed_sec": 41.4,
+      "fps": 130.4,
+      "frames_flagged": {
+        "FrameDiff": 822,
+        "MOG2_clean": 2013
+      },
+      "frames_flagged_no_safetynet": {
+        "FrameDiff": 664,
+        "MOG2_clean": 1896
+      },
+      "max_blackout_frames": {
+        "FrameDiff": 29,
+        "MOG2_clean": 29
+      }
+    },
+    "4_073_0": {
+      "n_frames": 5399,
+      "n_anomalous_frames": 0,
+      "frames_with_actor": 3355,
+      "elapsed_sec": 41.5,
+      "fps": 130.0,
+      "frames_flagged": {
+        "FrameDiff": 1703,
+        "MOG2_clean": 3286
+      },
+      "frames_flagged_no_safetynet": {
+        "FrameDiff": 1574,
+        "MOG2_clean": 3217
+      },
+      "max_blackout_frames": {
+        "FrameDiff": 29,
+        "MOG2_clean": 29
+      }
+    },
+    "4_074_0": {
+      "n_frames": 398,
+      "n_anomalous_frames": 0,
+      "frames_with_actor": 396,
+      "elapsed_sec": 3.1,
+      "fps": 129.1,
+      "frames_flagged": {
+        "FrameDiff": 352,
+        "MOG2_clean": 379
+      },
+      "frames_flagged_no_safetynet": {
+        "FrameDiff": 349,
+        "MOG2_clean": 378
+      },
+      "max_blackout_frames": {
+        "FrameDiff": 15,
+        "MOG2_clean": 18
+      }
+    },
+    "4_075_0": {
+      "n_frames": 149,
+      "n_anomalous_frames": 0,
+      "frames_with_actor": 5,
+      "elapsed_sec": 1.2,
+      "fps": 125.5,
+      "frames_flagged": {
+        "FrameDiff": 11,
+        "MOG2_clean": 20
+      },
+      "frames_flagged_no_safetynet": {
+        "FrameDiff": 6,
+        "MOG2_clean": 15
+      },
+      "max_blackout_frames": {
+        "FrameDiff": 3,
+        "MOG2_clean": 3
+      }
+    },
+    "4_076_1": {
+      "n_frames": 419,
+      "n_anomalous_frames": 238,
+      "frames_with_actor": 417,
+      "elapsed_sec": 3.1,
+      "fps": 136.6,
+      "frames_flagged": {
+        "FrameDiff": 153,
+        "MOG2_clean": 240
+      },
+      "frames_flagged_no_safetynet": {
+        "FrameDiff": 143,
+        "MOG2_clean": 234
+      },
+      "max_blackout_frames": {
+        "FrameDiff": 29,
+        "MOG2_clean": 29
+      }
+    },
+    "4_077_1": {
+      "n_frames": 329,
+      "n_anomalous_frames": 216,
+      "frames_with_actor": 185,
+      "elapsed_sec": 2.4,
+      "fps": 134.8,
+      "frames_flagged": {
+        "FrameDiff": 97,
+        "MOG2_clean": 209
+      },
+      "frames_flagged_no_safetynet": {
+        "FrameDiff": 89,
+        "MOG2_clean": 203
+      },
+      "max_blackout_frames": {
+        "FrameDiff": 29,
+        "MOG2_clean": 22
+      }
+    },
+    "4_078_1": {
+      "n_frames": 299,
+      "n_anomalous_frames": 136,
+      "frames_with_actor": 297,
+      "elapsed_sec": 2.5,
+      "fps": 120.6,
+      "frames_flagged": {
+        "FrameDiff": 180,
+        "MOG2_clean": 270
+      },
+      "frames_flagged_no_safetynet": {
+        "FrameDiff": 175,
+        "MOG2_clean": 269
+      },
+      "max_blackout_frames": {
+        "FrameDiff": 29,
+        "MOG2_clean": 28
+      }
+    },
+    "4_079_1": {
+      "n_frames": 1049,
+      "n_anomalous_frames": 616,
+      "frames_with_actor": 871,
+      "elapsed_sec": 7.5,
+      "fps": 140.4,
+      "frames_flagged": {
+        "FrameDiff": 843,
+        "MOG2_clean": 1003
+      },
+      "frames_flagged_no_safetynet": {
+        "FrameDiff": 839,
+        "MOG2_clean": 1001
+      },
+      "max_blackout_frames": {
+        "FrameDiff": 26,
+        "MOG2_clean": 22
+      }
+    },
+    "4_080_1": {
+      "n_frames": 659,
+      "n_anomalous_frames": 371,
+      "frames_with_actor": 657,
+      "elapsed_sec": 4.9,
+      "fps": 135.3,
+      "frames_flagged": {
+        "FrameDiff": 542,
+        "MOG2_clean": 621
+      },
+      "frames_flagged_no_safetynet": {
+        "FrameDiff": 537,
+        "MOG2_clean": 619
+      },
+      "max_blackout_frames": {
+        "FrameDiff": 29,
+        "MOG2_clean": 15
+      }
+    },
+    "4_081_1": {
+      "n_frames": 599,
+      "n_anomalous_frames": 264,
+      "frames_with_actor": 597,
+      "elapsed_sec": 4.3,
+      "fps": 139.0,
+      "frames_flagged": {
+        "FrameDiff": 255,
+        "MOG2_clean": 469
+      },
+      "frames_flagged_no_safetynet": {
+        "FrameDiff": 243,
+        "MOG2_clean": 462
+      },
+      "max_blackout_frames": {
+        "FrameDiff": 29,
+        "MOG2_clean": 28
+      }
+    },
+    "4_082_1": {
+      "n_frames": 929,
+      "n_anomalous_frames": 769,
+      "frames_with_actor": 909,
+      "elapsed_sec": 6.7,
+      "fps": 137.9,
+      "frames_flagged": {
+        "FrameDiff": 624,
+        "MOG2_clean": 868
+      },
+      "frames_flagged_no_safetynet": {
+        "FrameDiff": 613,
+        "MOG2_clean": 866
+      },
+      "max_blackout_frames": {
+        "FrameDiff": 29,
+        "MOG2_clean": 13
+      }
+    },
+    "4_083_1": {
+      "n_frames": 599,
+      "n_anomalous_frames": 378,
+      "frames_with_actor": 491,
+      "elapsed_sec": 4.7,
+      "fps": 128.7,
+      "frames_flagged": {
+        "FrameDiff": 314,
+        "MOG2_clean": 463
+      },
+      "frames_flagged_no_safetynet": {
+        "FrameDiff": 304,
+        "MOG2_clean": 458
+      },
+      "max_blackout_frames": {
+        "FrameDiff": 29,
+        "MOG2_clean": 28
+      }
+    },
+    "4_084_1": {
+      "n_frames": 449,
+      "n_anomalous_frames": 159,
+      "frames_with_actor": 195,
+      "elapsed_sec": 3.5,
+      "fps": 126.8,
+      "frames_flagged": {
+        "FrameDiff": 15,
+        "MOG2_clean": 62
+      },
+      "frames_flagged_no_safetynet": {
+        "FrameDiff": 0,
+        "MOG2_clean": 49
+      },
+      "max_blackout_frames": {
+        "FrameDiff": 29,
+        "MOG2_clean": 29
+      }
+    },
+    "4_085_1": {
+      "n_frames": 419,
+      "n_anomalous_frames": 107,
+      "frames_with_actor": 417,
+      "elapsed_sec": 3.3,
+      "fps": 125.7,
+      "frames_flagged": {
+        "FrameDiff": 351,
+        "MOG2_clean": 396
+      },
+      "frames_flagged_no_safetynet": {
+        "FrameDiff": 348,
+        "MOG2_clean": 395
+      },
+      "max_blackout_frames": {
+        "FrameDiff": 28,
+        "MOG2_clean": 22
+      }
+    },
+    "4_086_1": {
+      "n_frames": 479,
+      "n_anomalous_frames": 224,
+      "frames_with_actor": 467,
+      "elapsed_sec": 3.9,
+      "fps": 122.3,
+      "frames_flagged": {
+        "FrameDiff": 426,
+        "MOG2_clean": 431
+      },
+      "frames_flagged_no_safetynet": {
+        "FrameDiff": 424,
+        "MOG2_clean": 429
+      },
+      "max_blackout_frames": {
+        "FrameDiff": 28,
+        "MOG2_clean": 28
+      }
+    },
+    "4_087_1": {
+      "n_frames": 479,
+      "n_anomalous_frames": 262,
+      "frames_with_actor": 477,
+      "elapsed_sec": 3.9,
+      "fps": 121.8,
+      "frames_flagged": {
+        "FrameDiff": 249,
+        "MOG2_clean": 460
+      },
+      "frames_flagged_no_safetynet": {
+        "FrameDiff": 241,
+        "MOG2_clean": 459
+      },
+      "max_blackout_frames": {
+        "FrameDiff": 29,
+        "MOG2_clean": 18
+      }
+    },
+    "4_088_1": {
+      "n_frames": 419,
+      "n_anomalous_frames": 151,
+      "frames_with_actor": 417,
+      "elapsed_sec": 3.4,
+      "fps": 124.5,
+      "frames_flagged": {
+        "FrameDiff": 386,
+        "MOG2_clean": 414
+      },
+      "frames_flagged_no_safetynet": {
+        "FrameDiff": 385,
+        "MOG2_clean": 413
+      },
+      "max_blackout_frames": {
+        "FrameDiff": 15,
+        "MOG2_clean": 3
+      }
+    },
+    "4_089_1": {
+      "n_frames": 2249,
+      "n_anomalous_frames": 743,
+      "frames_with_actor": 2247,
+      "elapsed_sec": 17.6,
+      "fps": 127.8,
+      "frames_flagged": {
+        "FrameDiff": 1067,
+        "MOG2_clean": 1828
+      },
+      "frames_flagged_no_safetynet": {
+        "FrameDiff": 1029,
+        "MOG2_clean": 1812
+      },
+      "max_blackout_frames": {
+        "FrameDiff": 29,
+        "MOG2_clean": 29
+      }
+    },
+    "4_090_1": {
+      "n_frames": 299,
+      "n_anomalous_frames": 138,
+      "frames_with_actor": 297,
+      "elapsed_sec": 2.2,
+      "fps": 136.3,
+      "frames_flagged": {
+        "FrameDiff": 120,
+        "MOG2_clean": 238
+      },
+      "frames_flagged_no_safetynet": {
+        "FrameDiff": 114,
+        "MOG2_clean": 237
+      },
+      "max_blackout_frames": {
+        "FrameDiff": 29,
+        "MOG2_clean": 20
+      }
+    },
+    "4_092_1": {
+      "n_frames": 299,
+      "n_anomalous_frames": 173,
+      "frames_with_actor": 264,
+      "elapsed_sec": 2.3,
+      "fps": 132.5,
+      "frames_flagged": {
+        "FrameDiff": 118,
+        "MOG2_clean": 180
+      },
+      "frames_flagged_no_safetynet": {
+        "FrameDiff": 112,
+        "MOG2_clean": 176
+      },
+      "max_blackout_frames": {
+        "FrameDiff": 29,
+        "MOG2_clean": 29
+      }
+    },
+    "4_093_1": {
+      "n_frames": 749,
+      "n_anomalous_frames": 571,
+      "frames_with_actor": 747,
+      "elapsed_sec": 5.8,
+      "fps": 128.4,
+      "frames_flagged": {
+        "FrameDiff": 251,
+        "MOG2_clean": 596
+      },
+      "frames_flagged_no_safetynet": {
+        "FrameDiff": 234,
+        "MOG2_clean": 589
+      },
+      "max_blackout_frames": {
+        "FrameDiff": 29,
+        "MOG2_clean": 29
+      }
+    },
+    "4_094_1": {
+      "n_frames": 1619,
+      "n_anomalous_frames": 1358,
+      "frames_with_actor": 1404,
+      "elapsed_sec": 12.3,
+      "fps": 132.2,
+      "frames_flagged": {
+        "FrameDiff": 97,
+        "MOG2_clean": 530
+      },
+      "frames_flagged_no_safetynet": {
+        "FrameDiff": 43,
+        "MOG2_clean": 494
+      },
+      "max_blackout_frames": {
+        "FrameDiff": 29,
+        "MOG2_clean": 29
+      }
+    },
+    "4_095_1": {
+      "n_frames": 419,
+      "n_anomalous_frames": 151,
+      "frames_with_actor": 417,
+      "elapsed_sec": 3.3,
+      "fps": 128.7,
+      "frames_flagged": {
+        "FrameDiff": 204,
+        "MOG2_clean": 350
+      },
+      "frames_flagged_no_safetynet": {
+        "FrameDiff": 197,
+        "MOG2_clean": 347
+      },
+      "max_blackout_frames": {
+        "FrameDiff": 29,
+        "MOG2_clean": 29
+      }
+    },
+    "4_096_1": {
+      "n_frames": 689,
+      "n_anomalous_frames": 396,
+      "frames_with_actor": 687,
+      "elapsed_sec": 5.3,
+      "fps": 129.8,
+      "frames_flagged": {
+        "FrameDiff": 266,
+        "MOG2_clean": 506
+      },
+      "frames_flagged_no_safetynet": {
+        "FrameDiff": 251,
+        "MOG2_clean": 499
+      },
+      "max_blackout_frames": {
+        "FrameDiff": 29,
+        "MOG2_clean": 29
+      }
+    },
+    "4_097_1": {
+      "n_frames": 692,
+      "n_anomalous_frames": 651,
+      "frames_with_actor": 669,
+      "elapsed_sec": 5.4,
+      "fps": 128.4,
+      "frames_flagged": {
+        "FrameDiff": 329,
+        "MOG2_clean": 555
+      },
+      "frames_flagged_no_safetynet": {
+        "FrameDiff": 315,
+        "MOG2_clean": 550
+      },
+      "max_blackout_frames": {
+        "FrameDiff": 29,
+        "MOG2_clean": 29
+      }
+    },
+    "4_098_1": {
+      "n_frames": 599,
+      "n_anomalous_frames": 362,
+      "frames_with_actor": 597,
+      "elapsed_sec": 4.6,
+      "fps": 129.1,
+      "frames_flagged": {
+        "FrameDiff": 463,
+        "MOG2_clean": 564
+      },
+      "frames_flagged_no_safetynet": {
+        "FrameDiff": 457,
+        "MOG2_clean": 562
+      },
+      "max_blackout_frames": {
+        "FrameDiff": 28,
+        "MOG2_clean": 11
+      }
+    },
+    "4_099_1": {
+      "n_frames": 749,
+      "n_anomalous_frames": 90,
+      "frames_with_actor": 747,
+      "elapsed_sec": 6.0,
+      "fps": 124.5,
+      "frames_flagged": {
+        "FrameDiff": 181,
+        "MOG2_clean": 367
+      },
+      "frames_flagged_no_safetynet": {
+        "FrameDiff": 162,
+        "MOG2_clean": 354
+      },
+      "max_blackout_frames": {
+        "FrameDiff": 29,
+        "MOG2_clean": 29
+      }
+    },
+    "4_100_1": {
+      "n_frames": 269,
+      "n_anomalous_frames": 141,
+      "frames_with_actor": 267,
+      "elapsed_sec": 2.2,
+      "fps": 124.4,
+      "frames_flagged": {
+        "FrameDiff": 248,
+        "MOG2_clean": 243
+      },
+      "frames_flagged_no_safetynet": {
+        "FrameDiff": 247,
+        "MOG2_clean": 242
+      },
+      "max_blackout_frames": {
+        "FrameDiff": 8,
+        "MOG2_clean": 25
+      }
+    },
+    "4_101_1": {
+      "n_frames": 719,
+      "n_anomalous_frames": 381,
+      "frames_with_actor": 657,
+      "elapsed_sec": 5.8,
+      "fps": 124.8,
+      "frames_flagged": {
+        "FrameDiff": 507,
+        "MOG2_clean": 658
+      },
+      "frames_flagged_no_safetynet": {
+        "FrameDiff": 500,
+        "MOG2_clean": 656
+      },
+      "max_blackout_frames": {
+        "FrameDiff": 29,
+        "MOG2_clean": 15
+      }
+    },
+    "4_102_1": {
+      "n_frames": 299,
+      "n_anomalous_frames": 109,
+      "frames_with_actor": 228,
+      "elapsed_sec": 2.4,
+      "fps": 122.2,
+      "frames_flagged": {
+        "FrameDiff": 242,
+        "MOG2_clean": 266
+      },
+      "frames_flagged_no_safetynet": {
+        "FrameDiff": 240,
+        "MOG2_clean": 265
+      },
+      "max_blackout_frames": {
+        "FrameDiff": 14,
+        "MOG2_clean": 8
+      }
+    },
+    "4_103_1": {
+      "n_frames": 539,
+      "n_anomalous_frames": 346,
+      "frames_with_actor": 537,
+      "elapsed_sec": 4.4,
+      "fps": 121.9,
+      "frames_flagged": {
+        "FrameDiff": 460,
+        "MOG2_clean": 515
+      },
+      "frames_flagged_no_safetynet": {
+        "FrameDiff": 457,
+        "MOG2_clean": 514
+      },
+      "max_blackout_frames": {
+        "FrameDiff": 25,
+        "MOG2_clean": 23
+      }
+    },
+    "4_104_1": {
+      "n_frames": 179,
+      "n_anomalous_frames": 81,
+      "frames_with_actor": 177,
+      "elapsed_sec": 1.5,
+      "fps": 120.1,
+      "frames_flagged": {
+        "FrameDiff": 133,
+        "MOG2_clean": 161
+      },
+      "frames_flagged_no_safetynet": {
+        "FrameDiff": 131,
+        "MOG2_clean": 160
+      },
+      "max_blackout_frames": {
+        "FrameDiff": 25,
+        "MOG2_clean": 17
+      }
+    },
+    "4_105_1": {
+      "n_frames": 1049,
+      "n_anomalous_frames": 512,
+      "frames_with_actor": 797,
+      "elapsed_sec": 8.2,
+      "fps": 127.5,
+      "frames_flagged": {
+        "FrameDiff": 283,
+        "MOG2_clean": 604
+      },
+      "frames_flagged_no_safetynet": {
+        "FrameDiff": 257,
+        "MOG2_clean": 586
+      },
+      "max_blackout_frames": {
+        "FrameDiff": 29,
+        "MOG2_clean": 29
+      }
+    },
+    "4_106_1": {
+      "n_frames": 719,
+      "n_anomalous_frames": 352,
+      "frames_with_actor": 641,
+      "elapsed_sec": 5.7,
+      "fps": 127.1,
+      "frames_flagged": {
+        "FrameDiff": 595,
+        "MOG2_clean": 715
+      },
+      "frames_flagged_no_safetynet": {
+        "FrameDiff": 590,
+        "MOG2_clean": 714
+      },
+      "max_blackout_frames": {
+        "FrameDiff": 28,
+        "MOG2_clean": 3
+      }
+    },
+    "4_107_1": {
+      "n_frames": 749,
+      "n_anomalous_frames": 221,
+      "frames_with_actor": 719,
+      "elapsed_sec": 5.8,
+      "fps": 129.6,
+      "frames_flagged": {
+        "FrameDiff": 188,
+        "MOG2_clean": 360
+      },
+      "frames_flagged_no_safetynet": {
+        "FrameDiff": 168,
+        "MOG2_clean": 344
+      },
+      "max_blackout_frames": {
+        "FrameDiff": 29,
+        "MOG2_clean": 29
+      }
+    },
+    "4_108_1": {
+      "n_frames": 359,
+      "n_anomalous_frames": 167,
+      "frames_with_actor": 357,
+      "elapsed_sec": 2.8,
+      "fps": 128.5,
+      "frames_flagged": {
+        "FrameDiff": 230,
+        "MOG2_clean": 257
+      },
+      "frames_flagged_no_safetynet": {
+        "FrameDiff": 225,
+        "MOG2_clean": 254
+      },
+      "max_blackout_frames": {
+        "FrameDiff": 29,
+        "MOG2_clean": 29
+      }
+    },
+    "4_109_1": {
+      "n_frames": 3509,
+      "n_anomalous_frames": 2242,
+      "frames_with_actor": 3507,
+      "elapsed_sec": 26.7,
+      "fps": 131.3,
+      "frames_flagged": {
+        "FrameDiff": 1670,
+        "MOG2_clean": 2985
+      },
+      "frames_flagged_no_safetynet": {
+        "FrameDiff": 1604,
+        "MOG2_clean": 2969
+      },
+      "max_blackout_frames": {
+        "FrameDiff": 29,
+        "MOG2_clean": 29
+      }
+    },
+    "4_110_1": {
+      "n_frames": 599,
+      "n_anomalous_frames": 174,
+      "frames_with_actor": 560,
+      "elapsed_sec": 4.6,
+      "fps": 129.0,
+      "frames_flagged": {
+        "FrameDiff": 270,
+        "MOG2_clean": 470
+      },
+      "frames_flagged_no_safetynet": {
+        "FrameDiff": 258,
+        "MOG2_clean": 464
+      },
+      "max_blackout_frames": {
+        "FrameDiff": 29,
+        "MOG2_clean": 29
+      }
+    },
+    "4_111_1": {
+      "n_frames": 1949,
+      "n_anomalous_frames": 1263,
+      "frames_with_actor": 1947,
+      "elapsed_sec": 15.2,
+      "fps": 128.5,
+      "frames_flagged": {
+        "FrameDiff": 1022,
+        "MOG2_clean": 1778
+      },
+      "frames_flagged_no_safetynet": {
+        "FrameDiff": 989,
+        "MOG2_clean": 1774
+      },
+      "max_blackout_frames": {
+        "FrameDiff": 29,
+        "MOG2_clean": 27
+      }
+    },
+    "4_112_1": {
+      "n_frames": 359,
+      "n_anomalous_frames": 133,
+      "frames_with_actor": 344,
+      "elapsed_sec": 2.8,
+      "fps": 126.2,
+      "frames_flagged": {
+        "FrameDiff": 59,
+        "MOG2_clean": 249
+      },
+      "frames_flagged_no_safetynet": {
+        "FrameDiff": 48,
+        "MOG2_clean": 245
+      },
+      "max_blackout_frames": {
+        "FrameDiff": 29,
+        "MOG2_clean": 29
+      }
+    },
+    "4_113_1": {
+      "n_frames": 509,
+      "n_anomalous_frames": 277,
+      "frames_with_actor": 494,
+      "elapsed_sec": 4.0,
+      "fps": 127.3,
+      "frames_flagged": {
+        "FrameDiff": 199,
+        "MOG2_clean": 362
+      },
+      "frames_flagged_no_safetynet": {
+        "FrameDiff": 188,
+        "MOG2_clean": 357
+      },
+      "max_blackout_frames": {
+        "FrameDiff": 29,
+        "MOG2_clean": 29
+      }
+    },
+    "4_114_1": {
+      "n_frames": 358,
+      "n_anomalous_frames": 277,
+      "frames_with_actor": 310,
+      "elapsed_sec": 2.9,
+      "fps": 123.6,
+      "frames_flagged": {
+        "FrameDiff": 126,
+        "MOG2_clean": 195
+      },
+      "frames_flagged_no_safetynet": {
+        "FrameDiff": 119,
+        "MOG2_clean": 189
+      },
+      "max_blackout_frames": {
+        "FrameDiff": 29,
+        "MOG2_clean": 24
+      }
+    }
+  }
+}

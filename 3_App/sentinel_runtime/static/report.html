@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Activity Report · SENTINELAI</title>
+<link rel="stylesheet" href="/assets/theme.css">
+<style>
+  .cover { padding: 34px 28px; position: relative; overflow: hidden; }
+  .cover::after { content: ""; position: absolute; right: -80px; top: -80px; width: 320px; height: 320px; border-radius: 50%; background: var(--grad); opacity: .16; filter: blur(10px); }
+  .sec-h { display: flex; gap: 12px; align-items: center; margin-bottom: 6px; }
+  .sec-h .n { width: 36px; height: 36px; border-radius: 11px; background: var(--grad); color: #fff; display: grid; place-items: center; font-weight: 800; flex: none; }
+  .settings { font-size: 13px; color: var(--muted); margin: 6px 0 12px; }
+</style>
+</head>
+<body>
+<div class="wrap" id="root"><div class="card muted">Loading…</div></div>
+<script src="/assets/app.js"></script>
+<script src="/assets/steps.js"></script>
+<script>
+const { api, $, h, esc, pct, pill, fmtTime } = SX, { STEPS, renderStep, renderSummary, kpis } = SXSTEPS;
+(async function () {
+  const root = $("#root");
+  const sid = new URLSearchParams(location.search).get("sid") || SX.store("sx-har-sid");
+  if (!sid) { root.innerHTML = `<div class="card" style="text-align:center;padding:40px"><h2>No analysis yet</h2><p class="muted">Run a file through the Sensor Pipeline first.</p><a class="btn" href="/har">Open the Sensor Pipeline</a></div>`; return; }
+  let s, model;
+  try { [s, model] = await Promise.all([api(`/api/har/sessions/${sid}`), api("/api/har/model")]); }
+  catch (e) { root.innerHTML = `<div class="notice err">${esc(e.message)} <a href="/har">Start again</a></div>`; return; }
+  const res = {}; for (const k in s.results) res[+k] = s.results[k];
+  if (!res[9]) {
+    root.innerHTML = `<div class="card" style="text-align:center;padding:40px"><h2>The pipeline isn't finished</h2><p class="muted">${Object.keys(res).length} of 9 steps done for ${esc(s.summary.name)}.</p>
+      <button class="btn" id="all">⚡ Run the remaining steps with the paper's settings</button> <a class="btn ghost" href="/har?sid=${sid}">Continue step by step</a></div>`;
+    $("#all").onclick = async (e) => { e.currentTarget.disabled = true; e.currentTarget.innerHTML = `<span class="spin"></span> Running…`; await api(`/api/har/sessions/${sid}/run-all`, { method: "POST" }); location.reload(); };
+    return;
+  }
+  const sm = s.summary, r9 = res[9], ev = r9.evaluation, mt = model.metrics;
+  const top = [...r9.distribution].sort((a, b) => b.seconds - a.seconds), total = r9.distribution.reduce((a, d) => a + d.seconds, 0);
+  root.innerHTML = "";
+  root.appendChild(h(`<div class="row no-print" style="margin-bottom:14px"><a class="btn ghost sm" href="/har?sid=${sid}">← Back to the pipeline</a><span class="spacer"></span>
+    <a class="btn ghost sm" href="/live-sensor?sid=${sid}">📡 Replay live</a><button class="btn sm" onclick="print()">🖨 Save as PDF / Print</button></div>`));
+  root.appendChild(h(`<div class="card cover"><div class="muted small" style="letter-spacing:.12em">SENTINELAI · SMARTPHONE ACTIVITY RECOGNITION REPORT</div>
+    <h1 style="margin:8px 0 4px"><span class="grad-text">${esc(sm.name)}</span></h1>
+    <div class="muted">Analysed ${esc(s.created)} · ICET'26 pipeline (bilateral filter → MKF → windows → features → AFF → HFIA → Soft-DTW → mapping → XGBoost)</div></div>`));
+  const k = h(`<div style="margin-top:16px"></div>`); root.appendChild(k);
+  k.appendChild(kpis([["Recording", fmtTime(sm.duration_s), `${sm.samples.toLocaleString()} readings at ${sm.fs} Hz`], ["Windows classified", r9.n_windows, `${res[3].seconds} s windows`],
+    ev ? ["Accuracy vs labels", pct(ev.accuracy), `${ev.n} labelled windows`] : ["Mean confidence", pct(r9.mean_confidence), "no labels in file"],
+    ["Main activity", `${SX.ICONS[top[0].activity]} ${top[0].activity}`, `${pct(top[0].seconds / (total || 1), 0)} of the time`]]));
+  const summary = `The file <b>${esc(sm.name)}</b> holds ${sm.samples.toLocaleString()} accelerometer readings (${fmtTime(sm.duration_s)}) from ${sm.n_users} user(s).
+    After noise filtering, kernel fusion and cutting into ${r9.n_windows} overlapping windows, ${res[4].n_features} features were extracted per window, fused with attention into ${res[5].dim} values and reduced by HFIA to ${res[6].n_selected}.
+    XGBoost then recognised: ${top.filter((d) => d.seconds > 0).map((d) => `${pill(d.activity)} ${fmtTime(d.seconds)}`).join(", ")}.
+    ${ev ? `Compared with the labels in the file, <b>${pct(ev.accuracy)}</b> of windows were classified correctly.` : "The file had no labels, so no accuracy is reported."}
+    ${sm.known_train_users && sm.known_train_users.length ? `<br><span class="muted">Note: users ${sm.known_train_users.slice(0, 10).map(esc).join(", ")} were in the model's training data.</span>` : ""}`;
+  root.appendChild(h(`<div class="card"><div class="chart-title">Summary</div><div style="line-height:1.9">${summary}</div></div>`));
+
+  const sec = (n, title, icon, desc, eq, settings, body) => {
+    const c = h(`<div class="card ${n === 1 || n === 5 || n === 9 ? "page-break" : ""}"><div class="sec-h"><span class="n">${n}</span><h2 style="margin:0">${icon} ${title}</h2></div>
+      ${desc ? `<div class="muted">${desc}</div>` : ""}${eq ? `<div class="eq" style="margin-top:8px">${eq}</div>` : ""}
+      ${settings ? `<div class="settings">Settings used: ${settings}</div>` : ""}<div></div></div>`);
+    root.appendChild(c); body(c.lastElementChild);
+  };
+  sec(0, "Input data", "📄", "", "", "", (el) => renderSummary(sm, el));
+  STEPS.forEach((st) => {
+    const r = res[st.n];
+    const set = r && r.params && Object.keys(r.params).length ? Object.entries(r.params).map(([k2, v]) => `<b>${esc(k2)}</b> = ${esc(Array.isArray(v) ? v.map((x) => (+x).toFixed(2)).join(" / ") : v)}`).join(" · ") : "";
+    sec(st.n, st.title, st.icon, st.desc, st.eq, set, (el) => renderStep(st.n, r, el, sm));
+  });
+  sec(10, "Model reference", "🏆", "How the classifier itself performs on the WISDM users it never saw during training.", "", "", (el) => {
+    el.appendChild(kpis([["Test accuracy", pct(mt.test.accuracy, 2), `paper: ${pct(mt.paper.test_accuracy, 2)}`], ["5-fold validation", pct(mt.val_mean, 2), `paper: ${pct(mt.paper.val_accuracy, 2)}`],
+      ["Macro F1", mt.test.macro.f1.toFixed(3), ""], ["Features used", mt.n_features.final, `of ${mt.n_features.extracted} extracted`]]));
+    el.appendChild(h(`<div class="small muted" style="margin-top:10px">Full details on the <a href="/model">Model Performance</a> page.</div>`));
+  });
+  root.appendChild(h(`<div class="small muted" style="text-align:center;margin-top:18px">Generated by SENTINELAI · ${new Date().toLocaleString()}</div>`));
+})();
+</script>
+</body>
+</html>

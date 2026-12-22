@@ -1,0 +1,1361 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SENTINELAI Runtime</title>
+<!--
+  SENTINELAI runtime page (served by sentinel_runtime/server.py at "/").
+  Everything it shows comes from the backend API at run time:
+    POST /api/videos             send the chosen video
+    GET  /api/jobs/{id}          progress while the model runs
+    GET  /api/jobs/{id}/results  the model's boxes for every frame
+    GET  /api/jobs/{id}/frames/{i}.jpg   backend-drawn frame (fallback viewer)
+  No results are stored in this file.
+-->
+<style>
+  :root {
+    color-scheme: light dark;  /* native controls (file button) follow the theme */
+    --bg: #f3f5f8; --card: #ffffff; --text: #18202b; --muted: #5a6577; --line: #dde3eb;
+    --accent: #1f6feb; --accent-text: #ffffff; --ok: #1a7f37; --err: #c62828;
+    --box: #ffb000; --chart: #1f6feb; --chart-fill: rgba(31, 111, 235, .16); --skip: rgba(120, 120, 120, .16);
+    --track: #e6eaf0;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #0f141b; --card: #171e27; --text: #e5eaf1; --muted: #98a3b5; --line: #2a3441;
+      --accent: #4c8dff; --ok: #3fb950; --err: #ff6b6b; --chart: #6aa2ff;
+      --chart-fill: rgba(106, 162, 255, .2); --skip: rgba(160, 160, 160, .14); --track: #26303d;
+    }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text);
+         font: 15px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  header { border-bottom: 1px solid var(--line); background: var(--card); }
+  .wrap { max-width: 1080px; margin: 0 auto; padding: 14px 16px; }
+  header .wrap { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between; }
+  h1 { font-size: 19px; margin: 0; }
+  h1 small { font-weight: 400; color: var(--muted); font-size: 14px; margin-left: 6px; }
+  h2 { font-size: 17px; margin: 0 0 10px; }
+  h3 { font-size: 15px; margin: 22px 0 6px; }
+  .pill { font-size: 13px; padding: 4px 10px; border-radius: 999px; border: 1px solid var(--line); color: var(--muted); }
+  .pill.ok { color: var(--ok); border-color: currentColor; }
+  .pill.err { color: var(--err); border-color: currentColor; }
+  main { max-width: 1080px; margin: 0 auto; padding: 16px; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 18px; margin-bottom: 16px; }
+  .muted { color: var(--muted); }
+  .hidden { display: none !important; }
+  .row { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+  .spread { justify-content: space-between; }
+  button { font: inherit; border: 1px solid var(--accent); background: var(--accent); color: var(--accent-text);
+           padding: 8px 16px; border-radius: 7px; cursor: pointer; }
+  button.secondary { background: transparent; color: var(--accent); }
+  button:disabled { opacity: .45; cursor: not-allowed; }
+  input[type=file] { font: inherit; max-width: 100%; }
+  input[type=number] { font: inherit; width: 90px; padding: 3px 6px; border: 1px solid var(--line);
+                       border-radius: 6px; background: var(--bg); color: var(--text); }
+  details { margin: 12px 0; }
+  details label { display: block; margin: 6px 0; }
+  .bar { height: 10px; background: var(--track); border-radius: 999px; overflow: hidden; margin: 10px 0 6px; }
+  .bar > div { height: 100%; width: 0; background: var(--accent); transition: width .3s; }
+  .bar.indeterminate > div { width: 30%; animation: slide 1.2s ease-in-out infinite; }
+  @keyframes slide { from { margin-left: -30%; } to { margin-left: 100%; } }
+  .tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 10px; margin-bottom: 16px; }
+  .tile { border: 1px solid var(--line); border-radius: 8px; padding: 10px 12px; }
+  .tile b { display: block; font-size: 22px; font-variant-numeric: tabular-nums; }
+  .tile span { font-size: 13px; color: var(--muted); }
+  .stage { position: relative; background: #000; border-radius: 8px; overflow: hidden; }
+  .stage video, .stage img { display: block; width: 100%; height: auto; }
+  .stage canvas { position: absolute; left: 0; top: 0; pointer-events: none; }
+  #frameLabel { font-variant-numeric: tabular-nums; }
+  #chart { width: 100%; height: 150px; display: block; cursor: crosshair; }
+  input[type=range] { flex: 1; min-width: 160px; }
+  .table-wrap { overflow-x: auto; }
+  table { border-collapse: collapse; width: 100%; font-size: 14px; font-variant-numeric: tabular-nums; }
+  th, td { text-align: left; padding: 6px 10px; border-bottom: 1px solid var(--line); white-space: nowrap; }
+  th { color: var(--muted); font-weight: 500; }
+  tbody tr { cursor: pointer; }
+  tbody tr:hover { background: var(--track); }
+  tbody tr.selected { background: var(--chart-fill); }
+  .swatch { display: inline-block; width: 11px; height: 11px; border-radius: 3px; margin-right: 7px; vertical-align: -1px; }
+  .live-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)); gap: 14px; margin-top: 10px; }
+  .live-tile { border: 1px solid var(--line); border-radius: 8px; overflow: hidden; min-width: 0; overflow-wrap: anywhere; }
+  .live-tile img { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: contain; background: #000; }
+  .live-tile .info { padding: 8px 10px; font-size: 13px; }
+  .badge { display: inline-block; padding: 1px 8px; border-radius: 999px; font-size: 12px; font-weight: 600;
+           border: 1px solid currentColor; }
+  .badge.live { color: var(--ok); } .badge.warn { color: #d29922; } .badge.bad { color: var(--err); }
+  dl { display: grid; grid-template-columns: max-content 1fr; gap: 4px 14px; margin: 16px 0; font-size: 14px; }
+  dt { color: var(--muted); }
+  dd { margin: 0; overflow-wrap: anywhere; }
+  .error { color: var(--err); }
+  a { color: var(--accent); }
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <h1>SENTINELAI <small>Person detection on your video</small></h1>
+    <span id="health" class="pill">Connecting to backend…</span>
+  </div>
+</header>
+
+<main>
+  <section class="card" id="inputCard">
+    <h2>1 · Choose a video</h2>
+    <p class="muted">The video is sent to the backend, where the YOLOv8 model looks for people in every frame.
+      Accepted: .mp4, .avi, .mov, .mkv, .m4v (up to 2 GB).</p>
+    <input type="file" id="file" accept=".mp4,.avi,.mov,.mkv,.m4v,video/*">
+    <div id="fileInfo" class="muted"></div>
+    <details>
+      <summary>Options</summary>
+      <label><input type="checkbox" id="optTrack" checked> Track people
+        <span class="muted">— give each person an ID (P001, P002 …) that follows them</span></label>
+      <label><input type="checkbox" id="optPose" checked> Find body points
+        <span class="muted">— 33 points per person (shoulders, elbows, knees …); the slowest step</span></label>
+      <label>Analyse only the first <input type="number" id="optSecs" min="1" step="1" placeholder="all"> seconds
+        <span class="muted">(useful for long videos)</span></label>
+      <label><input type="checkbox" id="optPre"> Use the motion pre-filter (Block 1)
+        <span class="muted">— faster, but frames without movement are skipped and get no boxes</span></label>
+      <label>Recorded at <input type="datetime-local" id="optRecorded" step="1">
+        <span class="muted">(optional: when the video's first frame was filmed, so time searches use real times;
+          otherwise the upload time is used)</span></label>
+    </details>
+    <button id="go" disabled>Analyse video</button>
+    <p class="muted" style="margin:14px 0 6px">Or open a <b>skeleton file</b> recorded elsewhere
+      (sentinel-skeleton-v1 .json; CHAD skeletons can be converted with tools/chad_to_skeleton.py):</p>
+    <div class="row">
+      <input type="file" id="skelFile" accept=".json,application/json">
+      <button class="secondary" id="skelGo" disabled>Open skeleton file</button>
+    </div>
+    <p id="skelMsg" class="error"></p>
+  </section>
+
+  <section class="card" id="liveCard">
+    <h2>Or watch a live camera</h2>
+    <p style="margin:0 0 8px"><a href="/camera"><b>→ Open the Live Camera page</b></a>: finds your cameras, shows each
+      person's movement trail, speed, direction and a movement map.</p>
+    <p class="muted" style="margin-top:0">The backend reads the camera, finds and tracks people as it goes, and
+      sends back the annotated picture. Everything it sees is saved, like an uploaded video.</p>
+    <div class="row">
+      <input type="text" id="liveSource" style="flex:1;min-width:220px;font:inherit;padding:6px 8px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--text)"
+             placeholder="0 = this laptop's camera · rtsp://… or http://… = IP camera · or a video file path">
+      <button id="liveGo">Start</button>
+    </div>
+    <details>
+      <summary>Options</summary>
+      <label><input type="checkbox" id="liveTrack" checked> Track people (IDs)</label>
+      <label><input type="checkbox" id="livePose" checked> Find body points, on every
+        <input type="number" id="livePoseEvery" min="1" max="30" value="2"> frame(s)
+        <span class="muted">(2 keeps about 20 frames a second with two people on this laptop)</span></label>
+      <label>Process at most <input type="number" id="liveMaxFps" min="1" max="60" placeholder="all"> frames a second
+        <span class="muted">(sampling rate; empty = as fast as possible)</span></label>
+    </details>
+    <p id="liveMsg" class="error"></p>
+    <div id="liveGrid" class="live-grid"></div>
+  </section>
+
+  <section class="card hidden" id="progressCard">
+    <h2>2 · Processing</h2>
+    <div id="stage">…</div>
+    <div class="bar" id="bar"><div id="barFill"></div></div>
+    <div id="stageDetail" class="muted"></div>
+  </section>
+
+  <section class="card hidden" id="errorCard">
+    <h2 class="error">Something went wrong</h2>
+    <p id="errorText"></p>
+    <button class="secondary" data-reset>Try another video</button>
+  </section>
+
+  <section class="card hidden" id="resultCard">
+    <div class="row spread"><h2>3 · Results</h2><button class="secondary" data-reset>Analyse another video</button></div>
+    <div class="tiles" id="tiles"></div>
+
+    <div class="stage" id="stageBox">
+      <video id="video" controls muted playsinline></video>
+      <img id="frameImg" class="hidden" alt="Video frame drawn by the backend with the detected people boxed">
+      <canvas id="overlay"></canvas>
+    </div>
+    <div id="fallbackControls" class="row hidden" style="margin-top:8px">
+      <button id="fbPlay">Play</button>
+      <input type="range" id="fbSlider" min="0" value="0" aria-label="Frame">
+    </div>
+    <div class="row spread" style="margin-top:8px">
+      <span id="frameLabel"></span>
+      <span class="row" style="gap:14px" id="drawToggles">
+        <label><input type="checkbox" id="showBoxes" checked> Show boxes</label>
+        <label id="skelToggles"><input type="checkbox" id="showSkeletons" checked> Skeletons</label>
+        <label id="smoothToggle"><input type="checkbox" id="smoothSkeletons" checked> Smoothed</label>
+      </span>
+    </div>
+    <p id="playerNote" class="muted"></p>
+
+    <div id="peopleSection" class="hidden">
+      <h3>People seen</h3>
+      <p class="muted" id="peopleNote" style="margin:0 0 6px">Click a person to jump to them and highlight them.</p>
+      <div class="table-wrap">
+        <table id="peopleTable">
+          <thead><tr><th>Person</th><th>First seen</th><th>Last seen</th><th>On screen</th><th>Avg. confidence</th>
+            <th title="Estimated: a standing adult's box is taken as 1.70 m tall">Distance walked</th><th>Avg. speed</th><th>Top speed</th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+      <h3 style="margin-top:14px">Movement map</h3>
+      <svg id="moveMap" viewBox="0 0 1000 562" style="width:100%;max-width:760px;display:block;background:var(--bg);border:1px solid var(--line);border-radius:8px"
+           role="img" aria-label="Path walked by each person"></svg>
+      <p class="muted" style="margin-top:4px">Where each person's feet went (camera view, zoomed to the area people walked
+        in); the dot is where they were last seen, and a line stops where they were out of sight. Distances and speeds
+        are estimates: a standing adult's box is taken as 1.70 m tall.</p>
+    </div>
+
+    <h3>People found in each frame</h3>
+    <canvas id="chart"></canvas>
+    <p class="muted" style="margin-top:4px">Click the chart to jump to that moment.
+      <span id="chartNote"></span></p>
+
+    <dl id="details"></dl>
+    <a id="jsonLink" target="_blank" rel="noopener">Open the raw results (JSON)</a>
+  </section>
+
+  <section class="card" id="sensorCard">
+    <h2>Sensor data (phone recordings)</h2>
+    <p class="muted" style="margin-top:0">AndroSensor, Sensor Logger (.csv or its .zip), Physics Toolbox, WISDM, or a
+      simple time,x,y,z file. The format is recognised automatically; every sensor is converted to standard units
+      and resampled to the rate below. Each recording keeps its own clock — matching it to video is Module 5.</p>
+    <div class="row">
+      <input type="file" id="sensFile" accept=".csv,.txt,.zip">
+      <label>Resample to <input type="number" id="sensRate" min="1" max="500" value="20"> per second</label>
+      <button id="sensGo" disabled>Upload</button>
+    </div>
+    <p class="muted" id="sensTz" style="margin:6px 0 0"></p>
+    <p id="sensMsg" class="error"></p>
+    <div id="sensResult"></div>
+    <h3>Saved recordings</h3>
+    <div class="table-wrap">
+      <table id="sensTable">
+        <thead><tr><th>Started</th><th>Recording</th><th>Format</th><th>Length</th><th>Sensors</th><th></th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="card" id="savedCard">
+    <div class="row spread"><h2>Saved results</h2><span class="muted" id="storageInfo"></span></div>
+    <p class="muted" style="margin-top:0">Every analysed video is saved in the database, so its results are
+      still here after the app restarts. Click one to open it again.</p>
+    <div class="table-wrap">
+      <table id="savedTable">
+        <thead><tr><th>Analysed</th><th>Video</th><th>Length</th><th>People</th><th>Status</th><th></th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+
+    <h3>Who was seen, and when?</h3>
+    <p class="muted" style="margin-top:0">Searches every saved video by clock time. A video's clock starts at its
+      "Recorded at" time, or at its upload time if none was given.</p>
+    <div class="row">
+      <label>From <input type="datetime-local" id="hFrom" step="1"></label>
+      <label>To <input type="datetime-local" id="hTo" step="1"></label>
+      <button class="secondary" id="hGo">Search</button>
+    </div>
+    <p id="hResult" class="muted"></p>
+    <div class="table-wrap">
+      <table id="hTable" class="hidden">
+        <thead><tr><th>Person</th><th>First seen</th><th>Last seen</th><th>Video</th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+
+    <div class="row" style="margin-top:14px">
+      <button class="secondary" id="backupBtn">Back up the database</button>
+      <span class="muted" id="backupNote"></span>
+    </div>
+  </section>
+</main>
+
+<script>
+"use strict";
+const $ = (id) => document.getElementById(id);
+const S = { file: null, job: null, results: null, url: null, mode: "video",
+            index: 0, pollTimer: null, fbPlaying: false, chartBase: null, rate: null, selected: null,
+            uploads: {},     // job_id -> the File the user uploaded for it (played from their own disk)
+            loadGen: 0 };    // which results request is the newest (an older, slower one is ignored)
+
+// One colour per person ID -- same list, same order as ID_COLORS_HEX in
+// video_pipeline.py, so the page and the backend-drawn frames agree.
+const ID_COLORS = ["#ff4d4d", "#4dd2ff", "#ffd24d", "#7dff4d", "#ff4df0", "#ff9f40",
+                   "#4d7dff", "#b84dff", "#4dffb8", "#ff7db8", "#c8ff4d", "#ffffff"];
+const NO_ID_COLOR = "#9aa4b2";  // the tracker isn't sure about this person yet
+// Skeleton lines between MediaPipe's 33 body points -- same list as BODY_EDGES
+// in video_pipeline.py. Points with visibility below MIN_VIS are not drawn.
+const BODY_EDGES = [[11, 12], [11, 13], [13, 15], [12, 14], [14, 16], [11, 23], [12, 24], [23, 24],
+                    [23, 25], [25, 27], [24, 26], [26, 28], [27, 29], [29, 31], [27, 31], [28, 30],
+                    [30, 32], [28, 32], [15, 17], [15, 19], [17, 19], [15, 21], [16, 18], [16, 20],
+                    [18, 20], [16, 22]];
+const MIN_VIS = 0.5;
+function colorFor(p) {
+  if (!("id" in p)) return cssVar("--box");  // tracking was switched off
+  if (!p.id) return NO_ID_COLOR;
+  return ID_COLORS[(parseInt(p.id.slice(1), 10) - 1) % ID_COLORS.length];
+}
+
+// ---------- helpers ----------
+const fmtMB = (b) => b < 1048576 ? Math.max(1, Math.round(b / 1024)) + " KB"
+                                 : (b / 1048576).toFixed(b < 10485760 ? 1 : 0) + " MB";
+function fmtSec(s) {
+  if (s < 59.95) return s.toFixed(1) + " s";
+  const r = Math.round(s);  // round first, so 119.6 s is "2 min 0 s", not "1 min 60 s"
+  return Math.floor(r / 60) + " min " + (r % 60) + " s";
+}
+const people = (n) => n + (n === 1 ? " person" : " people");
+function show(id, on) { $(id).classList.toggle("hidden", !on); }
+function cssVar(name) { return getComputedStyle(document.documentElement).getPropertyValue(name).trim(); }
+
+// fetch + JSON with a readable error: a lost connection, an error page that
+// isn't JSON (e.g. "Internal Server Error") and the backend's own messages
+async function getJSON(url, opts) {
+  let r;
+  try { r = await fetch(url, opts); }
+  catch { throw new Error("Could not reach the backend. Is the server still running?"); }
+  let body = null;
+  try { body = await r.json(); } catch {}
+  if (!r.ok) {
+    const d = body && body.detail;
+    throw new Error(typeof d === "string" ? d : Array.isArray(d) ? "Please check the options: " + d.map((x) => x.msg).join("; ")
+                    : `The backend answered with an error (HTTP ${r.status}).`);
+  }
+  if (body === null) throw new Error("The backend sent an answer this page couldn't read.");
+  return body;
+}
+
+// ---------- backend status ----------
+async function checkHealth() {
+  const pill = $("health");
+  try {
+    const h = await (await fetch("/api/health")).json();
+    if (h.status === "ok") {
+      pill.textContent = `Backend ready · ${h.model} on ${h.device_name}`;
+      pill.className = "pill ok";
+    } else {
+      pill.textContent = "Backend is loading the model…";
+      setTimeout(checkHealth, 2000);
+    }
+  } catch {
+    pill.textContent = "Backend not reachable — is the server running?";
+    pill.className = "pill err";
+    setTimeout(checkHealth, 3000);
+  }
+}
+
+// ---------- step 1: choose + upload ----------
+$("file").addEventListener("change", () => {
+  S.file = $("file").files[0] || null;
+  $("fileInfo").textContent = S.file ? `${S.file.name} · ${fmtMB(S.file.size)}` : "";
+  $("go").disabled = !S.file;
+});
+
+$("go").addEventListener("click", () => {
+  if (!S.file) return;
+  $("go").disabled = true;
+  show("errorCard", false); show("resultCard", false); show("progressCard", true);
+  const params = new URLSearchParams({ filename: S.file.name, track: String($("optTrack").checked),
+                                       pose: String($("optPose").checked) });
+  if ($("optPre").checked) params.set("use_predetector", "true");
+  const secs = parseFloat($("optSecs").value);
+  if (secs > 0) params.set("max_seconds", String(secs));
+  if ($("optRecorded").value) params.set("recorded_at", new Date($("optRecorded").value).toISOString());
+
+  const xhr = new XMLHttpRequest();  // XHR (not fetch) so we can show upload progress
+  xhr.open("POST", "/api/videos?" + params);
+  xhr.setRequestHeader("Content-Type", "application/octet-stream");
+  xhr.upload.onprogress = (e) => {
+    if (e.lengthComputable) setProgress("Uploading the video to the backend…", e.loaded / e.total,
+                                        `${fmtMB(e.loaded)} of ${fmtMB(e.total)}`);
+  };
+  const file = S.file;
+  xhr.onload = () => {
+    let body = {};
+    try { body = JSON.parse(xhr.responseText); } catch {}
+    if (xhr.status === 202) {
+      S.uploads[body.job_id] = file;  // this job's results are drawn on this file, whatever is chosen next
+      $("optRecorded").value = "";    // belongs to this video only, not the next one
+      S.job = body; S.rate = null; poll(body.job_id);
+    } else showError(typeof body.detail === "string" ? body.detail : `Upload failed (HTTP ${xhr.status}).`);
+  };
+  xhr.onerror = () => showError("Could not reach the backend. Is the server still running?");
+  setProgress("Uploading the video to the backend…", 0, "");
+  xhr.send(S.file);
+});
+
+// ---------- step 2: progress ----------
+function setProgress(stage, fraction, detail) {
+  $("stage").textContent = stage;
+  $("stageDetail").textContent = detail || "";
+  const indeterminate = fraction == null;
+  $("bar").classList.toggle("indeterminate", indeterminate);
+  if (!indeterminate) $("barFill").style.width = (100 * Math.min(1, fraction)) + "%";
+  else $("barFill").style.width = "";
+}
+
+async function poll(jobId) {
+  clearTimeout(S.pollTimer);  // only one progress loop at a time
+  if (!S.job || S.job.job_id !== jobId) return;  // the page moved on to another video
+  let j;
+  try { j = await getJSON(`/api/jobs/${jobId}`); }
+  catch (e) { return showError("Lost contact with the backend while it was processing. " + e.message); }
+  if (!S.job || S.job.job_id !== jobId) return;
+  S.job = j;
+  if (j.status === "queued") {
+    setProgress("Waiting for the previous video to finish…", null, "");
+  } else if (j.status === "running") {
+    const now = performance.now(), total = j.frames_total;
+    if (!S.rate) S.rate = { t: now, f: j.frames_done };
+    const fps = (j.frames_done - S.rate.f) / Math.max(0.001, (now - S.rate.t) / 1000);
+    let detail = `Frame ${j.frames_done}` + (total ? ` of ${total}` : "");
+    if (fps > 0 && now - S.rate.t > 1500) {
+      detail += ` · ${fps.toFixed(0)} frames/s`;
+      if (total) detail += ` · about ${fmtSec((total - j.frames_done) / fps)} left`;
+    }
+    setProgress("Running the model on every frame…", total ? j.frames_done / total : null, detail);
+  } else if (j.status === "done") {
+    setProgress("Done", 1, "");
+    return loadResults();
+  } else if (j.status === "error") {
+    return showError(j.error);
+  }
+  S.pollTimer = setTimeout(() => poll(jobId), 700);
+}
+
+function showError(msg) {
+  clearTimeout(S.pollTimer);
+  show("progressCard", false);
+  $("errorText").textContent = msg;
+  show("errorCard", true);
+  $("go").disabled = !S.file;
+}
+
+// ---------- step 3: results ----------
+async function loadResults() {
+  const gen = ++S.loadGen, job = S.job;
+  let results;
+  try { results = await getJSON(`/api/jobs/${job.job_id}/results`); }
+  catch (e) { if (gen === S.loadGen) showError("Could not load the results. " + e.message); return false; }
+  if (gen !== S.loadGen || S.job !== job) return false;  // another result was opened meanwhile
+  S.results = results;
+  show("progressCard", false);
+  show("resultCard", true);
+  S.selected = null;
+  const poseSettings = S.results.settings.pose;
+  show("skelToggles", !!poseSettings);
+  show("smoothToggle", !!(poseSettings && poseSettings.smooth));
+  setupPlayer();  // first: nothing below may stop the video from loading
+  renderTiles();
+  renderPeople();
+  renderDetails();
+  buildChart();
+  $("jsonLink").href = `/api/jobs/${S.job.job_id}/results`;
+  loadSaved();  // the new result now appears in the saved list
+  return true;
+}
+
+function renderTiles() {
+  const s = S.results.summary;
+  const pct = s.frames_analyzed ? Math.round(100 * s.frames_with_people / s.frames_analyzed) : 0;
+  const tiles = [];
+  if (s.unique_people != null) tiles.push([s.unique_people, "different people seen"]);
+  tiles.push(
+    [s.max_people_in_one_frame, "most people in one frame"],
+    [`${s.frames_with_people} / ${s.frames_analyzed}`, `frames with people (${pct}%)`],
+    [s.avg_people_per_analyzed_frame.toFixed(2), "people per frame, on average"],
+    S.results.settings.skeleton
+      ? [fmtSec(s.processing_seconds), "to read the file (no model was run)"]
+      : S.job.kind === "live"
+        ? [`${s.processing_fps} fps`, `frames analysed per second (live) · ran ${fmtSec(s.processing_seconds)}`]
+        : [`${s.processing_fps} fps`, `frames handled per second${S.results.settings.use_predetector
+            ? " (skipped ones count too)" : ""} · ${fmtSec(s.processing_seconds)} total`],
+  );
+  if (s.people_pose_tried)
+    tiles.push([Math.round(100 * s.people_with_pose / s.people_pose_tried) + "%", "of people got body points"]);
+  if (S.results.settings.use_predetector)
+    tiles.push([`${s.frames_analyzed} / ${s.frames_read}`, "frames passed by the pre-filter"]);
+  $("tiles").innerHTML = "";
+  for (const [value, label] of tiles) {
+    const d = document.createElement("div");
+    d.className = "tile";
+    d.innerHTML = "<b></b><span></span>";
+    d.firstChild.textContent = value;
+    d.lastChild.textContent = label;
+    $("tiles").appendChild(d);
+  }
+}
+
+function renderPeople() {
+  const tracks = S.results.tracks || [];
+  show("peopleSection", S.results.settings.tracking != null);
+  $("peopleNote").textContent = "Click a person to jump to them and highlight them.";
+  const body = $("peopleTable").tBodies[0];
+  body.innerHTML = "";
+  if (!tracks.length) {
+    const tr = body.insertRow(), td = tr.insertCell();
+    td.colSpan = 8; td.className = "muted"; td.textContent = "Nobody was tracked in this video.";
+    tr.style.cursor = "default";
+    return;
+  }
+  for (const t of tracks) {
+    const tr = body.insertRow();
+    tr.dataset.id = t.id;
+    const who = tr.insertCell(), sw = document.createElement("span");
+    sw.className = "swatch"; sw.style.background = colorFor(t);
+    who.append(sw, t.id);
+    const mv = moveOf(t.id);
+    for (const v of [fmtSec(t.first_t), fmtSec(t.last_t), fmtSec(t.seconds_seen), Math.round(100 * t.avg_conf) + "%",
+                     mv ? mv.distance_m.toFixed(1) + " m" : "–", mv ? mv.avg_speed.toFixed(2) + " m/s" : "–",
+                     mv ? mv.max_speed.toFixed(2) + " m/s" : "–"])
+      tr.insertCell().textContent = v;
+    tr.addEventListener("click", () => selectPerson(S.selected === t.id ? null : t.id));
+  }
+  renderMoveMap();
+}
+
+function moveOf(id) {
+  const m = S.results.movement;
+  return m && m.people ? m.people.find((p) => p.id === id) : null;
+}
+
+function renderMoveMap() {   // Module 3 trajectories: each person's path, from the saved positions
+  const svg = $("moveMap"), m = S.results.movement, v = S.results.video;
+  if (!svg) return;
+  const w = 1000, h = v && v.width ? Math.round(1000 * v.height / v.width) : 562;
+  svg.setAttribute("viewBox", `0 0 ${w} ${h}`);
+  if (!m || !m.people || !m.people.length || !v || !v.width) {
+    svg.innerHTML = `<text x="${w / 2}" y="${h / 2}" text-anchor="middle" fill="#94a3b8" font-size="26">No movement to show</text>`;
+    return;
+  }
+  const sx = w / v.width, sy = h / v.height;
+  // zoom to the area people walked in (with a margin), keeping the picture's shape
+  let x0 = w, y0 = h, x1 = 0, y1 = 0;
+  for (const p of m.people) for (const [, x, y] of p.path) {
+    x0 = Math.min(x0, x * sx); x1 = Math.max(x1, x * sx); y0 = Math.min(y0, y * sy); y1 = Math.max(y1, y * sy);
+  }
+  let vw = Math.max(x1 - x0, 0.25 * w) * 1.25, vh = Math.max(y1 - y0, 0.25 * h) * 1.25;
+  if (vw / vh > w / h) vh = vw * h / w; else vw = vh * w / h;
+  const vx = Math.min(Math.max(0, (x0 + x1) / 2 - vw / 2), Math.max(0, w - vw));
+  const vy = Math.min(Math.max(0, (y0 + y1) / 2 - vh / 2), Math.max(0, h - vh));
+  svg.setAttribute("viewBox", `${vx.toFixed(1)} ${vy.toFixed(1)} ${vw.toFixed(1)} ${vh.toFixed(1)}`);
+  const u = vw / 1000;
+  let out = `<rect x="0" y="0" width="${w}" height="${h}" fill="none" stroke="rgba(148,163,184,.35)" stroke-width="${2 * u}"/>`;
+  const labels = [];
+  for (const p of m.people) {
+    if (!p.path.length) continue;
+    const c = colorFor({ id: p.id }), sel = S.selected && S.selected !== p.id ? 0.25 : 1;
+    const parts = [];
+    for (const q of p.path) { if (q[3] || !parts.length) parts.push([]); parts[parts.length - 1].push(q); }
+    for (const part of parts) {   // a new part after a gap or an ignored jump: no line across it
+      const pts = part.map(([, x, y]) => `${(x * sx).toFixed(1)},${(y * sy).toFixed(1)}`).join(" ");
+      out += `<polyline points="${pts}" fill="none" stroke="${c}" stroke-width="${4 * u}" stroke-linejoin="round" stroke-linecap="round" opacity="${sel}"/>`;
+    }
+    const [, lx, ly] = p.path[p.path.length - 1];
+    out += `<circle cx="${(lx * sx).toFixed(1)}" cy="${(ly * sy).toFixed(1)}" r="${8 * u}" fill="${c}" opacity="${sel}"/>`;
+    // a label only where it doesn't cover another one (people ending at the same spot);
+    // the selected person always gets theirs
+    const near = labels.some(([ax, ay]) => Math.abs(ax - lx * sx) < 70 * u && Math.abs(ay - ly * sy) < 26 * u);
+    if (!near || p.id === S.selected) {
+      labels.push([lx * sx, ly * sy]);
+      out += `<text x="${(lx * sx + 12 * u).toFixed(1)}" y="${(ly * sy + 7 * u).toFixed(1)}" fill="${c}" font-size="${24 * u}" font-weight="700" opacity="${sel}">${p.id}</text>`;
+    }
+  }
+  svg.innerHTML = out;
+}
+
+function markSelected(id, why) {
+  S.selected = id;
+  for (const tr of $("peopleTable").tBodies[0].rows) tr.classList.toggle("selected", tr.dataset.id === id);
+  const faded = S.mode === "video" ? ", with everyone else faded" : "";
+  $("peopleNote").textContent = id
+    ? `${why || `Showing where ${id} first appears`}${faded}. Click ${id} again to show everyone.`
+    : "Click a person to jump to them and highlight them.";
+  renderMoveMap();
+}
+
+function selectPerson(id) {
+  markSelected(id);
+  if (id) {
+    seekTo(S.results.tracks.find((t) => t.id === id).first_frame);
+    $("stageBox").scrollIntoView({ behavior: "smooth", block: "center" });
+  } else {
+    render(S.index);
+  }
+}
+
+function renderDetails() {
+  const v = S.results.video, st = S.results.settings, s = S.results.summary;
+  const rows = [
+    ["File", S.job.filename],
+    ["Resolution", `${v.width} × ${v.height}`],
+    ["Frame rate", v.live ? `${v.fps} frames analysed per second on average (live: frames come at uneven times)`
+                          : `${v.fps} fps${v.fps_assumed ? " (not stored in the file — assumed)" : ""}`],
+    ["Analysed", `${s.frames_read} frames (${fmtSec(v.live ? v.duration_s : s.frames_read / v.fps)})` +
+                 (v.frame_count && s.frames_read < v.frame_count ? ` of ${v.frame_count}` : "")],
+    ["Model", st.conf_threshold != null ? `${st.model}, confidence ≥ ${st.conf_threshold}` : st.model],
+    ["Ran on", st.skeleton ? "no model — the skeletons were read from the file"
+                           : st.device_name || (/^(\d+|cuda)/.test(st.device) ? `GPU (${st.device})` : st.device)],
+    ["Tracking", !st.tracking ? "off" : st.tracking.source ? `IDs from the file (${st.tracking.source})`
+      : `on — DeepSORT, a person keeps their ID for up to ${st.tracking.max_age} frames out of sight`],
+    ["Body points", !st.pose ? "off" : st.skeleton ? `from the file (${st.skeleton.layout}, shown in MediaPipe's 33-point layout)`
+      : `on — MediaPipe (${st.pose.model.replace(".task", "")}), every ` +
+        (st.pose.every_nth_frame === 1 ? "frame" : `${st.pose.every_nth_frame} frames`) +
+        (st.pose.smooth ? `, smoothed copy at ${st.pose.min_cutoff} Hz` : "")],
+    ...(s.skeletons_skipped_no_visible_points ? [["Skipped", `${s.skeletons_skipped_no_visible_points} ` +
+      "skeleton(s) with no visible point (nothing to draw)"]] : []),
+    ["Motion pre-filter", st.use_predetector ? "on" : "off"],
+    ["Job ID", S.job.job_id],
+  ];
+  $("details").innerHTML = "";
+  for (const [k, val] of rows) {
+    const dt = document.createElement("dt"), dd = document.createElement("dd");
+    dt.textContent = k; dd.textContent = val;
+    $("details").append(dt, dd);
+  }
+}
+
+// ---------- the player ----------
+function frameCount() { return S.results.frames.length; }
+function indexFromTime(t) { return Math.max(0, Math.floor(t * S.results.video.fps + 1e-3)); }
+// Every frame carries its own time ("t"). For a video file that is i / fps;
+// a live camera's frames come at uneven times, so only "t" is right there.
+function timeAt(i) {
+  const fr = S.results.frames[i];
+  return fr && fr.t != null ? fr.t : i / S.results.video.fps;
+}
+function frameAtTime(t) {  // the last frame at or before time t (binary search)
+  const f = S.results.frames;
+  let lo = 0, hi = f.length - 1;
+  while (lo < hi) {
+    const mid = (lo + hi + 1) >> 1;
+    if (timeAt(mid) <= t + 1e-6) lo = mid; else hi = mid - 1;
+  }
+  return lo;
+}
+
+function setupPlayer() {
+  // A new player "generation" each time, so loops from the previous video stop.
+  const gen = S.playerGen = (S.playerGen || 0) + 1;
+  const v = $("video");
+  S.mode = "video";
+  show("stageBox", true); show("drawToggles", true);
+  show("video", true); show("frameImg", false); show("fallbackControls", false); show("overlay", true);
+  let src;
+  const file = S.uploads[S.job.job_id];
+  if (!file && S.job.kind === "skeleton") {  // no video at all: the backend draws the skeletons
+    useFrameViewer();
+    $("playerNote").textContent = "Skeletons from the uploaded file, drawn by the backend on a blank background.";
+    return;
+  }
+  if (file) {              // a video this page uploaded: play the user's own copy
+    if (S.url) URL.revokeObjectURL(S.url);
+    src = S.url = URL.createObjectURL(file);
+    $("playerNote").textContent = "Your video, played by the browser. Boxes come from the backend's results.";
+  } else if (S.job.video_available) {  // a saved result: the backend still has the video
+    src = `/api/jobs/${S.job.job_id}/video`;
+    $("playerNote").textContent = "The saved video, sent by the backend and played by the browser, with the saved results on top.";
+  } else {                 // the retention policy has deleted the video file
+    S.mode = "none";
+    show("stageBox", false); show("drawToggles", false);  // no picture to draw on
+    v.pause(); v.removeAttribute("src"); v.load();  // removing src alone keeps the old video playing
+    $("playerNote").textContent = S.job.kind === "live"
+      ? "A live camera session: the picture itself isn't recorded (privacy and disk space), only what was found in it."
+      : "This video's file has been deleted (retention policy), so only its results remain.";
+    render(0);
+    applyPendingSeek();
+    return;
+  }
+
+  let decided = false;
+  const fallback = () => {
+    if (decided || gen !== S.playerGen) return;
+    decided = true;
+    useFrameViewer();
+  };
+  v.onerror = fallback;
+  v.onloadeddata = () => {
+    if (decided || gen !== S.playerGen) return;
+    if (!v.videoWidth) return fallback();  // e.g. audio decoded but not the picture
+    decided = true;
+    sizeOverlay();
+    render(0);
+    startFrameLoop(gen);
+    applyPendingSeek();
+  };
+  setTimeout(() => { if (!decided && gen === S.playerGen && v.readyState < 2) fallback(); }, 6000);
+  v.src = src;
+}
+
+function applyPendingSeek() {  // e.g. a time-search result asked to open the video at a moment (seconds)
+  if (S.pendingSeek == null) return;
+  const t = S.pendingSeek;
+  S.pendingSeek = null;
+  seekTo(frameAtTime(t));
+}
+
+function startFrameLoop(gen) {
+  const v = $("video");
+  if ("requestVideoFrameCallback" in HTMLVideoElement.prototype) {
+    const onFrame = (_now, meta) => {
+      if (S.mode !== "video" || gen !== S.playerGen) return;
+      render(Math.round(meta.mediaTime * S.results.video.fps));
+      v.requestVideoFrameCallback(onFrame);
+    };
+    v.requestVideoFrameCallback(onFrame);
+  } else {
+    const loop = () => {
+      if (S.mode !== "video" || gen !== S.playerGen) return;
+      if (!v.paused) render(indexFromTime(v.currentTime));
+      requestAnimationFrame(loop);
+    };
+    requestAnimationFrame(loop);
+  }
+}
+// registered once (not per video): redraw after the user jumps to another moment
+$("video").addEventListener("seeked", () => {
+  if (S.mode === "video" && S.results) render(indexFromTime($("video").currentTime));
+});
+
+function useFrameViewer() {
+  // The browser can't decode this file's video format, so show frames the
+  // backend reads from the uploaded file and draws the boxes on itself.
+  S.mode = "frames";
+  $("video").pause();
+  $("video").removeAttribute("src");
+  $("video").load();
+  show("video", false); show("overlay", false); show("frameImg", true); show("fallbackControls", true);
+  $("playerNote").textContent = "Your browser can't play this video format, so these frames are read and drawn by the backend instead.";
+  $("fbSlider").max = frameCount() - 1;
+  $("frameImg").onload = () => {
+    if (!S.fbPlaying) return;
+    const wait = Math.max(0, 1000 / S.results.video.fps - (performance.now() - S.fbRequested));
+    setTimeout(() => {
+      if (!S.fbPlaying) return;
+      if (S.index < frameCount() - 1) showFrame(S.index + 1);
+      else setFbPlaying(false);
+    }, wait);
+  };
+  showFrame(0);
+  applyPendingSeek();
+}
+
+function showFrame(i) {
+  S.fbRequested = performance.now();
+  $("frameImg").src = `/api/jobs/${S.job.job_id}/frames/${i}.jpg?boxes=${$("showBoxes").checked}` +
+                      `&skeletons=${$("showSkeletons").checked}&smooth=${$("smoothSkeletons").checked}`;
+  $("fbSlider").value = i;
+  render(i);
+}
+
+function setFbPlaying(on) {
+  S.fbPlaying = on;
+  $("fbPlay").textContent = on ? "Pause" : "Play";
+  if (on) showFrame(S.index >= frameCount() - 1 ? 0 : S.index + 1);
+}
+$("fbPlay").addEventListener("click", () => setFbPlaying(!S.fbPlaying));
+$("fbSlider").addEventListener("input", () => { setFbPlaying(false); showFrame(+$("fbSlider").value); });
+
+function seekTo(i) {
+  i = Math.max(0, Math.min(frameCount() - 1, i));
+  if (S.mode === "video") {
+    const v = $("video");
+    v.pause();
+    v.currentTime = (i + 0.5) / S.results.video.fps;  // middle of the frame, so it lands on frame i
+  } else if (S.mode === "frames") {
+    setFbPlaying(false);
+    showFrame(i);
+  } else {  // no video file any more: just move the frame label and chart
+    render(i);
+  }
+}
+
+for (const id of ["showBoxes", "showSkeletons", "smoothSkeletons"]) {
+  $(id).addEventListener("change", () => {
+    if (!S.results) return;
+    if (S.mode === "frames") showFrame(S.index); else render(S.index);
+  });
+}
+
+function sizeOverlay() {
+  const v = $("video"), c = $("overlay"), dpr = window.devicePixelRatio || 1;
+  c.style.width = v.clientWidth + "px";
+  c.style.height = v.clientHeight + "px";
+  c.width = Math.round(v.clientWidth * dpr);
+  c.height = Math.round(v.clientHeight * dpr);
+  render(S.index);
+}
+const resizeWatcher = new ResizeObserver(() => { if (S.results && S.mode === "video") sizeOverlay(); drawChart(); });
+resizeWatcher.observe($("stageBox"));
+resizeWatcher.observe($("chart"));
+
+function render(i) {
+  if (!S.results) return;
+  S.index = i;
+  const n = frameCount(), fr = S.results.frames[i];
+  const t = timeAt(i);
+  if (!fr) {
+    $("frameLabel").textContent = `${fmtSec(t)} · after the analysed part — no results here`;
+  } else if (!fr.analyzed) {
+    $("frameLabel").textContent = `Frame ${i + 1} of ${n} · ${fmtSec(t)} · skipped by the pre-filter`;
+  } else {
+    $("frameLabel").textContent = `Frame ${i + 1} of ${n} · ${fmtSec(t)} · ${people(fr.people.length)} found`;
+  }
+  if (S.mode === "video") drawOverlay(fr);
+  drawChart();
+}
+
+function drawOverlay(fr) {
+  const c = $("overlay"), ctx = c.getContext("2d");
+  ctx.clearRect(0, 0, c.width, c.height);
+  if (!fr || !$("showBoxes").checked) return;
+  const sx = c.width / S.results.video.width, sy = c.height / S.results.video.height;
+  const dpr = window.devicePixelRatio || 1;
+  ctx.font = `${12 * dpr}px system-ui, sans-serif`;
+  ctx.textBaseline = "bottom";
+  if (S.results.settings.tracking != null) {   // movement trails (Module 3): where each person's feet were
+    const trails = trailsAt(fr.i);
+    for (const id in trails) {
+      const pts = trails[id];
+      ctx.globalAlpha = S.selected && id !== S.selected ? 0.3 : 1;
+      ctx.strokeStyle = colorFor({ id });
+      ctx.lineCap = "round";
+      for (let k = 1; k < pts.length; k++) {
+        ctx.lineWidth = (1 + 4 * k / pts.length) * dpr;
+        ctx.beginPath();
+        ctx.moveTo(pts[k - 1][0] * sx, pts[k - 1][1] * sy);
+        ctx.lineTo(pts[k][0] * sx, pts[k][1] * sy);
+        ctx.stroke();
+      }
+    }
+    ctx.globalAlpha = 1;
+  }
+  for (const p of fr.people) {
+    const [x1, y1, x2, y2] = p.box;
+    const x = x1 * sx, y = y1 * sy, color = colorFor(p);
+    const isSelected = S.selected && p.id === S.selected;
+    ctx.globalAlpha = S.selected && !isSelected ? 0.3 : 1;  // fade everyone but the selected person
+    if (p.pose && $("showSkeletons").checked) drawSkeleton(ctx, p, color, sx, sy, dpr, isSelected);
+    ctx.lineWidth = (isSelected ? 4 : 2) * dpr;
+    ctx.strokeStyle = color;
+    ctx.strokeRect(x, y, (x2 - x1) * sx, (y2 - y1) * sy);
+    const label = "id" in p ? `${p.id || "new"} ${p.conf.toFixed(2)}` : p.conf.toFixed(2);
+    const tw = ctx.measureText(label).width + 6 * dpr, th = 15 * dpr, top = Math.max(th, y);
+    ctx.fillStyle = color;
+    ctx.fillRect(x, top - th, tw, th);
+    ctx.fillStyle = "#000";
+    ctx.fillText(label, x + 3 * dpr, top - 1.5 * dpr);
+    if (p.motion && p.motion.state !== "new") {   // speed and direction under the feet
+      const m = p.motion, txt = m.state === "standing" ? "standing" : `${m.speed.toFixed(1)} m/s ${m.arrow}`;
+      const w2 = ctx.measureText(txt).width + 6 * dpr, by = Math.min(c.height - 1, y2 * sy + th + 2 * dpr);
+      ctx.fillStyle = "rgba(15,15,20,.85)";
+      ctx.fillRect(x, by - th, w2, th);
+      ctx.fillStyle = color;
+      ctx.fillText(txt, x + 3 * dpr, by - 1.5 * dpr);
+    }
+  }
+  ctx.globalAlpha = 1;
+}
+
+function trailsAt(i) {   // feet positions over the 5 s before frame i, per person (5-point average)
+  const frames = S.results.frames, tNow = frames[i].t, raw = {}, out = {};
+  for (let k = i; k >= 0 && tNow - frames[k].t <= 5; k--)
+    for (const p of frames[k].people) if (p.id) (raw[p.id] ||= []).push([(p.box[0] + p.box[2]) / 2, p.box[3]]);
+  for (const id in raw) {
+    const seq = raw[id].reverse();
+    if (seq.length < 3) continue;
+    out[id] = seq.map((_, j) => {
+      const win = seq.slice(Math.max(0, j - 2), j + 3);
+      return [win.reduce((a, q) => a + q[0], 0) / win.length, win.reduce((a, q) => a + q[1], 0) / win.length];
+    });
+  }
+  return out;
+}
+
+function drawSkeleton(ctx, p, color, sx, sy, dpr, thick) {
+  // smoothed positions if wanted and available, always with the raw visibility
+  const xy = $("smoothSkeletons").checked && p.pose_smooth ? p.pose_smooth : p.pose;
+  const pt = (i) => [xy[i][0] * sx, xy[i][1] * sy];
+  ctx.strokeStyle = color; ctx.fillStyle = color;
+  ctx.lineWidth = (thick ? 3 : 2) * dpr;
+  ctx.lineCap = "round";
+  ctx.beginPath();
+  for (const [a, b] of BODY_EDGES) {
+    if (p.pose[a][2] < MIN_VIS || p.pose[b][2] < MIN_VIS) continue;
+    const [ax, ay] = pt(a), [bx, by] = pt(b);
+    ctx.moveTo(ax, ay); ctx.lineTo(bx, by);
+  }
+  ctx.stroke();
+  for (let i = 0; i < 33; i++) {
+    if ((i > 0 && i < 11) || p.pose[i][2] < MIN_VIS) continue;  // face points except the nose
+    const [x, y] = pt(i);
+    ctx.beginPath(); ctx.arc(x, y, (i === 0 ? 3.5 : 2.5) * dpr, 0, 2 * Math.PI); ctx.fill();
+  }
+}
+
+// ---------- chart: people per frame ----------
+function buildChart() { S.chartBase = null; drawChart(); }
+
+function drawChart() {
+  const c = $("chart");
+  const dpr = window.devicePixelRatio || 1, w = c.clientWidth, h = c.clientHeight;
+  // Not laid out yet (e.g. the window was hidden when results arrived): the
+  // ResizeObserver below calls this again once the chart has a real size.
+  if (!S.results || c.offsetParent === null || w === 0 || h === 0) return;
+  if (c.width !== Math.round(w * dpr) || c.height !== Math.round(h * dpr)) {
+    c.width = Math.round(w * dpr); c.height = Math.round(h * dpr); S.chartBase = null;
+  }
+  const ctx = c.getContext("2d"), frames = S.results.frames, n = frames.length;
+  const pad = { l: 28 * dpr, r: 8 * dpr, t: 8 * dpr, b: 20 * dpr };
+  const pw = c.width - pad.l - pad.r, ph = c.height - pad.t - pad.b;
+  const maxY = Math.max(1, S.results.summary.max_people_in_one_frame);
+  const X = (i) => pad.l + (n > 1 ? i / (n - 1) : 0) * pw;
+  const Y = (v) => pad.t + ph - (v / maxY) * ph;
+
+  if (!S.chartBase) {  // draw the static part once, then only redraw the playhead
+    ctx.clearRect(0, 0, c.width, c.height);
+    ctx.font = `${11 * dpr}px system-ui, sans-serif`;
+    ctx.fillStyle = cssVar("--muted");
+    ctx.strokeStyle = cssVar("--line");
+    ctx.lineWidth = 1;
+    const step = Math.max(1, Math.ceil(maxY / 4));
+    for (let v = 0; v <= maxY; v += step) {
+      ctx.beginPath(); ctx.moveTo(pad.l, Y(v)); ctx.lineTo(pad.l + pw, Y(v)); ctx.stroke();
+      ctx.textAlign = "right"; ctx.textBaseline = "middle"; ctx.fillText(String(v), pad.l - 6 * dpr, Y(v));
+    }
+    ctx.textBaseline = "top";
+    for (let k = 0; k <= 4; k++) {  // end labels hug the edges so they aren't cut off
+      ctx.textAlign = k === 0 ? "left" : k === 4 ? "right" : "center";
+      const i = Math.round((n - 1) * k / 4);  // the time of the frame under the label (uneven for live)
+      ctx.fillText(fmtSec(timeAt(i)), X(i), pad.t + ph + 4 * dpr);
+    }
+
+    ctx.fillStyle = cssVar("--skip");  // frames the pre-filter skipped
+    let skipped = 0;
+    frames.forEach((f, i) => { if (!f.analyzed) { skipped++; ctx.fillRect(X(i), pad.t, Math.max(1, pw / n), ph); } });
+    $("chartNote").textContent = skipped ? "Grey bands are frames the pre-filter skipped." : "";
+
+    ctx.beginPath();
+    ctx.moveTo(X(0), Y(0));
+    frames.forEach((f, i) => { ctx.lineTo(X(i), Y(f.people.length)); });
+    ctx.lineTo(X(n - 1), Y(0));
+    ctx.closePath();
+    ctx.fillStyle = cssVar("--chart-fill"); ctx.fill();
+    ctx.beginPath();
+    frames.forEach((f, i) => { const y = Y(f.people.length); i ? ctx.lineTo(X(i), y) : ctx.moveTo(X(i), y); });
+    ctx.strokeStyle = cssVar("--chart"); ctx.lineWidth = 1.5 * dpr; ctx.stroke();
+    S.chartBase = ctx.getImageData(0, 0, c.width, c.height);
+  } else {
+    ctx.putImageData(S.chartBase, 0, 0);
+  }
+  const x = X(Math.min(S.index, n - 1));
+  ctx.strokeStyle = cssVar("--text"); ctx.lineWidth = 1.5 * dpr;
+  ctx.beginPath(); ctx.moveTo(x, pad.t); ctx.lineTo(x, pad.t + ph); ctx.stroke();
+  S.chartGeom = { padL: pad.l / dpr, pw: pw / dpr, n };
+}
+
+$("chart").addEventListener("click", (e) => {
+  if (!S.chartGeom) return;
+  const r = $("chart").getBoundingClientRect(), g = S.chartGeom;
+  const frac = Math.max(0, Math.min(1, (e.clientX - r.left - g.padL) / g.pw));
+  seekTo(Math.round(frac * (g.n - 1)));
+});
+
+// ---------- start over ----------
+document.querySelectorAll("[data-reset]").forEach((b) => b.addEventListener("click", () => {
+  clearTimeout(S.pollTimer);
+  setFbPlaying(false);
+  S.results = null; S.job = null; S.mode = "video"; S.selected = null; S.pendingSeek = null;
+  S.playerGen = (S.playerGen || 0) + 1;  // stops the old video's loops
+  $("video").pause(); $("video").removeAttribute("src"); $("video").load();
+  show("resultCard", false); show("errorCard", false); show("progressCard", false);
+  $("file").value = ""; S.file = null; $("fileInfo").textContent = ""; $("go").disabled = true;
+  $("optRecorded").value = "";
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}));
+
+// ---------- saved results (Module 12) ----------
+const fmtWhen = (iso) => (iso ? new Date(iso).toLocaleString() : "");
+function statusText(j) {
+  if (j.status === "done" && j.kind === "live") return "done (live camera)";  // no video is recorded
+  if (j.status === "done") return j.video_available ? "done" : "done (video deleted)";
+  return j.status === "error" ? "failed" : j.status;
+}
+
+async function loadSaved() {
+  try {
+    const [jobs, info] = await Promise.all([getJSON("/api/jobs?limit=25"), getJSON("/api/storage")]);
+    $("storageInfo").textContent = `${info.backend === "sqlite" ? "SQLite" : "PostgreSQL"} database · ` +
+      `${info.sessions} video${info.sessions === 1 ? "" : "s"}, ${info.detections.toLocaleString()} detections` +
+      (info.size_mb != null ? ` · ${info.size_mb} MB` : "") + ` · kept ${info.retention_days} days`;
+    const body = $("savedTable").tBodies[0];
+    body.innerHTML = "";
+    if (!jobs.length) {
+      const td = body.insertRow().insertCell();
+      td.colSpan = 6; td.className = "muted"; td.textContent = "Nothing saved yet.";
+      return;
+    }
+    for (const j of jobs) {
+      const tr = body.insertRow(), s = j.summary || {};
+      tr.dataset.id = j.job_id;
+      const secs = s.frames_read && j.video ? s.frames_read / j.video.fps : null;
+      for (const v of [fmtWhen(j.created_at), j.filename, secs ? fmtSec(secs) : "",
+                       s.unique_people ?? s.max_people_in_one_frame ?? "", statusText(j)])
+        tr.insertCell().textContent = v;
+      if (j.status === "error") tr.title = j.error || "";
+      const del = document.createElement("button");
+      del.className = "secondary"; del.textContent = "Delete"; del.style.padding = "2px 10px";
+      del.disabled = j.status === "queued" || j.status === "running";
+      del.addEventListener("click", (e) => { e.stopPropagation(); deleteSaved(j); });
+      tr.insertCell().append(del);
+      if (j.status === "done") tr.addEventListener("click", () => openSaved(j.job_id));
+      else tr.style.cursor = "default";
+    }
+  } catch {
+    $("storageInfo").textContent = "Could not load the saved results.";
+  }
+}
+
+async function openSaved(jobId, seconds = null, personId = null) {
+  let job;
+  try { job = await getJSON(`/api/jobs/${jobId}`); }
+  catch (e) { alert(e.message); return; }
+  if (job.status !== "done") {   // still running, or it failed: there are no results to show
+    alert(job.status === "error" ? "This one failed: " + (job.error || "no reason was saved.")
+                                 : "This is still being processed. It can be opened once it has finished.");
+    return;
+  }
+  clearTimeout(S.pollTimer);
+  setFbPlaying(false);
+  S.job = job;
+  S.pendingSeek = seconds;
+  show("errorCard", false); show("progressCard", false);
+  if (!(await loadResults())) return;
+  if (personId) {                // highlight the person a time search found
+    markSelected(personId, `The time search found ${personId} here`);
+    render(S.index);
+  }
+  $("resultCard").scrollIntoView({ behavior: "smooth", block: "start" });
+}
+
+async function deleteSaved(j) {
+  if (!confirm(`Delete the saved results for "${j.filename}" and its uploaded video? This cannot be undone.`)) return;
+  try {
+    await getJSON(`/api/jobs/${j.job_id}`, { method: "DELETE" });
+    delete S.uploads[j.job_id];
+    if (S.job && S.job.job_id === j.job_id) document.querySelector("#resultCard [data-reset]").click();
+  } catch (e) { alert("Delete failed. " + e.message); }
+  loadSaved();
+}
+
+// "Who was seen, and when?" -- searches every saved video by clock time
+function toLocalInput(d) {
+  const p = (n) => String(n).padStart(2, "0");
+  return `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())}T${p(d.getHours())}:${p(d.getMinutes())}:${p(d.getSeconds())}`;
+}
+$("hTo").value = toLocalInput(new Date(Date.now() + 3600 * 1000));
+$("hFrom").value = toLocalInput(new Date(Date.now() - 24 * 3600 * 1000));
+$("hGo").addEventListener("click", async () => {
+  const from = new Date($("hFrom").value), to = new Date($("hTo").value);
+  if (isNaN(from) || isNaN(to)) { $("hResult").textContent = "Please pick both times."; return; }
+  const body = $("hTable").tBodies[0];
+  let h;
+  try { h = await getJSON("/api/history?" + new URLSearchParams({ start: from.toISOString(), end: to.toISOString() })); }
+  catch (e) { body.innerHTML = ""; $("hResult").textContent = "The search failed. " + e.message; show("hTable", false); return; }
+  body.innerHTML = "";
+  // Rows without an ID are people seen with tracking off (or boxes the tracker
+  // never confirmed): they were still seen, so they are listed too.
+  const people = h.people;
+  $("hResult").textContent = people.length
+    ? `${people.length} sighting${people.length === 1 ? "" : "s"} in that window. Click one to open the video at that moment.`
+    : "Nobody was seen in that time window.";
+  for (const p of people) {
+    const tr = body.insertRow(), who = tr.insertCell(), sw = document.createElement("span");
+    sw.className = "swatch"; sw.style.background = p.person_id ? colorFor({ id: p.person_id }) : NO_ID_COLOR;
+    who.append(sw, p.person_id || `no ID (${p.detections} box${p.detections === 1 ? "" : "es"})`);
+    const where = p.source_name + (p.status && p.status !== "done" ? ` (${p.status === "error" ? "failed" : "still running"})` : "");
+    for (const v of [fmtWhen(p.first_seen), fmtWhen(p.last_seen), where]) tr.insertCell().textContent = v;
+    tr.addEventListener("click", async () => {
+      let job;
+      try { job = await getJSON(`/api/jobs/${p.job_id}`); } catch (e) { alert(e.message); return; }
+      if (job.status !== "done") return openSaved(p.job_id);  // explains why it can't be opened yet
+      openSaved(p.job_id, (new Date(p.first_seen) - new Date(job.started_at)) / 1000, p.person_id);
+    });
+  }
+  show("hTable", people.length > 0);
+});
+
+$("backupBtn").addEventListener("click", async () => {
+  $("backupNote").textContent = "Backing up…";
+  try {
+    const b = await getJSON("/api/admin/backup", { method: "POST" });
+    $("backupNote").textContent = `Saved a copy (${b.size_mb} MB): ${b.backup}`;
+  } catch (e) { $("backupNote").textContent = e.message; }
+});
+
+// ---------- live cameras (Module 1 live mode) ----------
+const BLANK = "data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7";
+const LIVE_TILES = {};  // job_id -> {tile, img, body, wanted}
+const HEALTH_TEXT = {
+  live: ["Live", "live"], connecting: ["Connecting…", "warn"], reconnecting: ["Reconnecting…", "bad"],
+  stalled: ["No new frames", "bad"], ended: ["Video ended", "warn"], stopped: ["Stopped", "warn"],
+};
+
+$("liveGo").addEventListener("click", async () => {
+  $("liveMsg").textContent = "";
+  const body = { source: $("liveSource").value.trim(), track: $("liveTrack").checked,
+                 pose: $("livePose").checked, pose_every: parseInt($("livePoseEvery").value, 10) || 2 };
+  const maxFps = parseFloat($("liveMaxFps").value);
+  if (maxFps > 0) body.target_fps = maxFps;
+  $("liveGo").disabled = true;
+  try {
+    await getJSON("/api/live/start", { method: "POST", headers: { "Content-Type": "application/json" },
+                                       body: JSON.stringify(body) });
+    pollLive();
+  } catch (e) {
+    $("liveMsg").textContent = e.message;
+  }
+  $("liveGo").disabled = false;
+});
+
+function connectStream(id) {
+  const t = LIVE_TILES[id];
+  if (t && t.wanted) t.img.src = `/api/live/${id}/stream?t=${Date.now()}`;
+}
+function disconnectStream(id) {  // a blank picture closes the stream's connection
+  const t = LIVE_TILES[id];
+  if (t) t.img.src = BLANK;
+}
+
+function liveTile(st) {
+  if (LIVE_TILES[st.job_id]) return LIVE_TILES[st.job_id];
+  const tile = document.createElement("div"), img = document.createElement("img");
+  const info = document.createElement("div"), body = document.createElement("div");
+  const stop = document.createElement("button");
+  tile.className = "live-tile"; info.className = "info";
+  img.alt = "Live picture from " + st.source;
+  stop.className = "secondary"; stop.textContent = "Stop and save"; stop.style.marginTop = "6px";
+  stop.addEventListener("click", () => stopLive(st.job_id, stop));
+  info.append(body, stop);
+  tile.append(img, info);
+  $("liveGrid").append(tile);
+  const t = LIVE_TILES[st.job_id] = { tile, img, body, wanted: true };
+  img.onerror = () => {  // stream dropped: try again while the camera is still running
+    if (t.wanted && !document.hidden) setTimeout(() => connectStream(st.job_id), 2000);
+  };
+  if (!document.hidden) connectStream(st.job_id);
+  return t;
+}
+
+function renderLiveStatus(st) {
+  const t = liveTile(st);
+  const [text, cls] = HEALTH_TEXT[st.health] || [st.health, "warn"];
+  const line1 = document.createElement("div"), badge = document.createElement("span");
+  const src = document.createElement("span");
+  badge.className = "badge " + cls; badge.textContent = text;
+  src.className = "muted"; src.textContent = "  " + st.source;
+  line1.append(badge, src);
+  const line2 = document.createElement("div");
+  line2.textContent = `${st.fps} frames/s · delay ${st.latency_ms} ms · ${people(st.people_now)} now · ` +
+    `${st.unique_people} seen in total · running ${fmtSec(st.uptime_s)}`;
+  const line3 = document.createElement("div");
+  for (const id of st.ids_now) {
+    const sw = document.createElement("span");
+    sw.className = "swatch"; sw.style.background = colorFor({ id });
+    line3.append(sw, id + "  ");
+  }
+  t.body.replaceChildren(line1, line2, line3);
+  if (st.error) {
+    const e = document.createElement("div");
+    e.className = "error"; e.textContent = st.error;
+    t.body.append(e);
+  }
+}
+
+async function stopLive(id, btn) {
+  btn.disabled = true; btn.textContent = "Saving…";
+  const t = LIVE_TILES[id];
+  t.wanted = false;
+  disconnectStream(id);
+  try { await fetch(`/api/live/${id}/stop`, { method: "POST" }); } catch {}
+  t.tile.remove();
+  delete LIVE_TILES[id];
+  loadSaved();  // the live session is now a saved result
+}
+
+let livePollTimer = null;
+async function pollLive() {
+  clearTimeout(livePollTimer);
+  try {
+    const list = await getJSON("/api/live");
+    const running = new Set(list.map((s) => s.job_id));
+    for (const id of Object.keys(LIVE_TILES)) {
+      if (!running.has(id)) {  // stopped elsewhere
+        LIVE_TILES[id].wanted = false; disconnectStream(id);
+        LIVE_TILES[id].tile.remove(); delete LIVE_TILES[id];
+      }
+    }
+    list.forEach(renderLiveStatus);
+    if (list.length) livePollTimer = setTimeout(pollLive, 1000);
+  } catch {
+    livePollTimer = setTimeout(pollLive, 3000);
+  }
+}
+// a hidden tab stops its live pictures (browsers allow only 6 connections per site)
+document.addEventListener("visibilitychange", () => {
+  for (const id of Object.keys(LIVE_TILES)) document.hidden ? disconnectStream(id) : connectStream(id);
+});
+
+// ---------- skeleton files (Module 1) ----------
+$("skelFile").addEventListener("change", () => { $("skelGo").disabled = !$("skelFile").files[0]; });
+$("skelGo").addEventListener("click", async () => {
+  const f = $("skelFile").files[0];
+  $("skelMsg").textContent = "";
+  $("skelGo").disabled = true;
+  try {
+    const j = await getJSON("/api/skeletons?" + new URLSearchParams({ filename: f.name }),
+                            { method: "POST", headers: { "Content-Type": "application/octet-stream" }, body: f });
+    $("skelFile").value = "";
+    await openSaved(j.job_id);
+  } catch (e) {
+    $("skelMsg").textContent = e.message;
+  }
+  $("skelGo").disabled = !$("skelFile").files[0];
+});
+
+// ---------- sensor recordings (Module 1) ----------
+const SENSOR_NAMES = { acc: "acceleration", lin: "linear acc.", grav: "gravity", gyro: "gyroscope", mag: "magnetometer" };
+const offsetMin = -new Date().getTimezoneOffset();
+$("sensTz").textContent = `Phone clock times are read as your computer's time zone (UTC${offsetMin >= 0 ? "+" : "−"}` +
+  `${Math.floor(Math.abs(offsetMin) / 60)}${Math.abs(offsetMin) % 60 ? ":" + String(Math.abs(offsetMin) % 60).padStart(2, "0") : ""}).`;
+$("sensFile").addEventListener("change", () => { $("sensGo").disabled = !$("sensFile").files[0]; });
+
+$("sensGo").addEventListener("click", async () => {
+  const f = $("sensFile").files[0];
+  $("sensMsg").textContent = "";
+  $("sensGo").disabled = true; $("sensGo").textContent = "Reading…";
+  try {
+    const params = new URLSearchParams({ filename: f.name, utc_offset_minutes: String(offsetMin),
+                                         rate_hz: String(parseFloat($("sensRate").value) || 20) });
+    const j = await getJSON("/api/sensors?" + params, { method: "POST",
+      headers: { "Content-Type": "application/octet-stream" }, body: f });
+    $("sensFile").value = "";
+    await showSensor(j.recordings[0].rec_id, j.recordings.length);
+    loadSensors();
+  } catch (e) {
+    $("sensMsg").textContent = e.message;
+  }
+  $("sensGo").textContent = "Upload"; $("sensGo").disabled = !$("sensFile").files[0];
+});
+
+async function showSensor(recId, nRecordings = 1) {
+  let rec;
+  try { rec = await getJSON(`/api/sensors/${recId}`); }
+  catch (e) { $("sensMsg").textContent = e.message; return; }
+  const box = $("sensResult");
+  box.replaceChildren();
+  const h = document.createElement("h3");
+  h.textContent = `${rec.name} — ${rec.format}` + (nRecordings > 1 ? ` (1 of ${nRecordings} recordings in this file)` : "");
+  const dl = document.createElement("dl");
+  const rows = [
+    ["Started", rec.start_known ? fmtWhen(rec.started_at) : "not known from the file (upload time used)"],
+    ["Length", `${fmtSec(rec.data_seconds ?? rec.duration_s)} of data · ${rec.samples.toLocaleString()} samples at ` +
+      `${rec.rate_hz} per second` + (rec.segments.length > 1 ? ` (spread over ${fmtSec(rec.duration_s)})` : "")],
+    ["Sensors", Object.entries(rec.channels).map(([ch, c]) =>
+      `${SENSOR_NAMES[ch] || ch} (recorded ~${c.raw_rate_hz}/s, ${Math.round(100 * c.coverage)}% covered)`).join(" · ")],
+  ];
+  if (rec.labels) rows.push(["Labels in the file", rec.labels.join(", ")]);
+  if (rec.segments.length > 1) rows.push(["Pieces", `${rec.segments.length} (split at gaps longer than 1 s)`]);
+  for (const [k, v] of rows) {
+    const dt = document.createElement("dt"), dd = document.createElement("dd");
+    dt.textContent = k; dd.textContent = v; dl.append(dt, dd);
+  }
+  box.append(h, dl);
+  for (const w of rec.warnings || []) {
+    const p = document.createElement("p"); p.className = "muted"; p.textContent = "⚠ " + w; box.append(p);
+  }
+  let data;
+  try { data = await getJSON(`/api/sensors/${recId}/samples?max_points=1500`); }
+  catch (e) { const p = document.createElement("p"); p.className = "error"; p.textContent = e.message; box.append(p); return; }
+  const ch = ["acc", "lin", "gyro", "grav", "mag"].find((c) => data.samples.some((s) => s[c]));
+  const c = document.createElement("canvas");
+  c.style.width = "100%"; c.style.height = "170px"; c.style.display = "block";
+  const cap = document.createElement("p"); cap.className = "muted";
+  cap.textContent = `${SENSOR_NAMES[ch]} x / y / z over time` + (data.count < rec.samples ? ` (every ${Math.ceil(rec.samples / data.count)}th sample shown)` : "");
+  box.append(c, cap);
+  drawSensorChart(c, data.samples, ch);
+}
+
+function drawSensorChart(c, samples, ch) {
+  const dpr = window.devicePixelRatio || 1, w = c.clientWidth, h = c.clientHeight;
+  c.width = Math.round(w * dpr); c.height = Math.round(h * dpr);
+  const ctx = c.getContext("2d"), pts = samples.filter((s) => s[ch]);
+  if (!pts.length || !w) return;
+  const pad = { l: 34 * dpr, r: 8 * dpr, t: 8 * dpr, b: 20 * dpr };
+  const pw = c.width - pad.l - pad.r, ph = c.height - pad.t - pad.b;
+  const t0 = pts[0].t, t1 = pts[pts.length - 1].t || 1;
+  const vals = pts.flatMap((s) => s[ch]);
+  const lo = Math.min(...vals), hi = Math.max(...vals), span = hi - lo || 1;
+  const X = (t) => pad.l + ((t - t0) / ((t1 - t0) || 1)) * pw, Y = (v) => pad.t + ph - ((v - lo) / span) * ph;
+  ctx.font = `${11 * dpr}px system-ui, sans-serif`; ctx.fillStyle = cssVar("--muted");
+  ctx.textAlign = "right"; ctx.textBaseline = "middle";
+  for (const v of [lo, (lo + hi) / 2, hi]) ctx.fillText(v.toFixed(1), pad.l - 5 * dpr, Y(v));
+  ctx.textAlign = "center"; ctx.textBaseline = "top";
+  ctx.fillText(fmtSec(t0), pad.l + 12 * dpr, pad.t + ph + 4 * dpr);
+  ctx.fillText(fmtSec(t1), pad.l + pw - 14 * dpr, pad.t + ph + 4 * dpr);
+  ["#ff4d4d", "#7dff4d", "#4dd2ff"].forEach((color, k) => {  // x red, y green, z blue
+    ctx.beginPath(); ctx.strokeStyle = color; ctx.lineWidth = 1.2 * dpr;
+    let prev = null;
+    for (const s of pts) {
+      const x = X(s.t), y = Y(s[ch][k]);
+      if (prev && s.t - prev > 1.5) ctx.moveTo(x, y); else if (prev === null) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+      prev = s.t;
+    }
+    ctx.stroke();
+  });
+}
+
+async function loadSensors() {
+  try {
+    const list = await getJSON("/api/sensors?limit=25");
+    const body = $("sensTable").tBodies[0];
+    body.innerHTML = "";
+    if (!list.length) {
+      const td = body.insertRow().insertCell();
+      td.colSpan = 6; td.className = "muted"; td.textContent = "No sensor recordings yet.";
+      return;
+    }
+    for (const r of list) {
+      const tr = body.insertRow();
+      for (const v of [r.start_known ? fmtWhen(r.started_at) : "(" + fmtWhen(r.created_at) + ")", r.name, r.format,
+                       fmtSec(r.data_seconds ?? r.duration_s), Object.keys(r.channels).map((c) => SENSOR_NAMES[c] || c).join(", ")])
+        tr.insertCell().textContent = v;
+      const del = document.createElement("button");
+      del.className = "secondary"; del.textContent = "Delete"; del.style.padding = "2px 10px";
+      del.addEventListener("click", async (e) => {
+        e.stopPropagation();
+        if (!confirm(`Delete the sensor recording "${r.name}"?`)) return;
+        try { await getJSON(`/api/sensors/${r.rec_id}`, { method: "DELETE" }); }
+        catch (e) { alert("Delete failed. " + e.message); }
+        $("sensResult").replaceChildren();
+        loadSensors();
+      });
+      tr.insertCell().append(del);
+      tr.addEventListener("click", () => showSensor(r.rec_id));
+    }
+  } catch {}
+}
+
+checkHealth();
+loadSaved();
+loadSensors();
+pollLive();  // cameras already running (e.g. after reloading the page)
+if (location.hash.startsWith("#job=")) openSaved(decodeURIComponent(location.hash.slice(5)));  // link from the Live Camera page
+</script>
+<script src="/assets/app.js"></script>
+</body>
+</html>

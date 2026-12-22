@@ -1,0 +1,30 @@
+# Tested with Python 3.11.9 on Windows 11.
+# Install PyTorch with CUDA first:
+#   python -m pip install torch==2.5.1 torchvision==0.20.1 --index-url https://download.pytorch.org/whl/cu121
+
+# web server and storage
+fastapi==0.141.1
+uvicorn==0.54.0
+SQLAlchemy==2.1.0
+psycopg2-binary==2.9.13
+
+# video pipeline
+ultralytics==8.4.163
+deep-sort-realtime==1.3.2
+mediapipe==1.0.1
+opencv-python==5.0.0.93
+opencv-contrib-python==5.0.0.93
+numpy==2.4.6
+scipy==1.17.1
+setuptools==65.5.0
+
+# sensor activity recognition
+pandas==3.0.6
+scikit-learn==1.9.1
+scikit-image==0.26.0
+xgboost==3.2.0
+tslearn==0.9.0
+
+# tests and evaluation scripts
+requests==2.34.2
+matplotlib==3.11.2

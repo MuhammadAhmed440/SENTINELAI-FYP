@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Live Sensor · SENTINELAI</title>
+<link rel="stylesheet" href="/assets/theme.css">
+<style>
+  .now { text-align: center; padding: 26px 18px; position: relative; overflow: hidden; }
+  .now .big { font-size: 84px; line-height: 1; filter: drop-shadow(0 8px 20px rgba(0,0,0,.35)); transition: transform .3s; }
+  .now .name { font-size: 34px; font-weight: 800; margin-top: 10px; letter-spacing: -.02em; }
+  .now .glow { position: absolute; inset: -40%; opacity: .22; filter: blur(60px); transition: background .5s; z-index: -1; }
+  .pb { display: grid; grid-template-columns: 130px 1fr 52px; gap: 10px; align-items: center; margin: 7px 0; font-size: 14px; }
+  .pb .t { height: 14px; border-radius: 8px; background: var(--grid); overflow: hidden; }
+  .pb .t > div { height: 100%; border-radius: 8px; transition: width .35s ease; width: 0; }
+  .live-dot { width: 10px; height: 10px; border-radius: 50%; background: var(--err); box-shadow: 0 0 0 0 rgba(244, 63, 94, .6); animation: pulse 1.4s infinite; display: inline-block; }
+  @keyframes pulse { 70% { box-shadow: 0 0 0 10px rgba(244, 63, 94, 0); } 100% { box-shadow: 0 0 0 0 rgba(244, 63, 94, 0); } }
+  #log li { padding: 6px 0; border-bottom: 1px solid var(--line); list-style: none; display: flex; gap: 10px; align-items: center; }
+  #log { padding: 0; margin: 0; max-height: 300px; overflow: auto; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1><span class="grad-text">Live Sensor Stream</span></h1>
+  <div class="muted" style="margin-bottom:18px">Connect your own phone for live recognition, or play back a recorded .txt as if a phone were sending it now. Every second the newest 10 s window goes through the full pipeline (filter → MKF → features → AFF → HFIA → Soft-DTW → XGBoost) and is classified.</div>
+
+  <div class="card">
+    <div class="row">
+      <label class="field"><b>Data source</b><select id="src" style="min-width:280px"></select></label>
+      <label class="field" id="fileWrap" style="display:none"><b>Your .txt file</b><input type="file" id="file" accept=".txt,.csv"></label>
+      <label class="field" id="phoneWrap" style="display:none"><b>Phone address (shown in Phyphox)</b><input id="phoneUrl" placeholder="http://192.168.1.5:8080" style="min-width:250px"></label>
+      <label class="field" id="speedWrap"><b>Playback speed</b><select id="speed"><option value="1">1× real time</option><option value="2">2×</option><option value="5" selected>5×</option><option value="10">10×</option><option value="20">20×</option><option value="50">50×</option></select></label>
+      <span class="spacer"></span>
+      <button class="btn" id="start">▶ Start stream</button><button class="btn ghost" id="stop" disabled>■ Stop</button>
+    </div>
+    <div id="phoneHelp" class="notice info" style="display:none;margin-top:12px">📱 <b>Live from your phone:</b>
+      1) install the free <b>Phyphox</b> app · 2) open <b>"Acceleration (with g)"</b> · 3) menu ⋮ → <b>Allow remote access</b> ·
+      4) type the address it shows above (phone and laptop on the <b>same Wi-Fi</b>) · 5) put the phone in your <b>front trouser pocket</b>, as in the training data.
+      The first activity appears after 10 s, then every second.</div>
+    <div id="msg" style="margin-top:10px"></div>
+  </div>
+
+  <div class="grid g3" style="margin-top:16px">
+    <div class="card now"><div class="glow" id="glow"></div>
+      <div class="row" style="justify-content:center;gap:8px" id="status"><span class="muted">Waiting to start</span></div>
+      <div class="big" id="icon">📡</div><div class="name" id="name">—</div>
+      <div class="muted" id="conf">confidence —</div><div id="truth" style="margin-top:8px"></div>
+    </div>
+    <div class="card"><div class="chart-title">Class probabilities (XGBoost)</div><div id="probs"></div></div>
+    <div class="card"><div class="chart-title">Stream statistics</div><div id="stats"></div></div>
+  </div>
+  <div class="card"><div class="chart-title">Accelerometer: last 10 seconds</div><div id="sig"></div></div>
+  <div class="card"><div class="chart-title">Activity timeline</div><div id="tl"><span class="muted small">Starts after the first 10 s window.</span></div></div>
+  <div class="grid g2" style="margin-top:16px">
+    <div class="card"><div class="chart-title">Time per activity</div><div id="dist"></div></div>
+    <div class="card"><div class="chart-title">Activity change log</div><ul id="log"></ul></div>
+  </div>
+</div>
+<script src="/assets/app.js"></script>
+<script>
+const { api, $, esc, pct, pill, ACT, COLORS, ICONS, fmtTime } = SX;
+let es = null, sid = null, meta = null, st = null, raf = 0;
+
+function reset() {
+  st = { sig: { x: [], y: [], z: [] }, t: 0, preds: [], truths: [], secs: {}, log: [], ok: 0, judged: 0, lat: [], last: null };
+  $("#probs").innerHTML = ACT.map((a, i) => `<div class="pb"><span>${ICONS[a]} ${a}</span><div class="t"><div id="p${i}" style="background:${COLORS[a]}"></div></div><b id="pv${i}">0%</b></div>`).join("");
+  $("#log").innerHTML = ""; $("#tl").innerHTML = `<span class="muted small">Buffering the first window…</span>`;
+}
+
+async function sources() {
+  const q = new URLSearchParams(location.search).get("sid");
+  let opts = q ? [`<option value="sid:${esc(q)}">The file from the Sensor Pipeline page</option>`] : [];
+  try { (await api("/api/har/samples")).forEach((s) => opts.push(`<option value="sample:${esc(s.name)}">Demo: ${esc(s.name)}</option>`)); } catch (e) { $("#msg").innerHTML = `<div class="notice err">${esc(e.message)}</div>`; }
+  opts.push(`<option value="file">Upload my own .txt…</option>`, `<option value="phone">📱 My phone, live (Phyphox app)</option>`);
+  $("#src").innerHTML = opts.join("");
+  $("#phoneUrl").value = SX.store("sx-phone-url") || "";
+  $("#src").onchange = () => {
+    const v = $("#src").value;
+    $("#fileWrap").style.display = v === "file" ? "" : "none";
+    $("#phoneWrap").style.display = $("#phoneHelp").style.display = v === "phone" ? "" : "none";
+    $("#speedWrap").style.display = v === "phone" ? "none" : "";
+  };
+}
+
+function startPhone() {
+  const url = $("#phoneUrl").value.trim();
+  if (!url) { $("#msg").innerHTML = `<div class="notice err">Type the address Phyphox shows, e.g. http://192.168.1.5:8080</div>`; $("#start").disabled = false; return; }
+  SX.store("sx-phone-url", url);
+  $("#status").innerHTML = `<span class="muted">Connecting to the phone…</span>`;
+  es = new EventSource(`/api/har/phone/stream?url=${encodeURIComponent(url)}`);
+  es.addEventListener("meta", (e) => { meta = JSON.parse(e.data); $("#msg").innerHTML = ""; $("#status").innerHTML = `<span class="live-dot"></span><b>LIVE</b><span class="muted">phone · real time</span>`; });
+  es.addEventListener("status", (e) => { $("#msg").innerHTML = `<div class="notice">${esc(JSON.parse(e.data).message)}</div>`; });
+  es.addEventListener("fail", (e) => { $("#msg").innerHTML = `<div class="notice err">${esc(JSON.parse(e.data).message)}</div>`; finish("Stopped"); });
+  es.onmessage = (e) => { $("#msg").innerHTML = ""; onData(JSON.parse(e.data)); };
+  es.onerror = () => { if (es) finish("Connection closed"); };
+  $("#stop").disabled = false;
+}
+
+async function getSid() {
+  const v = $("#src").value;
+  if (v.startsWith("sid:")) { try { await api(`/api/har/sessions/${v.slice(4)}`); return v.slice(4); } catch (e) { throw new Error("That pipeline session expired; choose a file again."); } }
+  if (v.startsWith("sample:")) return (await api(`/api/har/sessions?sample=${encodeURIComponent(v.slice(7))}`, { method: "POST" })).id;
+  const f = $("#file").files[0];
+  if (!f) throw new Error("Choose a .txt file first.");
+  return (await api(`/api/har/sessions?name=${encodeURIComponent(f.name)}`, { method: "POST", body: f })).id;
+}
+
+async function start() {
+  stop(); reset();
+  $("#start").disabled = true; $("#msg").innerHTML = `<div class="notice info">Preparing…</div>`;
+  if ($("#src").value === "phone") return startPhone();
+  try { sid = await getSid(); } catch (e) { $("#msg").innerHTML = `<div class="notice err">${esc(e.message)}</div>`; $("#start").disabled = false; return; }
+  $("#msg").innerHTML = "";
+  es = new EventSource(`/api/har/sessions/${sid}/stream?speed=${$("#speed").value}`);
+  es.addEventListener("meta", (e) => { meta = JSON.parse(e.data); $("#status").innerHTML = `<span class="live-dot"></span><b>LIVE</b><span class="muted">${esc(meta.name)} · ${meta.speed}×</span>`; });
+  es.onmessage = (e) => onData(JSON.parse(e.data));
+  es.addEventListener("end", () => { finish("Stream finished"); });
+  es.onerror = () => { if (es) finish("Stream ended"); };
+  $("#stop").disabled = false;
+}
+function stop() { if (es) { es.close(); es = null; } $("#stop").disabled = true; $("#start").disabled = false; }
+function finish(text) { stop(); $("#status").innerHTML = `<span class="badge ok">✓ ${text}</span>`; draw(); }
+
+function onData(d) {
+  const keep = Math.round(10 * meta.fs / 2);
+  d.samples.forEach(([x, y, z]) => { st.sig.x.push(x); st.sig.y.push(y); st.sig.z.push(z); });
+  for (const k of "xyz") if (st.sig[k].length > keep) st.sig[k].splice(0, st.sig[k].length - keep);
+  st.t = d.t;
+  if (d.buffering !== undefined) { $("#name").textContent = "Collecting…"; $("#conf").textContent = `first 10 s window ${Math.round(d.buffering * 100)}%`; }
+  if (d.raw_hz) st.rawHz = d.raw_hz;
+  if (d.code !== undefined) {
+    const a = ACT[d.code], prevT = st.preds.length ? st.preds.at(-1).end : d.t - meta.hop / meta.fs;
+    const p = st.preds.at(-1);
+    if (p && p.code === d.code) { p.end = d.t; p.conf = (p.conf + d.proba[d.code]) / 2; } else st.preds.push({ start: prevT, end: d.t, code: d.code, conf: d.proba[d.code] });
+    st.secs[a] = (st.secs[a] || 0) + meta.hop / meta.fs;
+    st.lat.push(d.latency_ms);
+    if (st.last !== d.code) { st.log.unshift({ t: d.t, a }); st.last = d.code; }
+    $("#icon").textContent = ICONS[a]; $("#name").textContent = a; $("#name").style.color = COLORS[a];
+    $("#glow").style.background = `radial-gradient(circle, ${COLORS[a]}, transparent 60%)`;
+    $("#conf").textContent = `confidence ${pct(d.proba[d.code])}`;
+    d.proba.forEach((p, i) => { $("#p" + i).style.width = p * 100 + "%"; $("#pv" + i).textContent = pct(p, 0); });
+    if (d.truth !== undefined && d.truth >= 0) {
+      const tp = st.truths.at(-1);
+      if (tp && tp.code === d.truth) tp.end = d.t; else st.truths.push({ start: prevT, end: d.t, code: d.truth });
+      st.judged++; if (d.truth === d.code) st.ok++;
+      $("#truth").innerHTML = `${d.truth === d.code ? "✅" : "❌"} ground truth: ${pill(ACT[d.truth])}`;
+    }
+  }
+  if (!raf) raf = setTimeout(draw, 80);   // ~12 redraws/s; a timer also keeps drawing when the tab is in the background
+}
+
+function draw() {
+  raf = 0;
+  if (!st || !meta) return;
+  const dx = 2 / meta.fs, x0 = st.t - st.sig.x.length * dx;
+  if (st.sig.x.length > 1) SX.line("#sig", { height: 200, x0, dx, xLabel: "stream time (s)", yLabel: "m/s²", series: [
+    { name: "X", color: "#f43f5e", data: st.sig.x }, { name: "Y", color: "#22c55e", data: st.sig.y }, { name: "Z", color: "#3b82f6", data: st.sig.z }] });
+  if (st.preds.length) {
+    const rows = [{ label: "Predicted", items: st.preds }];
+    if (st.truths.length) rows.push({ label: "Truth", items: st.truths });
+    SX.timeline("#tl", { rows, total: meta.n ? Math.max(meta.n / meta.fs, st.t) : Math.max(30, st.t) });
+    SX.bars("#dist", { labels: ACT, values: ACT.map((a) => st.secs[a] || 0), colors: ACT.map((a) => COLORS[a]), fmt: (v) => fmtTime(v) });
+    $("#log").innerHTML = st.log.slice(0, 60).map((l) => `<li><span class="muted" style="width:60px">${fmtTime(l.t)}</span>${pill(l.a)}</li>`).join("");
+  }
+  const lat = st.lat.length ? st.lat.reduce((a, b) => a + b) / st.lat.length : 0;
+  $("#stats").innerHTML = SXK([["Stream time", fmtTime(st.t)], meta.n ? ["Progress", pct(Math.min(1, st.t / (meta.n / meta.fs)), 0)] : ["Phone rate", st.rawHz ? st.rawHz + " Hz → 20 Hz" : "—"],
+    ["Decisions", st.lat.length], ["Pipeline latency", lat ? lat.toFixed(0) + " ms" : "—"],
+    ["Live accuracy", st.judged ? pct(st.ok / st.judged) : "—"], ["Activity changes", Math.max(0, st.log.length - 1)]]);
+}
+function SXK(items) { return `<div class="grid g2">${items.map(([l, v]) => `<div class="kpi"><div class="l">${l}</div><div class="v" style="font-size:21px">${v}</div></div>`).join("")}</div>`; }
+
+$("#start").onclick = start; $("#stop").onclick = () => finish("Stopped");
+reset(); sources();
+</script>
+</body>
+</html>

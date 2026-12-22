@@ -1,0 +1,91 @@
+{
+  "args": {
+    "clip": "CHAD_Videos\\1_001_0.mp4",
+    "n_frames": 150,
+    "variants": [
+      "n",
+      "s",
+      "m",
+      "l",
+      "x"
+    ],
+    "streams": 4,
+    "source_fps": 30.0,
+    "block1_flagged_fraction": 0.3096,
+    "batch_size": null,
+    "out": "deliverables\\block2_benchmark_results.json"
+  },
+  "demand_fps": 37.152,
+  "results": [
+    {
+      "variant": "yolov8n",
+      "device": "NVIDIA GeForce RTX 3060 Laptop GPU",
+      "n_frames": 150,
+      "fps_sequential": 69.2,
+      "fps_batched": 170.1,
+      "batch_size": 4,
+      "avg_person_detections_per_frame": 0.41,
+      "demand_fps": 37.2,
+      "margin_sequential": 1.86,
+      "margin_batched": 4.58,
+      "clears_avg_demand_sequential": true,
+      "clears_avg_demand_batched": true
+    },
+    {
+      "variant": "yolov8s",
+      "device": "NVIDIA GeForce RTX 3060 Laptop GPU",
+      "n_frames": 150,
+      "fps_sequential": 68.4,
+      "fps_batched": 146.4,
+      "batch_size": 4,
+      "avg_person_detections_per_frame": 0.42,
+      "demand_fps": 37.2,
+      "margin_sequential": 1.84,
+      "margin_batched": 3.94,
+      "clears_avg_demand_sequential": true,
+      "clears_avg_demand_batched": true
+    },
+    {
+      "variant": "yolov8m",
+      "device": "NVIDIA GeForce RTX 3060 Laptop GPU",
+      "n_frames": 150,
+      "fps_sequential": 60.2,
+      "fps_batched": 83.5,
+      "batch_size": 4,
+      "avg_person_detections_per_frame": 0.41,
+      "demand_fps": 37.2,
+      "margin_sequential": 1.62,
+      "margin_batched": 2.25,
+      "clears_avg_demand_sequential": true,
+      "clears_avg_demand_batched": true
+    },
+    {
+      "variant": "yolov8l",
+      "device": "NVIDIA GeForce RTX 3060 Laptop GPU",
+      "n_frames": 150,
+      "fps_sequential": 49.0,
+      "fps_batched": 58.1,
+      "batch_size": 4,
+      "avg_person_detections_per_frame": 0.43,
+      "demand_fps": 37.2,
+      "margin_sequential": 1.32,
+      "margin_batched": 1.56,
+      "clears_avg_demand_sequential": true,
+      "clears_avg_demand_batched": true
+    },
+    {
+      "variant": "yolov8x",
+      "device": "NVIDIA GeForce RTX 3060 Laptop GPU",
+      "n_frames": 150,
+      "fps_sequential": 33.4,
+      "fps_batched": 37.5,
+      "batch_size": 4,
+      "avg_person_detections_per_frame": 0.44,
+      "demand_fps": 37.2,
+      "margin_sequential": 0.9,
+      "margin_batched": 1.01,
+      "clears_avg_demand_sequential": false,
+      "clears_avg_demand_batched": true
+    }
+  ]
+}

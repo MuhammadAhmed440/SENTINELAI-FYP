@@ -1,0 +1,25 @@
+# Python
+.venv/
+__pycache__/
+*.pyc
+
+# Saved sessions, uploads and backups stay on the computer
+3_App/sentinel_runtime/data/
+3_App/sentinel_runtime/uploads/
+
+# Model weights and datasets that are downloaded separately
+*.pt
+3_App/CHAD_Videos/
+3_App/CHAD_Meta/
+3_App/Updated_HARS/
+2_Demo_Files/Videos/*
+!2_Demo_Files/Videos/README.md
+
+# Test output
+3_App/sentinel_runtime/tests/data/
+3_App/sentinel_runtime/tests/results/
+3_App/sentinel_runtime/tests/step*_frames/
+3_App/sentinel_runtime/tests/step1_report.json
+3_App/deliverables/final_eval_raw/
+3_App/deliverables/*.log
+3_App/deliverables/*_log.txt

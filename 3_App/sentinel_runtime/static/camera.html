@@ -1,0 +1,339 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Live Camera · SENTINELAI</title>
+<link rel="stylesheet" href="/assets/theme.css">
+<style>
+  :root { --bg: #0b1020; --bg2: #0f1730; --card: rgba(20, 28, 52, .78); --line: rgba(148, 163, 184, .16);
+          --text: #e6ebf5; --muted: #94a3b8; --accent: #22d3ee; --ok: #22c55e; --warn: #f59e0b; --err: #f43f5e;
+          --grad: linear-gradient(135deg, #22d3ee 0%, #6366f1 55%, #a855f7 100%); }
+  :root[data-theme="light"] { --bg: #f4f6fb; --bg2: #e9eef8; --card: rgba(255, 255, 255, .92); --line: rgba(15, 23, 42, .1);
+          --text: #0f172a; --muted: #5b6478; --accent: #0891b2; }
+  body { background: var(--bg); color: var(--text); font: 15px/1.5 "Segoe UI", system-ui, sans-serif; margin: 0; }
+  .wrap { max-width: 1320px; margin: 0 auto; padding: 18px 16px 50px; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 18px; min-width: 0; }
+  h1 { margin: 6px 0 4px; font-size: clamp(24px, 3.4vw, 36px); }
+  h2 { font-size: 18px; margin: 0 0 10px; }
+  .muted { color: var(--muted); } .small { font-size: 13px; }
+  .row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+  .btn { display: inline-flex; align-items: center; gap: 6px; border: 0; cursor: pointer; font: inherit; font-weight: 600;
+         padding: 9px 16px; border-radius: 12px; color: #fff; background: var(--grad); }
+  .btn.ghost { background: transparent; color: var(--text); border: 1px solid var(--line); }
+  .btn.stop { background: #e11d48; }
+  .btn:disabled { opacity: .45; cursor: not-allowed; }
+  select, input[type=text] { font: inherit; padding: 8px 10px; border-radius: 10px; border: 1px solid var(--line);
+         background: var(--bg2); color: var(--text); min-width: 0; }
+  .layout { display: grid; grid-template-columns: minmax(0, 1.65fr) minmax(0, 1fr); gap: 16px; margin-top: 16px; }
+  @media (max-width: 980px) { .layout { grid-template-columns: 1fr; } }
+  .screen { position: relative; background: #05070d; border-radius: 12px; overflow: hidden; aspect-ratio: 16 / 9;
+            display: grid; place-items: center; }
+  .screen img { width: 100%; height: 100%; object-fit: contain; display: block; }
+  [hidden] { display: none !important; }
+  .screen .ph { color: var(--muted); text-align: center; padding: 20px; }
+  .badge { position: absolute; top: 10px; left: 10px; padding: 3px 10px; border-radius: 999px; font-size: 12px;
+           font-weight: 700; background: rgba(0, 0, 0, .6); color: #fff; }
+  .badge.live { background: #e11d48; }
+  .kpis { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin-top: 12px; }
+  @media (max-width: 640px) { .kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  .kpi { background: var(--bg2); border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px; }
+  .kpi .l { font-size: 11.5px; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); }
+  .kpi .v { font-size: 22px; font-weight: 700; }
+  table { width: 100%; border-collapse: collapse; font-size: 14px; }
+  th, td { text-align: left; padding: 6px 5px; border-bottom: 1px solid var(--line); white-space: nowrap; }
+  td .small { display: block; }
+  th { font-size: 12px; color: var(--muted); font-weight: 600; text-transform: uppercase; letter-spacing: .04em; }
+  .chip { display: inline-block; width: 11px; height: 11px; border-radius: 3px; margin-right: 6px; vertical-align: -1px; }
+  .out td { opacity: .45; }
+  .arrow { font-size: 18px; line-height: 1; }
+  #map { width: 100%; background: var(--bg2); border-radius: 12px; border: 1px solid var(--line); display: block; }
+  .msg { min-height: 1.4em; }
+  .msg.err { color: var(--err); }
+  .help { margin-top: 16px; }
+  .help li { margin: 4px 0; }
+  .ownnav { display: flex; gap: 14px; padding: 10px 16px; border-bottom: 1px solid var(--line); }
+  .ownnav a { color: var(--accent); text-decoration: none; font-weight: 600; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Live Camera · Detection, Tracking &amp; Movement</h1>
+  <p class="muted" style="margin:0">Modules 1–4 on a live camera: YOLOv8 finds every person, DeepSORT keeps their ID,
+    MediaPipe finds their body points, and their <b>movement</b> is followed over time: path, direction, speed and distance.</p>
+
+  <section class="card" style="margin-top:14px">
+    <div class="row">
+      <select id="src" style="flex:1;min-width:240px" aria-label="Camera">
+        <option value="">Press “Find cameras” first…</option>
+      </select>
+      <button class="btn ghost" id="find">🔍 Find cameras</button>
+      <label class="small"><input type="checkbox" id="pose" checked> Body points</label>
+      <button class="btn" id="start">▶ Start live camera</button>
+      <button class="btn stop" id="stop" disabled>■ Stop and save</button>
+    </div>
+    <details style="margin-top:10px">
+      <summary class="small muted" style="cursor:pointer">Other sources: phone camera, IP camera, or a video played as a camera</summary>
+      <div class="row" style="margin-top:8px">
+        <input type="text" id="url" style="flex:1;min-width:260px"
+               placeholder="http://192.168.1.5:8080/video  ·  rtsp://user:pass@camera/stream  ·  or a video file path">
+        <button class="btn ghost" id="useUrl">Use this address</button>
+      </div>
+      <p class="small muted" style="margin:8px 0 0">Phone as a camera: install <b>IP Webcam</b> (Android), start its server,
+        and type the address it shows followed by <code>/video</code>. Apps like Camo or DroidCam instead appear in the list
+        above as an extra camera. The laptop and phone must be on the same Wi-Fi.</p>
+      <div id="demos" class="small" style="margin-top:8px"></div>
+    </details>
+    <p class="msg small" id="msg"></p>
+  </section>
+
+  <div class="layout">
+    <section class="card">
+      <div class="screen" id="screen">
+        <div class="ph" id="ph">No camera running.<br>Choose a camera and press <b>Start live camera</b>.</div>
+        <img id="feed" alt="Live camera with people, IDs, body points and movement trails" hidden>
+        <span class="badge" id="badge" hidden>●</span>
+      </div>
+      <div class="kpis">
+        <div class="kpi"><div class="l">Frames / second <span title="green = meets the proposal's 15 fps target">(target 15)</span></div><div class="v" id="kFps">–</div></div>
+        <div class="kpi"><div class="l">Delay</div><div class="v" id="kLat">–</div></div>
+        <div class="kpi"><div class="l">People now</div><div class="v" id="kNow">–</div></div>
+        <div class="kpi"><div class="l">People seen</div><div class="v" id="kSeen">–</div></div>
+      </div>
+      <p class="small muted" id="health" style="margin:10px 0 0;overflow-wrap:anywhere"></p>
+      <h2 style="margin-top:16px">Movement map</h2>
+      <svg id="map" viewBox="0 0 1000 562" preserveAspectRatio="xMidYMid meet" role="img"
+           aria-label="Paths walked by each person, seen from the camera"></svg>
+      <p class="small muted" style="margin:6px 0 0" id="mapNote">Each line is where that person's feet have been
+        (camera view), zoomed to the area people walked in. The dot is where they are now; faded = left the view.</p>
+    </section>
+
+    <section class="card">
+      <h2>Movement of each person</h2>
+      <div style="overflow-x:auto">
+        <table>
+          <thead><tr><th>ID</th><th>Now</th><th>Speed</th><th>Way</th><th>Walked</th><th>Time</th></tr></thead>
+          <tbody id="people"><tr><td colspan="6" class="muted">Nobody yet.</td></tr></tbody>
+        </table>
+      </div>
+      <p class="small muted" id="morePeople" style="margin:8px 0 0"></p>
+    </section>
+  </div>
+
+  <section class="card help">
+    <h2>How movement is measured</h2>
+    <ul class="small muted" style="margin:0;padding-left:18px">
+      <li><b>Position</b>: the middle of the bottom edge of the person's box, i.e. where their feet are, smoothed with a One Euro filter (strong smoothing when still, almost none when moving, so the trail doesn't lag).</li>
+      <li><b>Metres</b> are estimated without calibrating the camera: a standing adult's box is taken as 1.70 m tall,
+        which gives metres per pixel at that person's own distance from the camera. Least accurate when walking straight
+        towards or away from the camera.</li>
+      <li><b>Speed</b> is the distance covered over the last second; below 0.25 m/s counts as standing, above 2.5 m/s as running.</li>
+      <li>Everything seen is saved when you press <b>Stop and save</b>, and can be opened again under Video Analysis → Saved results.</li>
+    </ul>
+  </section>
+</div>
+
+<script>
+const COLORS = ["#ff4d4d", "#4dd2ff", "#ffd24d", "#7dff4d", "#ff4df0", "#ff9f40", "#4d7dff", "#b84dff", "#4dffb8",
+                "#ff7db8", "#c8ff4d", "#ffffff"];   // same order as video_pipeline.ID_COLORS_HEX
+const $ = (id) => document.getElementById(id);
+const S = { job: null, timer: null, retry: null };
+const colorFor = (id) => COLORS[(parseInt(id.slice(1), 10) - 1) % COLORS.length];
+const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+
+async function api(path, opts) {
+  const r = await fetch(path, opts);
+  let body = null;
+  try { body = await r.json(); } catch (e) { /* no JSON */ }
+  if (!r.ok) throw new Error((body && body.detail) || `${r.status} ${r.statusText}`);
+  return body;
+}
+function say(text, err = false) { $("msg").textContent = text; $("msg").className = "msg small" + (err ? " err" : ""); }
+
+async function findCameras() {
+  $("find").disabled = true;
+  say("Looking for cameras (each one is opened for a moment, so its light may blink)…");
+  try {
+    const d = await api("/api/cameras");
+    const sel = $("src");
+    sel.innerHTML = "";
+    for (const c of d.cameras) {
+      const o = document.createElement("option");
+      o.value = String(c.index);
+      o.textContent = c.status === "ok" ? `Camera ${c.index}  (${c.width}×${c.height})` : `Camera ${c.index}  (already running)`;
+      sel.appendChild(o);
+    }
+    if (!d.cameras.length) {
+      sel.innerHTML = '<option value="">No camera found</option>';
+      say("No camera answered. Check that no other app (Zoom, Teams, Camera app) is using it, or use a phone/IP camera below.", true);
+    } else {
+      const names = d.windows_names && d.windows_names.length ? ` Windows lists: ${d.windows_names.join(", ")}.` : "";
+      say(`Found ${d.cameras.length} camera(s).${names} Camera 0 is usually the laptop's own.`);
+    }
+  } catch (e) { say("Could not look for cameras: " + e.message, true); }
+  $("find").disabled = false;
+}
+
+async function start(source) {
+  if (!source) { say("Choose a camera first (press Find cameras), or type an address under Other sources.", true); return; }
+  $("start").disabled = true;
+  say("Starting… the camera can take a few seconds to open.");
+  try {
+    const s = await api("/api/live/start", { method: "POST", headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ source, track: true, pose: $("pose").checked, pose_every: 2, loop: true }) });
+    attach(s.job_id);
+    say("");
+  } catch (e) { say(e.message, true); $("start").disabled = false; }
+}
+
+function attach(jobId) {
+  S.job = jobId;
+  $("start").disabled = true; $("stop").disabled = false;
+  $("ph").hidden = true;
+  const img = $("feed");
+  img.hidden = false;
+  img.src = `/api/live/${jobId}/stream?ts=${Date.now()}`;
+  img.onerror = () => {   // stream dropped (e.g. server busy): try again while the camera still runs
+    clearTimeout(S.retry);
+    if (S.job === jobId) S.retry = setTimeout(() => { img.src = `/api/live/${jobId}/stream?ts=${Date.now()}`; }, 1000);
+  };
+  $("badge").hidden = false;
+  clearInterval(S.timer);
+  S.timer = setInterval(poll, 600);
+  poll();
+}
+
+async function poll() {
+  if (!S.job) return;
+  let s;
+  try { s = await api(`/api/live/${S.job}/status`); }
+  catch (e) { return; }
+  const live = s.health === "live";
+  $("badge").textContent = live ? "● LIVE" : "● " + s.health.toUpperCase();
+  $("badge").className = "badge" + (live ? " live" : "");
+  $("kFps").textContent = s.fps ? s.fps.toFixed(1) : "–";
+  $("kFps").style.color = !s.fps ? "" : s.fps >= 15 ? "var(--ok)" : "var(--warn)";   // proposal target: 15 fps
+  $("kFps").title = "Proposal success criterion: at least 15 frames per second with 2 people";
+  $("kLat").textContent = s.latency_ms ? `${s.latency_ms} ms` : "–";
+  $("kNow").textContent = s.people_now;
+  $("kSeen").textContent = s.unique_people;
+  $("health").textContent = `Source: ${s.source} · ${s.frames_processed} frames analysed` +
+    (s.frames_skipped ? ` · ${s.frames_skipped} skipped to stay real-time` : "") +
+    (s.reconnects ? ` · reconnected ${s.reconnects}×` : "") + (s.error ? ` · problem: ${s.error}` : "");
+  renderPeople(s.movement || {});
+  renderMap(s.movement || {}, s.frame_size);
+}
+
+const SHOW_LEFT = 4;   // people who left the view: only the most recent few are listed
+
+function renderPeople(mv) {
+  const num = (id) => parseInt(id.slice(1), 10);
+  const inView = Object.keys(mv).filter((id) => mv[id].in_view).sort((a, b) => num(a) - num(b));
+  const left = Object.keys(mv).filter((id) => !mv[id].in_view).sort((a, b) => num(b) - num(a));
+  const ids = inView.concat(left.slice(0, SHOW_LEFT));
+  $("morePeople").textContent = left.length > SHOW_LEFT
+    ? `${left.length - SHOW_LEFT} more people were seen earlier; all of them are in the saved result.` : "";
+  if (!ids.length) { $("people").innerHTML = '<tr><td colspan="6" class="muted">Nobody yet.</td></tr>'; return; }
+  $("people").innerHTML = ids.map((id) => {
+    const m = mv[id];
+    const state = m.in_view ? m.state : "left view";
+    return `<tr class="${m.in_view ? "" : "out"}"><td><span class="chip" style="background:${colorFor(id)}"></span><b>${esc(id)}</b></td>
+      <td>${esc(state)}</td><td>${m.in_view ? m.speed.toFixed(1) + " m/s" : "–"}</td>
+      <td><span class="arrow">${esc(m.arrow)}</span> <span class="small muted">${esc(m.dir)}</span></td>
+      <td>${m.distance_m.toFixed(1)} m</td><td>${m.seconds.toFixed(0)} s</td></tr>`;
+  }).join("");
+}
+
+function pieces(path) {   // path points are [x, y, newPiece]
+  const out = [];
+  for (const p of path) { if (p[2] || !out.length) out.push([]); out[out.length - 1].push(p); }
+  return out;
+}
+
+function renderMap(mv, size) {
+  // Paths are in 0-1 fractions of the camera picture. The map zooms to the area
+  // people actually walked in (with a margin), keeping the picture's proportions.
+  const svg = $("map");
+  const W = 1000, H = size ? Math.round(1000 * size[1] / size[0]) : 562;
+  const people = Object.entries(mv).filter(([, m]) => m.path && m.path.length);
+  if (!people.length) {
+    svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
+    svg.innerHTML = `<text x="${W / 2}" y="${H / 2}" text-anchor="middle" fill="#94a3b8" font-size="26">Paths appear here once people move</text>`;
+    return;
+  }
+  let x0 = 1, y0 = 1, x1 = 0, y1 = 0;
+  for (const [, m] of people) for (const [x, y] of m.path) { x0 = Math.min(x0, x); x1 = Math.max(x1, x); y0 = Math.min(y0, y); y1 = Math.max(y1, y); }
+  let vw = Math.max((x1 - x0) * W, 0.25 * W) * 1.25, vh = Math.max((y1 - y0) * H, 0.25 * H) * 1.25;
+  if (vw / vh > W / H) vh = vw * H / W; else vw = vh * W / H;          // keep the picture's shape
+  const cx = (x0 + x1) / 2 * W, cy = (y0 + y1) / 2 * H;
+  const vx = Math.min(Math.max(0, cx - vw / 2), Math.max(0, W - vw)), vy = Math.min(Math.max(0, cy - vh / 2), Math.max(0, H - vh));
+  svg.setAttribute("viewBox", `${vx.toFixed(1)} ${vy.toFixed(1)} ${vw.toFixed(1)} ${vh.toFixed(1)}`);
+  const u = vw / 1000;    // one "screen unit": sizes stay the same however far the map zooms in
+  let out = `<rect x="0" y="0" width="${W}" height="${H}" fill="none" stroke="rgba(148,163,184,.35)" stroke-width="${2 * u}"/>`;
+  const labels = [];
+  for (let x = 0; x <= W; x += 50) out += `<line x1="${x}" y1="0" x2="${x}" y2="${H}" stroke="rgba(148,163,184,.10)" stroke-width="${u}"/>`;
+  for (let y = 0; y <= H; y += 50) out += `<line x1="0" y1="${y}" x2="${W}" y2="${y}" stroke="rgba(148,163,184,.10)" stroke-width="${u}"/>`;
+  people.sort(([, a], [, b]) => a.in_view - b.in_view);                 // people still in view drawn on top
+  for (const [id, m] of people) {
+    const [lx, ly] = m.path[m.path.length - 1];
+    const op = m.in_view ? 1 : 0.3, c = colorFor(id);
+    for (const piece of pieces(m.path)) {   // a new piece after a gap or an ignored jump: no line across it
+      const pts = piece.map(([x, y]) => `${(x * W).toFixed(1)},${(y * H).toFixed(1)}`).join(" ");
+      out += `<polyline points="${pts}" fill="none" stroke="${c}" stroke-width="${4 * u}" stroke-linecap="round" stroke-linejoin="round" opacity="${op}"/>`;
+    }
+    out += `<circle cx="${(lx * W).toFixed(1)}" cy="${(ly * H).toFixed(1)}" r="${8 * u}" fill="${c}" opacity="${op}"/>`;
+    const near = labels.some(([ax, ay]) => Math.abs(ax - lx * W) < 70 * u && Math.abs(ay - ly * H) < 26 * u);
+    if (m.in_view && !near) {   // no label on top of another one
+      labels.push([lx * W, ly * H]);
+      out += `<text x="${(lx * W + 12 * u).toFixed(1)}" y="${(ly * H + 7 * u).toFixed(1)}" fill="${c}" font-size="${24 * u}" font-weight="700">${esc(id)}</text>`;
+    }
+  }
+  svg.innerHTML = out;
+}
+
+async function stop() {
+  if (!S.job) return;
+  const job = S.job;
+  $("stop").disabled = true;
+  say("Stopping and saving…");
+  try {
+    await api(`/api/live/${job}/stop`, { method: "POST" });
+    say("");
+    $("msg").innerHTML = `Saved. <a href="${location.pathname === "/camera" && document.querySelector(".sx-nav") ? "/video" : "/"}#job=${encodeURIComponent(job)}">Open the saved result</a> (frame-by-frame, people table, movement).`;
+  } catch (e) { say(e.message, true); }
+  clearInterval(S.timer); clearTimeout(S.retry);
+  S.job = null;
+  $("feed").removeAttribute("src"); $("feed").hidden = true; $("ph").hidden = false;
+  $("ph").innerHTML = "Camera stopped.";
+  $("badge").hidden = true;
+  $("start").disabled = false;
+}
+
+async function loadDemos() {
+  try {
+    const d = await api("/api/demo-videos");
+    if (!d.videos.length) return;
+    $("demos").innerHTML = "No camera at hand? Play a recorded video as if it were a live camera: " +
+      d.videos.map((v, i) => `<button class="btn ghost" style="padding:4px 10px;margin:3px" data-i="${i}">${esc(v.name)}</button>`).join("");
+    $("demos").querySelectorAll("button").forEach((b) => { b.onclick = () => start(d.videos[+b.dataset.i].path); });
+  } catch (e) { /* optional */ }
+}
+
+$("find").onclick = findCameras;
+$("start").onclick = () => start($("src").value);
+$("useUrl").onclick = () => start($("url").value.trim());
+$("stop").onclick = stop;
+window.addEventListener("load", () => {
+  if (!document.querySelector(".sx-nav")) {   // the stand-alone module app has no shared menu bar
+    const nav = document.createElement("div");
+    nav.className = "ownnav";
+    nav.innerHTML = '<a href="/">← Video analysis &amp; saved results</a><a href="/camera">Live camera</a>';
+    document.body.prepend(nav);
+  }
+});
+renderMap({}, null);
+loadDemos();
+api("/api/live").then((list) => { if (list.length) { attach(list[0].job_id); say(`Showing the camera that is already running (${list[0].source}).`); } }).catch(() => {});
+</script>
+<script src="/assets/app.js"></script>
+</body>
+</html>

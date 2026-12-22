@@ -1,0 +1,21 @@
+{
+  "k": 30,
+  "n_clips_ok": 412,
+  "n_clips_err": 0,
+  "aggregate": {
+    "FrameDiff": {
+      "frames_flagged": 355282,
+      "frames_flagged_no_safetynet": 327858,
+      "frames_total": 1147509,
+      "worst_blackout_frames": 29,
+      "worst_blackout_clip": "1_001_0"
+    },
+    "MOG2_clean": {
+      "frames_flagged": 586006,
+      "frames_flagged_no_safetynet": 566603,
+      "frames_total": 1147509,
+      "worst_blackout_frames": 29,
+      "worst_blackout_clip": "1_002_0"
+    }
+  }
+}
